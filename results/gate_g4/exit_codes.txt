@@ -1,0 +1,6 @@
+shared_s0 0
+vdn_s0 3
+vdn_s1 0
+independent_s0 0
+shared_s1 0
+independent_s1 0

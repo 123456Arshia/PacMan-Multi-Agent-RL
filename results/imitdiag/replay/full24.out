@@ -1,0 +1,11 @@
+round 1: new_states 94384 collect_catch 0.375000
+round 2: new_states 88601 collect_catch 0.490000
+round 3: new_states 84152 collect_catch 0.544167
+round 4: new_states 80738 collect_catch 0.603333
+first-100 benchmark starts in DAgger data: 1 of 2400
+held-out novel kind 0: states 11113, in DAgger (unordered ghosts) 370, in DAgger (exact order) 238; distinct positions 10988, of them in DAgger 343
+held-out novel kind 1: states 19144, in DAgger (unordered ghosts) 26, in DAgger (exact order) 12; distinct positions 19137, of them in DAgger 26
+round 0 held-out novel: pooled all 27002/30257 = 0.892422 | never collected 26696/29861 = 0.894009 | collected 306/396
+   on-trajectory never collected 9485/10743 = 0.882900, collected 287/370 ; uniform never collected 17211/19118 = 0.900251, collected 19/26
+round 4 held-out novel: pooled all 26991/30257 = 0.892058 | never collected 26640/29861 = 0.892134 | collected 351/396
+   on-trajectory never collected 9374/10743 = 0.872568, collected 326/370 ; uniform never collected 17266/19118 = 0.903128, collected 25/26

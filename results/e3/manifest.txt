@@ -1,0 +1,29 @@
+# E3 evaluation manifest (scripts/eval_e3.py), written 2026-11-10T20:43:13.814072+00:00
+argv=--jobs 3
+git_commit=8bcd444375f0df356bc7a88ede8754d2f9332e21
+pm_eval=build/final/src/app/pm_eval sha256=bd76a6ddf3d195c500203d4976fb33807624e5d778e2ff6b2e2417182f227a49
+eval_e3.py sha256=2665825cd2434d48666f107fff25a55f2020ea8e60c8323adfd7731f2a1b0bc2
+test_set=maps/e3/test_set.txt sha256=8255733637b684bb29e613e2800973362f713c47c9fb5a6bbc3c50796f0290af
+val_set=maps/e3/val_set.txt sha256=78b3966e159125ccb228f7ba224698c7e92f19280acb763ed6a494fc9a2dfcd8
+H=100 eval_seed=0 eps_grid=0,0.05,0.1,0.2,0.3 threads=1
+limit=0
+tables_cover=all known policies x 6 validation maps x 18 test maps x P5,P3 (whatever the filters)
+maps_filter=none (units run by this invocation only)
+opps=P5,P3 (units run by this invocation only)
+training_guard=finished
+provisional_eps=none
+partial=no
+units_expected=1620
+units_missing=0
+policies_known=43 e3_runs=independent_s0,independent_s1,shared_s0,shared_s1,vdn_s0,vdn_s1
+units_run_this_invocation=1604 failures=0
+g4_reused_maps=arena_pillars,arena_pillars_wrap,branch_a,branch_a_wrap,choke_rooms,choke_rooms_wrap,loops_a,loops_a_wrap,loops_b,loops_b_wrap,maze_b_s3001,maze_nb_s3001,open_b_s3001,open_nb_s3001,rooms_b_s3001,rooms_nb_s3001,vendored,vendored_wrap
+g4_rerun_maps=none
+g4_verification rooms_b_s3001: pm_eval capture 0.542000 rmst 68.3140 vs stored 0.542000 68.3140 -> match
+g4_verification loops_a: pm_eval capture 0.080000 rmst 94.1820 vs stored 0.080000 94.1820 -> match
+note missing E3 run vdn_s2: no directory runs/e3/vdn_s2
+note missing E3 run vdn_s3: no directory runs/e3/vdn_s3
+note missing E3 run shared_s2: no directory runs/e3/shared_s2
+note missing E3 run shared_s3: no directory runs/e3/shared_s3
+note missing E3 run independent_s2: no directory runs/e3/independent_s2
+note missing E3 run independent_s3: no directory runs/e3/independent_s3

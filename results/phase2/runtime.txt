@@ -1,0 +1,117 @@
+Verified 12 new maps against 168 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+pm_oracle maze_b_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_b_s1002-2000-242b3c952f46c86e.tmp: 4000 samples (2000 trajectory, 390 held-out), 45 starts (0 left the forced set, 0 timeouts), 28 held-out marked as trained positions (8.7s)
+maze_b_s1002 train 3610
+pm_oracle maze_b_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_b_s1003-2000-5d3059009e103b96.tmp: 4000 samples (2000 trajectory, 455 held-out), 44 starts (0 left the forced set, 0 timeouts), 72 held-out marked as trained positions (9.5s)
+maze_b_s1003 train 3545
+pm_oracle maze_b_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_b_s1004-2000-a6cdda22a45d081b.tmp: 4000 samples (2000 trajectory, 387 held-out), 39 starts (0 left the forced set, 0 timeouts), 36 held-out marked as trained positions (9.4s)
+maze_b_s1004 train 3613
+pm_oracle maze_b_s1007: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_b_s1007-2000-fabe8c1f571483b1.tmp: 4000 samples (2000 trajectory, 434 held-out), 34 starts (0 left the forced set, 0 timeouts), 11 held-out marked as trained positions (15.0s)
+maze_b_s1007 train 3566
+pm_oracle maze_nb_s1001: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_nb_s1001-2000-72055125c9a08894.tmp: 4000 samples (2000 trajectory, 465 held-out), 35 starts (0 left the forced set, 0 timeouts), 10 held-out marked as trained positions (13.8s)
+maze_nb_s1001 train 3535
+pm_oracle maze_nb_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_nb_s1002-2000-b3935e14cd73405c.tmp: 4000 samples (2000 trajectory, 397 held-out), 40 starts (0 left the forced set, 0 timeouts), 85 held-out marked as trained positions (12.1s)
+maze_nb_s1002 train 3603
+pm_oracle maze_nb_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_nb_s1003-2000-4935c04e1d327d6d.tmp: 4000 samples (2000 trajectory, 411 held-out), 38 starts (0 left the forced set, 0 timeouts), 40 held-out marked as trained positions (15.9s)
+maze_nb_s1003 train 3589
+pm_oracle maze_nb_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/maze_nb_s1004-2000-297959e3de3abf41.tmp: 4000 samples (2000 trajectory, 452 held-out), 43 starts (0 left the forced set, 0 timeouts), 29 held-out marked as trained positions (15.9s)
+maze_nb_s1004 train 3548
+pm_oracle rooms_b_s1001: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_b_s1001-2000-91cdd857d2fbb484.tmp: 4000 samples (2000 trajectory, 404 held-out), 59 starts (0 left the forced set, 0 timeouts), 41 held-out marked as trained positions (10.6s)
+rooms_b_s1001 train 3596
+pm_oracle rooms_b_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_b_s1002-2000-0141202e617f3130.tmp: 4000 samples (2000 trajectory, 429 held-out), 58 starts (0 left the forced set, 0 timeouts), 99 held-out marked as trained positions (15.4s)
+rooms_b_s1002 train 3571
+pm_oracle rooms_b_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_b_s1004-2000-074cc9be57dfa319.tmp: 4000 samples (2000 trajectory, 411 held-out), 68 starts (0 left the forced set, 0 timeouts), 61 held-out marked as trained positions (7.7s)
+rooms_b_s1004 train 3589
+pm_oracle rooms_b_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_b_s1003-2000-174135ad6e11f805.tmp: 4000 samples (2000 trajectory, 392 held-out), 54 starts (0 left the forced set, 0 timeouts), 47 held-out marked as trained positions (20.2s)
+rooms_b_s1003 train 3608
+pm_oracle rooms_nb_s1001: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_nb_s1001-2000-2c8375e0423523c8.tmp: 4000 samples (2000 trajectory, 391 held-out), 64 starts (0 left the forced set, 0 timeouts), 49 held-out marked as trained positions (11.2s)
+rooms_nb_s1001 train 3609
+pm_oracle rooms_nb_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_nb_s1003-2000-234204367e4f8e82.tmp: 4000 samples (2000 trajectory, 421 held-out), 59 starts (0 left the forced set, 0 timeouts), 47 held-out marked as trained positions (6.1s)
+rooms_nb_s1003 train 3579
+pm_oracle rooms_nb_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_nb_s1002-2000-4fd01f8ab101a80c.tmp: 4000 samples (2000 trajectory, 403 held-out), 62 starts (0 left the forced set, 0 timeouts), 68 held-out marked as trained positions (17.6s)
+rooms_nb_s1002 train 3597
+pm_oracle open_b_s1001: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_b_s1001-2000-53cc728ea1b2b9ee.tmp: 4000 samples (2000 trajectory, 429 held-out), 74 starts (0 left the forced set, 0 timeouts), 93 held-out marked as trained positions (6.7s)
+open_b_s1001 train 3571
+pm_oracle rooms_nb_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/rooms_nb_s1004-2000-ea92e70622c7002e.tmp: 4000 samples (2000 trajectory, 437 held-out), 51 starts (0 left the forced set, 0 timeouts), 87 held-out marked as trained positions (22.8s)
+rooms_nb_s1004 train 3563
+pm_oracle open_b_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_b_s1002-2000-5e43a93b1e0fcf66.tmp: 4000 samples (2000 trajectory, 413 held-out), 51 starts (0 left the forced set, 0 timeouts), 74 held-out marked as trained positions (20.7s)
+open_b_s1002 train 3587
+pm_oracle open_b_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_b_s1003-2000-2d997e1258affd09.tmp: 4000 samples (2000 trajectory, 398 held-out), 60 starts (0 left the forced set, 0 timeouts), 92 held-out marked as trained positions (14.8s)
+open_b_s1003 train 3602
+pm_oracle open_b_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_b_s1004-2000-ea8676552944b2d2.tmp: 4000 samples (2000 trajectory, 429 held-out), 56 starts (0 left the forced set, 0 timeouts), 64 held-out marked as trained positions (18.4s)
+open_b_s1004 train 3571
+pm_oracle open_nb_s1001: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_nb_s1001-2000-130ac315b28c310f.tmp: 4000 samples (2000 trajectory, 427 held-out), 65 starts (0 left the forced set, 0 timeouts), 115 held-out marked as trained positions (11.7s)
+open_nb_s1001 train 3573
+pm_oracle open_nb_s1003: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_nb_s1003-2000-31db421da21be4d7.tmp: 4000 samples (2000 trajectory, 392 held-out), 75 starts (0 left the forced set, 0 timeouts), 77 held-out marked as trained positions (6.1s)
+open_nb_s1003 train 3608
+pm_oracle open_nb_s1004: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_nb_s1004-2000-be0af15717fdee13.tmp: 4000 samples (2000 trajectory, 403 held-out), 65 starts (0 left the forced set, 0 timeouts), 83 held-out marked as trained positions (6.0s)
+open_nb_s1004 train 3597
+pm_oracle open_nb_s1002: dataset /content/pursuit-ecb986017226/runs/graph_policy/data/open_nb_s1002-2000-f1298a4577e2e266.tmp: 4000 samples (2000 trajectory, 433 held-out), 67 starts (0 left the forced set, 0 timeouts), 133 held-out marked as trained positions (12.3s)
+open_nb_s1002 train 3567
+Training seeds (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+[1/10] seed 2 · 10 models · 872s
+[2/10] seed 4 · 10 models · 875s
+[3/10] seed 5 · 10 models · 875s
+[4/10] seed 3 · 10 models · 875s
+[5/10] seed 0 · 10 models · 876s
+[6/10] seed 7 · 10 models · 877s
+[7/10] seed 6 · 10 models · 877s
+[8/10] seed 1 · 10 models · 878s
+[9/10] seed 9 · 10 models · 1164s
+[10/10] seed 8 · 10 models · 1165s
+Frozen 100 models 6ba51a90644d8976f6bac05878fcdccb132755901c0e8c56d4a9e3c0bfd398ca
+Verified 12 new maps against 168 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+Frozen 100 models 6ba51a90644d8976f6bac05878fcdccb132755901c0e8c56d4a9e3c0bfd398ca
+pm_oracle rooms_nb_s4301: /content/pursuit-ecb986017226/runs/phase2/eval/rooms_nb_s4301.oracle written (16.2s)
+pm_oracle maze_b_s4001: /content/pursuit-ecb986017226/runs/phase2/eval/maze_b_s4001.oracle written (20.3s)
+pm_oracle rooms_b_s4202: /content/pursuit-ecb986017226/runs/phase2/eval/rooms_b_s4202.oracle written (19.9s)
+pm_oracle maze_b_s4002: /content/pursuit-ecb986017226/runs/phase2/eval/maze_b_s4002.oracle written (21.8s)
+pm_oracle maze_nb_s4102: /content/pursuit-ecb986017226/runs/phase2/eval/maze_nb_s4102.oracle written (27.9s)
+pm_oracle maze_nb_s4101: /content/pursuit-ecb986017226/runs/phase2/eval/maze_nb_s4101.oracle written (40.4s)
+pm_oracle rooms_b_s4201: /content/pursuit-ecb986017226/runs/phase2/eval/rooms_b_s4201.oracle written (46.0s)
+pm_oracle rooms_nb_s4302: /content/pursuit-ecb986017226/runs/phase2/eval/rooms_nb_s4302.oracle written (46.6s)
+[1/12] rooms_nb_s4301 · 20,000 episodes · 130s
+pm_oracle open_b_s4401: /content/pursuit-ecb986017226/runs/phase2/eval/open_b_s4401.oracle written (14.6s)
+[2/12] rooms_b_s4202 · 20,000 episodes · 145s
+[3/12] maze_b_s4001 · 20,000 episodes · 150s
+pm_oracle open_b_s4402: /content/pursuit-ecb986017226/runs/phase2/eval/open_b_s4402.oracle written (20.5s)
+pm_oracle open_nb_s4501: /content/pursuit-ecb986017226/runs/phase2/eval/open_nb_s4501.oracle written (18.7s)
+[4/12] maze_b_s4002 · 20,000 episodes · 171s
+[5/12] maze_nb_s4102 · 20,000 episodes · 175s
+pm_oracle open_nb_s4502: /content/pursuit-ecb986017226/runs/phase2/eval/open_nb_s4502.oracle written (15.7s)
+[6/12] rooms_b_s4201 · 20,000 episodes · 193s
+[7/12] maze_nb_s4101 · 20,000 episodes · 197s
+[8/12] open_b_s4401 · 20,000 episodes · 217s
+[9/12] rooms_nb_s4302 · 20,000 episodes · 228s
+[10/12] open_nb_s4501 · 20,000 episodes · 243s
+[11/12] open_nb_s4502 · 20,000 episodes · 256s
+[12/12] open_b_s4402 · 20,000 episodes · 268s
+# Two-agent pursuit against P5 on new maps
+
+The highest mean capture rate was **66.29%** (15,910 / 24,000 with `gnn_il`). Scripted G4 achieved 20.50%.
+
+Every training seed faced the same 200 starts on each of 12 layouts with a 100-step limit. Sample SD measures variation across ten training seeds on this fixed set of 2,400 starts.
+
+| Policy | Capture | Seed SD (pp) | vs G4 (pp) | Optimal in play | Wins after deviation |
+|---|---:|---:|---:|---:|---:|
+| `il` | 31.42% | 2.22 | +10.92 | 73.30% | 5,595 |
+| `dqn` | 45.35% | 2.90 | +24.85 | 63.96% | 10,202 |
+| `warm_dqn` | 50.42% | 3.60 | +29.92 | 65.69% | 11,245 |
+| `qr` | 45.39% | 5.55 | +24.89 | 64.54% | 10,088 |
+| `warm_qr` | 51.44% | 4.92 | +30.94 | 66.39% | 11,190 |
+| `gnn_il` | 66.29% | 1.74 | +45.79 | 80.83% | 12,908 |
+| `gnn_dqn` | 49.55% | 4.45 | +29.05 | 65.55% | 11,099 |
+| `gnn_warm_dqn` | 60.24% | 3.33 | +39.74 | 70.05% | 13,064 |
+| `gnn_qr` | 49.03% | 3.65 | +28.53 | 66.02% | 10,855 |
+| `gnn_warm_qr` | 62.24% | 5.24 | +41.74 | 69.90% | 13,632 |
+
+The `gnn_` prefix denotes message passing over joint actions. IL uses imitation with a repeat penalty. DQN uses scalar Double DQN and QR estimates return quantiles. The `warm_` variants start from imitation weights. In-play optimality pools all decisions against the P5 oracle. A deviation is any move outside its optimal set. Counts of wins with a deviation are descriptive because different policies visit different states.
+
+## Main comparisons for imitation-initialized GNN QR-DQN
+
+Relative to **GNN scalar Double DQN** with imitation initialization, the mean change was **+2.00 points** with a higher rate in 8 of ten seeds.
+
+Relative to **MLP QR-DQN** with imitation initialization, the mean change was **+10.80 points** with a higher rate in 9 of ten seeds.
+
+These comparisons describe training variation on new maps from the same generator families. The earlier study used a different set of maps.
+
+

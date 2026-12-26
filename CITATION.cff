@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the release and commit used in your experiments."
+type: software
+title: "PacMan-Multi-Agent-RL"
+authors:
+  - family-names: "Taghavinejad"
+    given-names: "Arshia"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-26"
+repository-code: "https://github.com/123456Arshia/PacMan-Multi-Agent-RL"
+url: "https://123456arshia.github.io/PacMan-Multi-Agent-RL/"
+keywords:
+  - reinforcement learning fine-tuning
+  - graph neural networks
+  - distributional reinforcement learning
+  - imitation learning
+  - pursuit-evasion
+  - reproducibility

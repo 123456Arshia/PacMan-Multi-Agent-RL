@@ -1,0 +1,9 @@
+# Gate G0 (results/rlinit/PROTOCOL.md): the initialised, calibrated network before any update
+gate=pass
+maps=24
+episodes=4800
+identical_episodes=4800
+aggregate_rows_equal=yes
+reference_equals_registered_m1_episodes=yes
+reference_catch=0.9210
+start_network_catch=0.9210

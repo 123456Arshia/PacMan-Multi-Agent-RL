@@ -1,0 +1,13 @@
+# Phase 2 frozen test split. Each row gives map, starts and opponent.
+maps/phase2/test/maze_b_s4001.txt maps/phase2/starts/maze_b_s4001_test.txt P5
+maps/phase2/test/maze_b_s4002.txt maps/phase2/starts/maze_b_s4002_test.txt P5
+maps/phase2/test/maze_nb_s4101.txt maps/phase2/starts/maze_nb_s4101_test.txt P5
+maps/phase2/test/maze_nb_s4102.txt maps/phase2/starts/maze_nb_s4102_test.txt P5
+maps/phase2/test/rooms_b_s4201.txt maps/phase2/starts/rooms_b_s4201_test.txt P5
+maps/phase2/test/rooms_b_s4202.txt maps/phase2/starts/rooms_b_s4202_test.txt P5
+maps/phase2/test/rooms_nb_s4301.txt maps/phase2/starts/rooms_nb_s4301_test.txt P5
+maps/phase2/test/rooms_nb_s4302.txt maps/phase2/starts/rooms_nb_s4302_test.txt P5
+maps/phase2/test/open_b_s4401.txt maps/phase2/starts/open_b_s4401_test.txt P5
+maps/phase2/test/open_b_s4402.txt maps/phase2/starts/open_b_s4402_test.txt P5
+maps/phase2/test/open_nb_s4501.txt maps/phase2/starts/open_nb_s4501_test.txt P5
+maps/phase2/test/open_nb_s4502.txt maps/phase2/starts/open_nb_s4502_test.txt P5

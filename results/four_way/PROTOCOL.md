@@ -1,0 +1,18 @@
+# Four approaches to two-agent pursuit
+
+This is a fixed-budget pilot on the existing P5 benchmark. Earlier imitation results on the same layouts are already known. The following decisions precede RL training.
+
+1. **Imitation** reproduces the existing five graph scorers with their episode-local repeat penalty. A second readout, `il_greedy`, disables the penalty for a history-free comparison.
+2. **DQN** trains a scalar joint action value from scratch. Double Q-learning separates online selection from target evaluation.
+3. **QR-DQN** uses the same Double Q-learning rule and 16 return quantiles from scratch. It acts on their mean.
+4. **Imitation-initialized QR-DQN** starts the advantage stream from the corresponding imitation model, copies its output across quantiles at 0.025 times logit scale, then updates all parameters with exactly the QR-DQN objective. It receives no further teacher labels.
+
+All models score the same 16 joint actions using the same 43 handcrafted graph features and legality mask. A single controller chooses moves for both pursuers. RL uses a dueling value and advantage decomposition. The value branch reads the mean features over legal pairs. All RL policies act greedily without a repeat penalty at evaluation. The fourth arm shares its architecture and budget with the third. The imitation initialization preserves the teacher's greedy action ranking before fine-tuning. These are graph features, not a message-passing GNN.
+
+## Training and evaluation
+
+- Five seeds (0–4). Use the frozen imitation weights. The RL arms play two shuffled passes over 24 training maps, with 32 fresh P5 starts per map per pass. Within each seed, all three RL arms share the same schedule and starts. Each gets 1,536 episodes with up to 100 steps each. Shorter episodes reduce interaction counts.
+- Use the simulator's capture indicator, discount 0.99 and potential shaping with zero potential at both terminal outcomes. For nonterminal states, potential equals 0.25 exp(−nearest distance / 8) + 0.15 exp(−farthest distance / 16) + 0.35 exp(−safe cells / 35). A safe cell is closer to the evader than either pursuer. Add 0.99 times the next potential minus the current potential to each reward. The shaping terms telescope to a start-dependent constant in discounted returns. The policy has no oracle input and does not observe the time remaining.
+- Exploration decays linearly from 0.35 to 0.03 over the first 75% of the 48 batches. Use a 16,384-transition uniform replay buffer, one update per 64 transitions after each batch, samples of 128, Adam at 0.0003, gradient norm limit 5 and a target copy every 100 updates. Use scalar Huber or pairwise quantile Huber with threshold 0.1. No checkpoint selection or tuning. Report final weights even if they degrade.
+- Evaluate all policies on all six validation maps (200 starts each), then the 15 qualifying benchmark maps (500 each), 100-step horizon, evaluation tie seed zero. Replay G4 and cross-check the existing imitation model. Use mean capture across seeds as the primary outcome, with seed sample SD, individual map rates, paired outcomes, fixed-state and in-play optimality. The repeat-free imitation readout is a control, not a fifth training method.
+- The test layouts are retrospective. The three RL arms match training episodes, but the warm start also has prior imitation training. Five seeds and a short training budget cannot establish asymptotic performance. Only the two QR arms isolate initialization at a fixed architecture. Quantile estimates approximate the return distribution and do not directly measure epistemic uncertainty.

@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+branch_a,P3,untrained:vdn:1,untrained,0,100,0,500,1,0.002000,499,99.8260,13.0,499,1.0000,1,0,0,0,0.024520,e0367169ab4e383d4aef9f8a10ab46bdf46831020aae558b0bd46e36cc3be880,-

@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "episodes_sha": "3951e94251bb81c7e5b6adefae14d08ef48ac2c4b91638b0890d91ec0e4b6f68",
+  "forecasts_sha": "f13a3503df75375d99d07d362c9ff19a20adef09a079fd5b65240dd64e530f59",
+  "frozen": "fc9c5547236f1f683d2466bb77feb97ec901c24932fbd278199eeaaeaccfeb9b",
+  "g4": {
+    "captures": 7,
+    "episodes": 200,
+    "map": "horizon_rooms_b_s6202",
+    "steps": 19498
+  }
+}

@@ -1,0 +1,7 @@
+map,captures,episodes,steps
+maze_b_s2001,1,200,19913
+maze_nb_s2001,0,200,20000
+rooms_b_s2001,88,200,16184
+rooms_nb_s2001,2,200,19839
+open_b_s2001,13,200,19071
+open_nb_s2001,7,200,19444

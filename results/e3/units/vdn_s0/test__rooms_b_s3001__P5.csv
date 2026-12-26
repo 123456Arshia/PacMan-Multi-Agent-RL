@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+rooms_b_s3001,P5,snapshot:vdn,snap_250000.pt@250000,0,100,0,500,3,0.006000,497,99.8420,86.0,497,1.0000,3,0,0,2,0.076480,b264b4f40fe1936286b6079ed8a708e1c79776ef8846eaa642ad273d4fcb61bc,62a3d68e6f5a3c885cf6032cce2b76204e9485d09a96c1f23ea37ea3c557c029

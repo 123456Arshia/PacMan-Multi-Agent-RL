@@ -1,0 +1,344 @@
+{
+ "arena_pillars": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/arena_pillars.txt",
+  "errors": [],
+  "free_cells": 462,
+  "components": 1,
+  "edges": 855,
+  "cycle_rank": 394,
+  "degree_hist": {
+   "1_dead_end": 0,
+   "2_corridor_or_bend": 4,
+   "3_T_junction": 130,
+   "4_cross": 328,
+   "0_isolated": 0
+  },
+  "articulation_points": 0,
+  "bridges": 0,
+  "two_core_cells": 462,
+  "hair_cells": 0,
+  "diameter": 43,
+  "mean_bfs_distance": 15.188,
+  "bipartite": true,
+  "pacman_start": [
+   17,
+   14
+  ],
+  "ghost_starts": [
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    15
+   ],
+   [
+    2,
+    16
+   ]
+  ],
+  "p_to_G_dist": [
+   17,
+   18,
+   16,
+   17
+  ],
+  "unordered_pairs_total": 106491,
+  "unordered_pairs_dist_ge8": 88125,
+  "ordered_pairs_dist_ge8": 176250,
+  "frac_pairs_dist_ge8": 0.8275,
+  "mean_maze_over_manhattan": 1.004,
+  "max_maze_over_manhattan": 1.67,
+  "pairs_manhattan_le4_maze_ge20": 0
+ },
+ "branch_a": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/branch_a.txt",
+  "errors": [],
+  "free_cells": 206,
+  "components": 1,
+  "edges": 206,
+  "cycle_rank": 1,
+  "degree_hist": {
+   "1_dead_end": 23,
+   "2_corridor_or_bend": 160,
+   "3_T_junction": 23,
+   "4_cross": 0,
+   "0_isolated": 0
+  },
+  "articulation_points": 86,
+  "bridges": 96,
+  "two_core_cells": 110,
+  "hair_cells": 96,
+  "diameter": 66,
+  "mean_bfs_distance": 28.33,
+  "bipartite": true,
+  "pacman_start": [
+   10,
+   6
+  ],
+  "ghost_starts": [
+   [
+    17,
+    19
+   ],
+   [
+    18,
+    16
+   ],
+   [
+    18,
+    17
+   ],
+   [
+    18,
+    18
+   ]
+  ],
+  "p_to_G_dist": [
+   52,
+   48,
+   49,
+   50
+  ],
+  "unordered_pairs_total": 21115,
+  "unordered_pairs_dist_ge8": 19261,
+  "ordered_pairs_dist_ge8": 38522,
+  "frac_pairs_dist_ge8": 0.9122,
+  "mean_maze_over_manhattan": 1.96,
+  "max_maze_over_manhattan": 16.33,
+  "pairs_manhattan_le4_maze_ge20": 88
+ },
+ "choke_rooms": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/choke_rooms.txt",
+  "errors": [],
+  "free_cells": 353,
+  "components": 1,
+  "edges": 599,
+  "cycle_rank": 247,
+  "degree_hist": {
+   "1_dead_end": 0,
+   "2_corridor_or_bend": 36,
+   "3_T_junction": 142,
+   "4_cross": 175,
+   "0_isolated": 0
+  },
+  "articulation_points": 0,
+  "bridges": 0,
+  "two_core_cells": 353,
+  "hair_cells": 0,
+  "diameter": 47,
+  "mean_bfs_distance": 19.573,
+  "bipartite": true,
+  "pacman_start": [
+   15,
+   4
+  ],
+  "ghost_starts": [
+   [
+    3,
+    25
+   ],
+   [
+    3,
+    26
+   ],
+   [
+    6,
+    25
+   ],
+   [
+    6,
+    26
+   ]
+  ],
+  "p_to_G_dist": [
+   39,
+   40,
+   36,
+   37
+  ],
+  "unordered_pairs_total": 62128,
+  "unordered_pairs_dist_ge8": 52880,
+  "ordered_pairs_dist_ge8": 105760,
+  "frac_pairs_dist_ge8": 0.8511,
+  "mean_maze_over_manhattan": 1.231,
+  "max_maze_over_manhattan": 7.4,
+  "pairs_manhattan_le4_maze_ge20": 0
+ },
+ "loops_a": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/loops_a.txt",
+  "errors": [],
+  "free_cells": 144,
+  "components": 1,
+  "edges": 147,
+  "cycle_rank": 4,
+  "degree_hist": {
+   "1_dead_end": 0,
+   "2_corridor_or_bend": 138,
+   "3_T_junction": 6,
+   "4_cross": 0,
+   "0_isolated": 0
+  },
+  "articulation_points": 0,
+  "bridges": 0,
+  "two_core_cells": 144,
+  "hair_cells": 0,
+  "diameter": 46,
+  "mean_bfs_distance": 20.36,
+  "bipartite": true,
+  "pacman_start": [
+   9,
+   1
+  ],
+  "ghost_starts": [
+   [
+    1,
+    24
+   ],
+   [
+    1,
+    26
+   ],
+   [
+    2,
+    27
+   ],
+   [
+    4,
+    27
+   ]
+  ],
+  "p_to_G_dist": [
+   37,
+   39,
+   41,
+   43
+  ],
+  "unordered_pairs_total": 10296,
+  "unordered_pairs_dist_ge8": 9060,
+  "ordered_pairs_dist_ge8": 18120,
+  "frac_pairs_dist_ge8": 0.88,
+  "mean_maze_over_manhattan": 1.266,
+  "max_maze_over_manhattan": 6.33,
+  "pairs_manhattan_le4_maze_ge20": 2
+ },
+ "loops_b": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/loops_b.txt",
+  "errors": [],
+  "free_cells": 151,
+  "components": 1,
+  "edges": 155,
+  "cycle_rank": 5,
+  "degree_hist": {
+   "1_dead_end": 0,
+   "2_corridor_or_bend": 143,
+   "3_T_junction": 8,
+   "4_cross": 0,
+   "0_isolated": 0
+  },
+  "articulation_points": 0,
+  "bridges": 0,
+  "two_core_cells": 151,
+  "hair_cells": 0,
+  "diameter": 46,
+  "mean_bfs_distance": 19.434,
+  "bipartite": true,
+  "pacman_start": [
+   14,
+   27
+  ],
+  "ghost_starts": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "p_to_G_dist": [
+   37,
+   35,
+   41,
+   39
+  ],
+  "unordered_pairs_total": 11325,
+  "unordered_pairs_dist_ge8": 9961,
+  "ordered_pairs_dist_ge8": 19922,
+  "frac_pairs_dist_ge8": 0.8796,
+  "mean_maze_over_manhattan": 1.231,
+  "max_maze_over_manhattan": 8.33,
+  "pairs_manhattan_le4_maze_ge20": 11
+ },
+ "vendored": {
+  "file": "/tmp/claude-0/-home-user-Dqn/dd0e8b6f-c812-5319-8593-aca13ddb7306/scratchpad/wf2_maps/maps/vendored.txt",
+  "errors": [],
+  "free_cells": 286,
+  "components": 1,
+  "edges": 316,
+  "cycle_rank": 31,
+  "degree_hist": {
+   "1_dead_end": 0,
+   "2_corridor_or_bend": 234,
+   "3_T_junction": 44,
+   "4_cross": 8,
+   "0_isolated": 0
+  },
+  "articulation_points": 0,
+  "bridges": 0,
+  "two_core_cells": 286,
+  "hair_cells": 0,
+  "diameter": 43,
+  "mean_bfs_distance": 17.308,
+  "bipartite": true,
+  "pacman_start": [
+   18,
+   14
+  ],
+  "ghost_starts": [
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    7,
+    15
+   ],
+   [
+    7,
+    16
+   ]
+  ],
+  "p_to_G_dist": [
+   21,
+   22,
+   22,
+   21
+  ],
+  "unordered_pairs_total": 40755,
+  "unordered_pairs_dist_ge8": 35927,
+  "ordered_pairs_dist_ge8": 71854,
+  "frac_pairs_dist_ge8": 0.8815,
+  "mean_maze_over_manhattan": 1.151,
+  "max_maze_over_manhattan": 7.0,
+  "pairs_manhattan_le4_maze_ge20": 0
+ }
+}

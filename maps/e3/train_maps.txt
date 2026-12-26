@@ -1,0 +1,25 @@
+# E3 training maps (maps_file): 4 per (family, border), scripts/e3_maps.py
+maps/e3/train/maze_b_s1002.txt
+maps/e3/train/maze_b_s1003.txt
+maps/e3/train/maze_b_s1004.txt
+maps/e3/train/maze_b_s1007.txt
+maps/e3/train/maze_nb_s1001.txt
+maps/e3/train/maze_nb_s1002.txt
+maps/e3/train/maze_nb_s1003.txt
+maps/e3/train/maze_nb_s1004.txt
+maps/e3/train/rooms_b_s1001.txt
+maps/e3/train/rooms_b_s1002.txt
+maps/e3/train/rooms_b_s1003.txt
+maps/e3/train/rooms_b_s1004.txt
+maps/e3/train/rooms_nb_s1001.txt
+maps/e3/train/rooms_nb_s1002.txt
+maps/e3/train/rooms_nb_s1003.txt
+maps/e3/train/rooms_nb_s1004.txt
+maps/e3/train/open_b_s1001.txt
+maps/e3/train/open_b_s1002.txt
+maps/e3/train/open_b_s1003.txt
+maps/e3/train/open_b_s1004.txt
+maps/e3/train/open_nb_s1001.txt
+maps/e3/train/open_nb_s1002.txt
+maps/e3/train/open_nb_s1003.txt
+maps/e3/train/open_nb_s1004.txt

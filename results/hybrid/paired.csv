@@ -1,0 +1,4 @@
+factor,policy,reference,episodes,gained,lost,gained_after_deviation,delta_pp,delta_sd_pp,seeds_ahead,seeds_tied,seeds_behind,maps_ahead,maps_tied,maps_behind,seed_ci95_low_pp,seed_ci95_high_pp
+return,gnn_warm_hybrid,gnn_warm_qr,24000,1029,9008,1008,-33.245833,8.682021,0,0,10,0,0,12,-39.456577,-27.035090
+return,gnn_warm_hybrid,gnn_warm_flow,24000,989,8464,969,-31.145833,10.906948,0,0,10,0,0,12,-38.948194,-23.343473
+return,gnn_warm_qr,gnn_warm_flow,24000,3310,2806,3271,2.100000,6.316749,6,0,4,9,0,3,-2.418730,6.618730

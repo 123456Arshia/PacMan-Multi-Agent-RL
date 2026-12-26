@@ -1,0 +1,17 @@
+imit-stamp-v1
+smoke=0
+heads=shared joint
+obs=plain ego ego+dist
+seeds=0 1
+epochs=40
+train_traj=8000
+train_unif=8000
+eval_traj=2000
+eval_unif=2000
+limit=0
+opponents=P5,P3,P1
+data_seed=0
+threads=1
+train_list=336802085
+val_set=1899787914
+test_set=2543214546

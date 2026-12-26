@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacMan-Multi-Agent-RL · Arshia Taghavinejad</title>
+<meta name="description" content="Does reinforcement learning improve on imitation? Replay matched pursuits and compare twelve fine-tuned policies with the teacher they started from.">
+<style>
+:root{--paper:#f8f8f4;--ink:#132d32;--teal:#016957;--soft:#536b6b;--edge:#d5deda;--navy:#112f39;--cream:#fbfdf9;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+main,header,footer{width:min(1160px,91vw);margin:auto}
+header,nav,.line,.controls,.legend,.filters,.row,footer{display:flex;align-items:center;gap:20px}
+header,footer,.line{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--edge);font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:#008365}
+nav a,.actions a,.brand,footer a{text-decoration:none;font-weight:600}
+nav{gap:30px}.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-size:16px;letter-spacing:-.2px}
+main>section{padding:60px 0;border-bottom:1px solid var(--edge)}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.05;letter-spacing:-.044em}
+h1{font-size:clamp(46px,5vw,72px);margin:21px 0 24px}
+h1 em{color:var(--teal)}
+h2{font-size:clamp(35px,3.75vw,49px);margin:12px 0 17px}
+p{color:var(--soft);max-width:70ch}
+.lead{font-size:clamp(17px,1.42vw,20px);line-height:1.55;max-width:45ch}
+.eyebrow,.kicker{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.actions{margin:31px 0 26px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 25px}
+.actions a{font-size:15px}
+.actions .primary{color:white;background:var(--teal);border-radius:8px;padding:13px 20px}
+.actions .primary:hover{background:#08493f}
+.byline{font-size:14px;color:var(--soft)}
+.byline b{color:var(--ink)}
+.case{background:var(--navy);border-radius:18px;padding:21px 26px 20px;color:white;box-shadow:0 14px 25px -18px #213b3f80;min-width:0}
+.case .kicker{color:#b3cbc9;font-size:11px}
+select,button{cursor:pointer;font:inherit;color:inherit}
+select{padding:7px 10px;border-radius:6px;background:white;border:1px solid var(--edge);min-width:0;max-width:100%}
+.case select{color:white;background:#1a3c46;border:1px solid #47636c;font-weight:500;font-size:14px;max-width:66%}
+#board{width:100%;display:block;aspect-ratio:29/18;margin:10px 0}
+.legend{justify-content:center;gap:16px;font-size:13px;color:#edf7f5}
+.legend i{width:.72em;height:.72em;display:inline-block;margin-right:6px;border-radius:50%;background:#ffcb63}
+.legend span:nth-child(2) i{background:#61e7b3;border-radius:2px}
+.legend span:nth-child(3) i{background:#a6bdff;transform:rotate(45deg);border-radius:1px}
+.controls{gap:7px;border-top:1px solid #35535c;margin-top:16px;padding-top:16px}
+.controls button{background:#224550;border:1px solid #496570;border-radius:6px;width:32px;height:32px;font-size:19px;line-height:1;padding:0}
+.controls button:disabled{opacity:.4;cursor:auto}
+.controls input{flex:1;min-width:30px;margin:0 6px;accent-color:#87e4cf;cursor:pointer}
+.controls output{font:13px var(--mono);min-width:76px;text-align:right}
+#conclusion{font-size:13px;color:#d4e4e2;text-align:center;margin:10px 0 0;min-height:20px}
+.note{font-size:13px;line-height:1.55;color:var(--soft);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 0;gap:25px}
+.fact{border-left:1px solid var(--edge);padding-left:26px;font-size:14px;color:var(--soft)}
+.fact:first-child{border:0;padding-left:0}
+.fact strong{display:block;font:normal 39px/1.2 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
+.filters{margin-top:27px;gap:14px;flex-wrap:wrap;align-items:end}
+.filters label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.filters select{font-size:15px;font-weight:400;color:var(--ink);padding:9px 16px}
+button.reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);font-size:14px;padding:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--edge);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--soft);font-weight:600}
+tbody th{font-size:15px;font-weight:500}
+tr.primary{background:#e2f1eb;color:#005e4e}
+tr.primary th,tr.primary td{font-weight:700}
+td:last-child{font-family:var(--mono);font-size:14px}
+#comparison{margin-top:25px;background:#e7eee9;border-left:3px solid var(--teal);padding:14px 18px;max-width:none;font-size:16px;color:var(--ink)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:26px 0 8px}
+h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
+:focus-visible{outline:3px solid #d88023;outline-offset:3px}
+@media(max-width:850px){
+ .hero,.twocol{grid-template-columns:minmax(0,1fr);gap:30px}.hero{padding-top:36px}
+ .case{padding:18px 21px}.lead{max-width:none}.facts{grid-template-columns:1fr 1fr;gap:21px}
+ .fact:nth-child(3){border:0;padding-left:0}nav{gap:15px}header{min-height:68px}
+ .caseblock{max-width:600px;width:100%;margin:auto}
+}
+@media(max-width:595px){
+ nav a:first-child,nav a:nth-child(2){display:none}
+ .brand{font-size:14px;gap:7px}.brand svg{width:26px}
+ h1{font-size:clamp(39px,10.9vw,54px)}.eyebrow{font-size:11px}main>section{padding:33px 0}
+ .case{padding:15px 13px}.line{gap:8px}.case .kicker{font-size:10px}
+ .controls{gap:4px}.controls output{font-size:12px;min-width:64px}
+ .legend{font-size:12px;gap:11px}.fact strong{font-size:31px}.fact{padding-left:14px}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filters label{min-width:0}
+ .filters select{font-size:14px;padding:9px 4px}
+ .reset{text-align:left}th,td{padding:10px 4px}thead th,td:last-child{font-size:12px}
+ tbody th,td{font-size:13px}th:first-child{width:42%}.ncol{display:none}
+ .actions{margin:24px 0 19px;gap:16px}.actions .primary{padding:12px 14px}
+}
+</style></head>
+<body>
+<header>
+<a href="#" class="brand"><svg viewBox="0 0 34 34" width="33" height="33" aria-hidden="true">
+<rect width="34" height="34" rx="8" fill="#016957"/><path d="M7 24V9h9v7h10v10h-9v-4" fill="none" stroke="#effef1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="8" r="3" fill="#ffcb63"/></svg>PacMan-Multi-Agent-RL</a>
+<nav><a href="#results">Results</a><a href="#method">Methods</a><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">Imitation and reinforcement learning</div>
+<h1>Does practice<br>beat a <em>good<br>teacher?</em></h1>
+<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. On twelve test maps, a network trained only by imitation succeeds in <b>67.1%</b> of games. After reinforcement learning, all twelve versions average less.</p>
+<div class="actions"><a href="#results" class="primary">Compare methods ↓</a><a href="https://123456arshia.github.io/PacMan-Multi-Agent-RL/paper.pdf">Read the paper ↗</a></div>
+<div class="byline"><b>Arshia Taghavinejad</b> &nbsp;·&nbsp; Python, PyTorch and C++20</div>
+</div>
+<div class="caseblock">
+<div class="case">
+<div class="line"><span class="kicker">Episode replay</span><select aria-label="Replay policy" id="player">
+<option value="horizon_il">Time + penalty + mask</option><option value="base">Original hybrid</option><option value="qr">QR-DQN</option><option value="flow">Flow matching</option></select></div>
+<svg id="board" role="img" aria-label="Agent positions and trails over the last 12 moves" viewBox="0 0 580 360"></svg>
+<div class="legend"><span><i></i>Evader</span><span><i></i>Pursuer A</span><span><i></i>Pursuer B</span></div>
+<div class="controls">
+<button id="start" aria-label="Go to start" title="Start">⇤</button>
+<button id="prev" aria-label="Previous move">‹</button>
+<input id="step" type="range" value="15" min="0" max="65" aria-label="Move number">
+<button id="next" aria-label="Next move">›</button>
+<button id="end" aria-label="Go to outcome" title="Outcome">⇥</button>
+<output id="counter" for="step"></output>
+</div>
+<div id="conclusion" aria-live="polite"></div>
+</div>
+<p class="note">Maze 6004 · Seed 0 · Start 2. This is the first start on this map and seed where the time-aware model captures and the original hybrid times out. It was chosen because the outcomes differ. Drag the slider to inspect a move.</p>
+</div>
+</section>
+<section class="facts" aria-label="Study size">
+<div class="fact"><strong>12</strong>fine-tuned configurations</div>
+<div class="fact"><strong>10</strong>training seeds each</div>
+<div class="fact"><strong>2,400</strong>shared test starts</div>
+<div class="fact"><strong>12</strong>maps from three generators</div>
+</section>
+<section id="results">
+<div class="eyebrow">01 &nbsp;/&nbsp; Results on twelve maps</div>
+<h2>The teacher sets the bar.</h2>
+<p>Every policy starts from the same imitation teacher. Most of them lose skill during reinforcement learning. Five-step targets and a penalty for departing from the teacher limit the damage. Neither brings the average back to the teacher’s level.</p>
+<div class="filters">
+<label>Test layouts<select id="maps"><option value="all">All 12 maps</option><option value="maze">Mazes</option><option value="rooms">Rooms</option><option value="open">Open arenas</option></select></label>
+<label>Training seed<select id="seed"><option value="all">All 10 seeds</option></select></label>
+<label>Compare with<select id="ref"><option value="teacher">Frozen teacher</option><option value="base">Original hybrid</option><option value="qr">QR-DQN</option><option value="flow">Flow matching</option><option value="imitate">Teacher penalty</option></select></label>
+<button class="reset" id="reset">Reset filters</button>
+</div>
+<p id="comparison" aria-live="polite"></p>
+<table aria-label="Capture on selected maps and seeds">
+<thead><tr><th>Method</th><th class="ncol">Captures / episodes</th><th>Capture</th><th>Seed SD</th><th>Gap</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Gap and sample standard deviation (SD) are in percentage points. Each map has 200 starting cases shared across methods and seeds. The 95% interval redraws both the ten training seeds and the selected maps, so it covers new training runs and new maps from the same generators. With four maps it is likely too narrow. Comparisons are exploratory and unadjusted.</p>
+</section>
+<section id="method">
+<div class="eyebrow">02 &nbsp;/&nbsp; Method and interpretation</div>
+<h2>One controller, two pursuers.</h2>
+<div class="twocol">
+<div><h3>How it chooses</h3><p>A graph network scores every legal pair of moves. Two pairs are linked when just one pursuer’s move differs. The controller sees all positions and learns about the map from 43 hand-made features, such as shortest-path distances. The pursuers do not decide separately.</p></div>
+<div><h3>A fairer test on 36 new maps</h3><p>A second study gave three learning methods the same teacher penalty and five-step targets, with up to four times more training. The teacher captured 58.2%. The best average was 61.2%, and the 95% interval for the gain runs from −1.8 to 7.8 points. No version was reliably better.</p></div>
+<div><h3>The evader changes the ranking</h3><p>The evader follows a worst-case plan and was the only training opponent. If it makes a random move 10% of the time, a scripted team goes from 18.7% to 99.4%. QR-DQN reaches 79.5%. Training without the teacher penalty made controllers worse at this easier game.</p></div>
+<div><h3>What remains open</h3><p>Five-step targets beat the teacher in the 12 new mazes, a pattern noticed only afterwards. It needs a fresh test. So does an evader that adapts to its pursuers. All maps come from the same three generators, so other layouts are untested.</p></div>
+</div>
+<div class="actions"><a class="primary" href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main/results/controls/ANALYSIS.md">Read the analysis ↗</a><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main/docs/CONTROLS.md">Reproduce the study ↗</a><a href="https://colab.research.google.com/github/123456Arshia/PacMan-Multi-Agent-RL/blob/main/notebooks/Pursuit-Controls.ipynb">Open in Colab ↗</a></div>
+</section></main>
+<footer><span>Arshia Taghavinejad · Research project</span><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/tree/main/results">Data and checkpoints ↗</a></footer>
+<noscript>JavaScript is required for the interactive trajectory and results table. All values are in the linked report.</noscript>
+<script>
+const data={"trace":{"map":"horizon_maze_b_s6004","seed":0,"start_id":2,"selection":"First start ID on this map and seed where horizon_il captures and base times out. Illustrative only.","coordinates":"Zero-based [x,y] from top left. Each frame lists evader, pursuer A and pursuer B.","grid":["#############################","#.................#...#######","#.#############.#.#.#.#######","#.......#####...#...#.#######","#####.#.#####.###.###.#######","#.....#.#####...#...#.......#","#.#####.#######.###.#.#######","#.........#####...#...#######","#.#.#####.#######.#.#.#######","#.....#.........#...#.#######","#####.#.#######.###.#.#######","#####.#.............#...#...#","#####.#.#########.#####.###.#","#.....#...............#...#.#","#.#.#.###.#######.#.#.###.#.#","#...#.#...#######.#.....#...#","#.###.#.#.#######.#####.###.#","#.....#...#######...........#","#############################","#############################"],"initial":[[8,1],[21,13],[15,11]],"policies":{"horizon_il":{"captured":true,"steps":65,"capture_type":"swap","frames":[[[8,1],[21,13],[15,11]],[[8,1],[20,13],[16,11]],[[9,1],[19,13],[17,11]],[[8,1],[18,13],[18,11]],[[7,1],[17,13],[19,11]],[[7,1],[17,12],[19,10]],[[6,1],[17,11],[19,9]],[[5,1],[16,11],[19,8]],[[4,1],[15,11],[19,7]],[[3,1],[15,10],[19,6]],[[2,1],[15,9],[19,5]],[[1,1],[14,9],[18,5]],[[1,2],[13,9],[17,5]],[[1,3],[12,9],[17,4]],[[2,3],[11,9],[17,3]],[[3,3],[10,9],[17,2]],[[4,3],[9,9],[17,1]],[[5,3],[9,8],[16,1]],[[5,4],[9,7],[15,1]],[[5,5],[8,7],[14,1]],[[4,5],[7,7],[13,1]],[[3,5],[6,7],[12,1]],[[2,5],[5,7],[11,1]],[[1,5],[4,7],[10,1]],[[1,6],[3,7],[9,1]],[[1,7],[2,7],[8,1]],[[1,8],[1,7],[7,1]],[[1,9],[2,7],[6,1]],[[2,9],[3,7],[5,1]],[[3,9],[3,8],[4,1]],[[4,9],[3,9],[3,1]],[[5,9],[4,9],[2,1]],[[5,10],[5,9],[1,1]],[[5,11],[5,10],[1,2]],[[5,12],[5,11],[1,3]],[[5,13],[5,12],[2,3]],[[4,13],[5,13],[3,3]],[[3,13],[4,13],[4,3]],[[3,14],[3,13],[5,3]],[[3,15],[3,14],[5,4]],[[2,15],[3,15],[5,5]],[[1,15],[2,15],[4,5]],[[1,16],[1,15],[3,5]],[[1,17],[1,16],[2,5]],[[2,17],[1,17],[1,5]],[[3,17],[2,17],[1,6]],[[4,17],[3,17],[1,7]],[[5,17],[4,17],[1,8]],[[5,16],[5,17],[1,9]],[[5,15],[5,16],[2,9]],[[5,14],[5,15],[3,9]],[[5,13],[5,14],[4,9]],[[4,13],[5,13],[5,9]],[[3,13],[4,13],[5,10]],[[3,14],[3,13],[5,11]],[[3,15],[3,14],[5,12]],[[2,15],[3,15],[5,13]],[[1,15],[2,15],[4,13]],[[1,16],[1,15],[3,13]],[[1,17],[1,16],[3,14]],[[2,17],[1,17],[3,13]],[[3,17],[2,17],[4,13]],[[4,17],[3,17],[5,13]],[[5,17],[4,17],[5,14]],[[5,16],[5,17],[5,15]],[[5,15],[5,16],[5,16]]]},"base":{"captured":false,"steps":100,"capture_type":null,"frames":[[[8,1],[21,13],[15,11]],[[8,1],[20,13],[16,11]],[[9,1],[19,13],[17,11]],[[8,1],[18,13],[18,11]],[[7,1],[17,13],[19,11]],[[7,1],[17,12],[19,10]],[[6,1],[17,11],[19,9]],[[5,1],[18,11],[19,8]],[[4,1],[17,11],[19,7]],[[3,1],[16,11],[19,6]],[[2,1],[15,11],[19,5]],[[2,1],[15,10],[18,5]],[[2,1],[15,9],[17,5]],[[1,1],[15,10],[17,4]],[[1,2],[15,9],[17,3]],[[1,2],[15,10],[17,2]],[[1,2],[15,11],[17,1]],[[1,3],[16,11],[16,1]],[[1,2],[17,11],[15,1]],[[1,2],[18,11],[14,1]],[[1,2],[19,11],[13,1]],[[1,2],[19,10],[12,1]],[[1,1],[19,9],[11,1]],[[1,1],[19,8],[10,1]],[[2,1],[19,9],[9,1]],[[1,1],[19,8],[8,1]],[[1,2],[19,9],[7,1]],[[1,3],[19,10],[6,1]],[[2,3],[19,11],[5,1]],[[1,3],[18,11],[4,1]],[[1,3],[17,11],[3,1]],[[2,3],[18,11],[2,1]],[[3,3],[19,11],[1,1]],[[4,3],[19,10],[1,2]],[[4,3],[19,9],[1,3]],[[4,3],[19,10],[2,3]],[[5,3],[19,11],[3,3]],[[5,4],[19,10],[4,3]],[[5,4],[19,9],[5,3]],[[5,5],[18,9],[4,3]],[[4,5],[19,9],[5,3]],[[3,5],[19,10],[5,4]],[[4,5],[19,11],[5,5]],[[3,5],[18,11],[5,4]],[[4,5],[17,11],[5,5]],[[3,5],[17,12],[5,4]],[[4,5],[17,11],[5,5]],[[3,5],[17,12],[5,4]],[[3,5],[17,11],[5,5]],[[3,5],[16,11],[4,5]],[[2,5],[15,11],[5,5]],[[1,5],[15,10],[4,5]],[[2,5],[15,9],[3,5]],[[1,5],[14,9],[2,5]],[[1,6],[13,9],[1,5]],[[1,7],[12,9],[1,6]],[[2,7],[11,9],[1,7]],[[3,7],[10,9],[2,7]],[[4,7],[9,9],[3,7]],[[5,7],[9,8],[4,7]],[[6,7],[9,7],[5,7]],[[7,7],[8,7],[6,7]],[[7,6],[7,7],[7,7]],[[7,5],[8,7],[7,6]],[[7,4],[7,7],[7,5]],[[7,3],[7,6],[7,4]],[[6,3],[7,5],[7,3]],[[5,3],[7,4],[6,3]],[[4,3],[7,3],[5,3]],[[3,3],[6,3],[4,3]],[[2,3],[5,3],[3,3]],[[1,3],[4,3],[2,3]],[[1,2],[5,3],[1,3]],[[1,1],[5,4],[2,3]],[[2,1],[5,3],[1,3]],[[3,1],[6,3],[1,2]],[[4,1],[7,3],[1,1]],[[4,1],[7,4],[2,1]],[[5,1],[7,5],[3,1]],[[5,1],[7,6],[4,1]],[[6,1],[7,5],[3,1]],[[5,1],[7,6],[4,1]],[[6,1],[7,5],[3,1]],[[5,1],[7,6],[4,1]],[[6,1],[7,5],[3,1]],[[6,1],[7,6],[4,1]],[[7,1],[7,7],[5,1]],[[8,1],[8,7],[6,1]],[[9,1],[9,7],[7,1]],[[10,1],[9,8],[8,1]],[[11,1],[9,9],[9,1]],[[12,1],[10,9],[10,1]],[[13,1],[11,9],[11,1]],[[14,1],[10,9],[12,1]],[[15,1],[9,9],[13,1]],[[16,1],[9,8],[14,1]],[[16,1],[9,7],[15,1]],[[17,1],[8,7],[14,1]],[[16,1],[9,7],[15,1]],[[17,1],[8,7],[14,1]],[[17,2],[9,7],[15,1]]]},"qr":{"captured":true,"steps":75,"capture_type":"same_cell","frames":[[[8,1],[21,13],[15,11]],[[8,1],[20,13],[16,11]],[[9,1],[19,13],[17,11]],[[8,1],[18,13],[18,11]],[[7,1],[17,13],[17,11]],[[7,1],[17,12],[18,11]],[[6,1],[17,11],[19,11]],[[5,1],[16,11],[19,10]],[[4,1],[15,11],[19,9]],[[3,1],[15,10],[18,9]],[[2,1],[15,9],[19,9]],[[1,1],[14,9],[19,8]],[[1,2],[13,9],[19,7]],[[1,3],[12,9],[19,6]],[[2,3],[11,9],[19,5]],[[3,3],[10,9],[18,5]],[[4,3],[9,9],[17,5]],[[5,3],[9,8],[17,4]],[[5,4],[9,7],[17,3]],[[5,5],[8,7],[17,2]],[[4,5],[7,7],[17,1]],[[3,5],[6,7],[16,1]],[[2,5],[5,7],[15,1]],[[1,5],[4,7],[14,1]],[[1,6],[3,7],[13,1]],[[1,7],[2,7],[12,1]],[[1,8],[3,7],[11,1]],[[1,9],[3,8],[10,1]],[[1,8],[3,9],[9,1]],[[1,8],[3,8],[8,1]],[[1,8],[3,7],[7,1]],[[1,9],[3,8],[6,1]],[[1,9],[3,9],[5,1]],[[1,8],[2,9],[4,1]],[[1,7],[3,9],[3,1]],[[1,8],[3,8],[2,1]],[[1,8],[3,7],[1,1]],[[1,8],[3,8],[1,2]],[[1,9],[3,7],[1,3]],[[1,8],[3,8],[2,3]],[[1,9],[3,9],[3,3]],[[1,8],[2,9],[4,3]],[[1,8],[1,9],[5,3]],[[1,7],[2,9],[6,3]],[[2,7],[3,9],[7,3]],[[3,7],[3,8],[7,4]],[[2,7],[3,9],[7,5]],[[2,7],[3,8],[7,6]],[[2,7],[3,7],[7,7]],[[1,7],[2,7],[6,7]],[[1,8],[1,7],[7,7]],[[1,9],[1,8],[6,7]],[[2,9],[1,9],[5,7]],[[3,9],[2,9],[4,7]],[[4,9],[3,9],[3,7]],[[5,9],[4,9],[3,8]],[[5,10],[5,9],[3,9]],[[5,11],[5,10],[4,9]],[[5,12],[5,11],[5,9]],[[5,13],[5,12],[5,10]],[[4,13],[5,13],[5,11]],[[3,13],[4,13],[5,12]],[[2,13],[3,13],[5,13]],[[1,13],[2,13],[4,13]],[[1,14],[1,13],[3,13]],[[1,15],[1,14],[2,13]],[[1,16],[1,15],[1,13]],[[1,17],[1,16],[1,14]],[[2,17],[1,17],[1,15]],[[3,17],[2,17],[1,14]],[[4,17],[3,17],[1,13]],[[5,17],[4,17],[2,13]],[[5,16],[5,17],[3,13]],[[5,15],[5,16],[4,13]],[[5,14],[5,15],[5,13]],[[5,14],[5,14],[5,14]]]},"flow":{"captured":true,"steps":73,"capture_type":"same_cell","frames":[[[8,1],[21,13],[15,11]],[[8,1],[20,13],[16,11]],[[9,1],[19,13],[17,11]],[[8,1],[18,13],[18,11]],[[7,1],[17,13],[19,11]],[[7,1],[17,12],[19,10]],[[6,1],[17,11],[19,9]],[[5,1],[16,11],[18,9]],[[4,1],[15,11],[19,9]],[[3,1],[15,10],[19,8]],[[2,1],[15,9],[19,7]],[[1,1],[14,9],[19,6]],[[1,2],[13,9],[19,5]],[[1,3],[12,9],[18,5]],[[2,3],[11,9],[17,5]],[[3,3],[10,9],[17,4]],[[4,3],[9,9],[17,3]],[[5,3],[9,8],[17,2]],[[5,4],[9,7],[17,1]],[[5,5],[8,7],[16,1]],[[4,5],[7,7],[15,1]],[[3,5],[6,7],[14,1]],[[2,5],[5,7],[13,1]],[[1,5],[4,7],[12,1]],[[1,6],[3,7],[11,1]],[[1,7],[2,7],[10,1]],[[1,8],[3,7],[9,1]],[[1,9],[3,8],[8,1]],[[1,8],[3,9],[7,1]],[[1,8],[3,8],[6,1]],[[1,8],[3,7],[5,1]],[[1,9],[3,8],[4,1]],[[1,9],[3,9],[3,1]],[[1,8],[2,9],[2,1]],[[1,7],[3,9],[1,1]],[[1,8],[3,8],[1,2]],[[1,8],[3,9],[1,3]],[[1,8],[3,8],[2,3]],[[1,9],[3,9],[3,3]],[[1,8],[2,9],[4,3]],[[1,7],[1,9],[5,3]],[[2,7],[1,8],[6,3]],[[2,7],[1,9],[7,3]],[[1,7],[2,9],[7,4]],[[2,7],[1,9],[7,5]],[[1,7],[2,9],[7,6]],[[1,6],[1,9],[7,7]],[[1,7],[1,8],[7,6]],[[2,7],[1,7],[7,7]],[[3,7],[2,7],[6,7]],[[3,8],[3,7],[5,7]],[[3,9],[3,8],[4,7]],[[4,9],[3,9],[3,7]],[[5,9],[4,9],[3,8]],[[5,10],[5,9],[3,9]],[[5,11],[5,10],[4,9]],[[5,12],[5,11],[5,9]],[[5,13],[5,12],[5,10]],[[4,13],[5,13],[5,11]],[[3,13],[4,13],[5,12]],[[2,13],[3,13],[5,13]],[[1,13],[2,13],[4,13]],[[1,14],[1,13],[3,13]],[[1,15],[1,14],[2,13]],[[1,16],[1,15],[1,13]],[[1,17],[1,16],[1,14]],[[2,17],[1,17],[1,15]],[[3,17],[2,17],[1,14]],[[4,17],[3,17],[1,13]],[[5,17],[4,17],[2,13]],[[5,16],[5,17],[3,13]],[[5,15],[5,16],[4,13]],[[5,14],[5,15],[5,13]],[[5,14],[5,14],[5,14]]]}}},"counts":{"base":{"horizon_maze_b_s6003":[103,78,176,7,92,184,51,43,84,80],"horizon_maze_b_s6004":[133,35,93,2,37,156,5,13,72,57],"horizon_maze_nb_s6101":[22,5,25,0,5,44,2,3,12,12],"horizon_maze_nb_s6102":[121,43,134,4,18,186,17,25,43,51],"horizon_rooms_b_s6201":[200,151,199,183,200,198,199,119,196,187],"horizon_rooms_b_s6202":[11,12,43,41,51,21,7,5,7,14],"horizon_rooms_nb_s6301":[51,35,58,42,73,37,18,15,19,30],"horizon_rooms_nb_s6302":[39,19,26,39,27,30,15,7,16,21],"horizon_open_b_s6401":[189,146,160,180,199,179,200,154,152,180],"horizon_open_b_s6402_draw2":[170,157,180,142,156,138,164,111,153,155],"horizon_open_nb_s6501":[43,17,56,49,70,46,13,13,17,21],"horizon_open_nb_s6502":[96,46,80,84,99,80,14,17,94,22]},"clock":{"horizon_maze_b_s6003":[96,115,177,24,121,173,71,30,61,88],"horizon_maze_b_s6004":[82,48,152,11,83,110,19,6,75,56],"horizon_maze_nb_s6101":[6,12,24,2,22,30,2,2,17,11],"horizon_maze_nb_s6102":[61,120,140,17,97,182,35,13,35,63],"horizon_rooms_b_s6201":[198,180,199,169,200,200,196,92,199,190],"horizon_rooms_b_s6202":[7,9,62,34,60,29,11,3,6,18],"horizon_rooms_nb_s6301":[39,17,67,28,72,38,25,9,20,27],"horizon_rooms_nb_s6302":[22,15,70,18,30,30,18,5,16,24],"horizon_open_b_s6401":[192,147,170,135,166,169,190,72,171,198],"horizon_open_b_s6402_draw2":[157,143,178,127,162,150,139,81,146,155],"horizon_open_nb_s6501":[25,18,80,35,90,50,32,8,17,27],"horizon_open_nb_s6502":[68,78,109,41,60,78,67,11,90,33]},"nstep":{"horizon_maze_b_s6003":[169,186,195,179,183,185,149,190,183,183],"horizon_maze_b_s6004":[164,132,81,149,129,140,109,178,108,130],"horizon_maze_nb_s6101":[31,28,29,22,39,37,26,16,25,39],"horizon_maze_nb_s6102":[177,159,154,174,168,167,102,173,155,171],"horizon_rooms_b_s6201":[193,189,199,197,197,200,197,196,200,199],"horizon_rooms_b_s6202":[58,59,76,120,113,90,86,96,74,95],"horizon_rooms_nb_s6301":[93,78,70,101,129,68,57,94,93,103],"horizon_rooms_nb_s6302":[75,51,67,119,132,40,65,129,66,104],"horizon_open_b_s6401":[148,179,197,180,198,188,166,170,174,171],"horizon_open_b_s6402_draw2":[152,161,163,166,167,163,146,191,169,169],"horizon_open_nb_s6501":[96,76,95,99,115,73,86,111,102,106],"horizon_open_nb_s6502":[131,107,128,133,135,145,109,139,141,137]},"imitate":{"horizon_maze_b_s6003":[158,149,173,165,161,176,177,162,170,170],"horizon_maze_b_s6004":[138,121,125,125,105,138,124,142,145,134],"horizon_maze_nb_s6101":[49,51,48,48,44,46,38,44,54,55],"horizon_maze_nb_s6102":[163,136,167,160,151,165,161,148,161,166],"horizon_rooms_b_s6201":[199,199,200,200,200,199,200,197,199,200],"horizon_rooms_b_s6202":[139,126,139,123,144,133,132,130,125,140],"horizon_rooms_nb_s6301":[67,56,63,85,68,67,67,68,74,49],"horizon_rooms_nb_s6302":[79,68,72,48,59,59,83,67,59,54],"horizon_open_b_s6401":[200,200,197,200,199,200,196,196,198,178],"horizon_open_b_s6402_draw2":[187,185,178,195,192,195,172,194,193,194],"horizon_open_nb_s6501":[66,48,56,77,60,59,52,68,64,53],"horizon_open_nb_s6502":[87,85,113,108,98,96,111,107,109,104]},"priority":{"horizon_maze_b_s6003":[94,89,107,11,41,196,109,137,38,150],"horizon_maze_b_s6004":[37,58,47,7,12,147,41,137,21,72],"horizon_maze_nb_s6101":[3,9,13,1,2,26,9,32,9,22],"horizon_maze_nb_s6102":[60,38,62,5,8,170,60,184,17,119],"horizon_rooms_b_s6201":[198,184,200,129,195,200,199,199,187,186],"horizon_rooms_b_s6202":[24,58,24,47,50,59,48,35,27,20],"horizon_rooms_nb_s6301":[62,52,24,48,75,57,73,47,42,57],"horizon_rooms_nb_s6302":[28,53,23,32,28,41,37,31,28,32],"horizon_open_b_s6401":[176,185,175,192,198,199,192,180,159,164],"horizon_open_b_s6402_draw2":[157,165,145,134,143,157,161,162,159,162],"horizon_open_nb_s6501":[46,88,25,32,43,74,43,60,43,24],"horizon_open_nb_s6502":[99,131,16,45,67,89,86,79,98,24]},"calibrate":{"horizon_maze_b_s6003":[65,141,60,44,83,22,13,95,43,36],"horizon_maze_b_s6004":[20,58,38,8,20,6,3,34,18,27],"horizon_maze_nb_s6101":[3,25,30,4,8,1,1,4,7,12],"horizon_maze_nb_s6102":[39,74,31,22,26,3,6,75,17,16],"horizon_rooms_b_s6201":[91,143,161,72,76,54,7,117,94,20],"horizon_rooms_b_s6202":[9,41,48,9,8,5,1,9,11,3],"horizon_rooms_nb_s6301":[17,30,60,15,19,14,5,21,19,12],"horizon_rooms_nb_s6302":[14,37,64,11,17,10,3,16,19,4],"horizon_open_b_s6401":[151,163,176,84,81,49,2,184,122,7],"horizon_open_b_s6402_draw2":[92,87,127,57,71,34,22,96,78,39],"horizon_open_nb_s6501":[15,70,60,10,10,7,6,16,14,16],"horizon_open_nb_s6502":[44,79,96,27,14,25,3,52,49,4]},"mask":{"horizon_maze_b_s6003":[40,26,142,4,72,96,95,21,16,109],"horizon_maze_b_s6004":[1,6,101,0,6,59,28,0,9,78],"horizon_maze_nb_s6101":[3,3,35,0,1,21,6,1,2,17],"horizon_maze_nb_s6102":[9,10,141,4,5,87,50,7,12,88],"horizon_rooms_b_s6201":[142,68,199,18,181,99,196,23,148,176],"horizon_rooms_b_s6202":[6,3,37,1,8,12,8,0,10,15],"horizon_rooms_nb_s6301":[14,7,58,3,17,20,18,0,22,23],"horizon_rooms_nb_s6302":[7,4,23,2,19,8,16,0,15,16],"horizon_open_b_s6401":[139,96,156,35,106,93,175,27,170,161],"horizon_open_b_s6402_draw2":[147,104,162,13,152,143,168,24,103,172],"horizon_open_nb_s6501":[11,9,49,2,16,36,11,5,23,14],"horizon_open_nb_s6502":[1,2,87,7,44,33,7,10,77,14]},"clock_il":{"horizon_maze_b_s6003":[151,153,168,151,167,178,171,163,159,171],"horizon_maze_b_s6004":[126,124,124,96,110,137,122,141,113,135],"horizon_maze_nb_s6101":[50,51,48,47,45,41,44,52,45,51],"horizon_maze_nb_s6102":[160,157,168,163,154,166,163,157,159,167],"horizon_rooms_b_s6201":[199,198,199,199,200,199,200,199,198,199],"horizon_rooms_b_s6202":[138,129,137,121,142,131,128,131,134,135],"horizon_rooms_nb_s6301":[59,58,61,74,70,77,77,63,65,48],"horizon_rooms_nb_s6302":[75,88,78,45,82,46,80,55,56,56],"horizon_open_b_s6401":[199,199,200,200,199,199,196,196,180,181],"horizon_open_b_s6402_draw2":[191,183,180,186,191,192,169,193,197,196],"horizon_open_nb_s6501":[59,55,59,76,66,59,52,65,71,53],"horizon_open_nb_s6502":[85,106,115,89,109,97,110,113,75,82]},"horizon_il":{"horizon_maze_b_s6003":[157,158,172,161,165,177,174,167,159,169],"horizon_maze_b_s6004":[124,113,133,104,101,132,126,113,110,134],"horizon_maze_nb_s6101":[48,54,50,49,45,39,46,48,52,49],"horizon_maze_nb_s6102":[157,149,172,162,157,163,162,143,159,170],"horizon_rooms_b_s6201":[200,200,199,199,200,199,200,199,198,198],"horizon_rooms_b_s6202":[140,127,144,124,137,135,139,140,118,134],"horizon_rooms_nb_s6301":[76,53,80,84,70,66,75,73,54,59],"horizon_rooms_nb_s6302":[81,78,74,57,53,60,86,56,55,71],"horizon_open_b_s6401":[199,199,198,197,200,197,200,194,188,196],"horizon_open_b_s6402_draw2":[186,184,191,195,186,195,186,196,195,189],"horizon_open_nb_s6501":[60,51,59,64,54,63,53,64,58,47],"horizon_open_nb_s6502":[94,108,106,106,104,91,112,110,95,117]},"full":{"horizon_maze_b_s6003":[183,162,171,157,160,171,172,162,158,183],"horizon_maze_b_s6004":[130,116,139,99,110,112,118,129,133,134],"horizon_maze_nb_s6101":[43,54,48,45,44,44,48,31,49,52],"horizon_maze_nb_s6102":[176,166,179,158,156,160,175,170,178,170],"horizon_rooms_b_s6201":[167,196,179,199,200,200,200,189,198,176],"horizon_rooms_b_s6202":[99,92,117,146,148,137,110,105,113,113],"horizon_rooms_nb_s6301":[70,80,59,103,78,72,85,80,56,54],"horizon_rooms_nb_s6302":[22,56,24,78,67,48,43,32,73,35],"horizon_open_b_s6401":[193,194,189,199,199,173,192,198,198,154],"horizon_open_b_s6402_draw2":[182,185,184,187,184,185,182,167,178,178],"horizon_open_nb_s6501":[70,70,73,101,66,54,59,58,70,60],"horizon_open_nb_s6502":[127,131,116,125,134,97,110,130,136,117]},"qr":{"horizon_maze_b_s6003":[186,182,180,187,189,177,155,178,200,167],"horizon_maze_b_s6004":[154,88,156,165,175,91,120,112,150,122],"horizon_maze_nb_s6101":[52,24,62,60,51,40,32,33,25,55],"horizon_maze_nb_s6102":[152,165,148,167,172,131,91,115,174,110],"horizon_rooms_b_s6201":[189,188,180,165,193,192,142,188,188,140],"horizon_rooms_b_s6202":[142,141,111,118,138,94,75,89,148,59],"horizon_rooms_nb_s6301":[79,57,62,80,78,44,46,59,105,44],"horizon_rooms_nb_s6302":[114,75,72,77,112,66,58,76,97,53],"horizon_open_b_s6401":[165,115,111,104,152,128,101,116,171,98],"horizon_open_b_s6402_draw2":[153,151,134,135,132,119,108,123,183,115],"horizon_open_nb_s6501":[92,68,72,81,85,53,62,72,89,63],"horizon_open_nb_s6502":[113,106,95,106,105,88,87,83,113,44]},"flow":{"horizon_maze_b_s6003":[199,166,152,157,169,186,140,182,199,157],"horizon_maze_b_s6004":[130,124,65,107,144,141,123,129,103,84],"horizon_maze_nb_s6101":[43,49,31,37,40,32,33,57,27,43],"horizon_maze_nb_s6102":[162,141,53,127,153,126,101,116,174,108],"horizon_rooms_b_s6201":[190,35,174,179,187,186,182,186,192,168],"horizon_rooms_b_s6202":[139,29,80,119,117,109,104,128,163,90],"horizon_rooms_nb_s6301":[77,4,41,92,70,65,56,41,73,49],"horizon_rooms_nb_s6302":[93,36,69,120,107,121,87,70,130,62],"horizon_open_b_s6401":[181,69,102,163,181,134,124,159,159,106],"horizon_open_b_s6402_draw2":[128,77,110,164,157,156,136,142,157,122],"horizon_open_nb_s6501":[93,27,43,81,86,44,76,76,61,40],"horizon_open_nb_s6502":[110,24,48,116,107,98,97,81,119,45]},"teacher":{"horizon_maze_b_s6003":[159,138,150,164,158,177,162,151,168,160],"horizon_maze_b_s6004":[132,109,106,122,115,133,123,125,101,114],"horizon_maze_nb_s6101":[50,44,46,41,46,54,31,44,42,40],"horizon_maze_nb_s6102":[161,148,159,163,166,165,162,159,161,166],"horizon_rooms_b_s6201":[200,198,200,199,199,199,200,200,199,200],"horizon_rooms_b_s6202":[149,155,156,149,146,148,151,153,141,148],"horizon_rooms_nb_s6301":[95,92,80,87,95,102,89,92,88,76],"horizon_rooms_nb_s6302":[76,100,83,91,95,74,80,89,109,98],"horizon_open_b_s6401":[199,198,199,200,200,200,198,200,200,200],"horizon_open_b_s6402_draw2":[194,192,189,189,193,190,185,191,191,188],"horizon_open_nb_s6501":[66,58,87,93,100,65,64,60,73,54],"horizon_open_nb_s6502":[127,134,168,140,139,155,137,152,135,108]}},"maps":{"horizon_maze_b_s6003":"maze","horizon_maze_b_s6004":"maze","horizon_maze_nb_s6101":"maze","horizon_maze_nb_s6102":"maze","horizon_rooms_b_s6201":"rooms","horizon_rooms_b_s6202":"rooms","horizon_rooms_nb_s6301":"rooms","horizon_rooms_nb_s6302":"rooms","horizon_open_b_s6401":"open","horizon_open_b_s6402_draw2":"open","horizon_open_nb_s6501":"open","horizon_open_nb_s6502":"open"}};
+const el=id=>document.getElementById(id);
+const tr=data.trace, board=el('board'), step=el('step');
+const xy=p=>[20*p[0]+10,20*p[1]];
+const colors=['#ffcb63','#61e7b3','#a6bdff'];
+let paths='';
+tr.grid.forEach((row,y)=>[...row].forEach((cell,x)=>{
+  if(cell!=='.')return;
+  const [cx,cy]=xy([x,y]);
+  paths+='M'+cx+' '+cy;
+  if(row[x+1]==='.')paths+='h20h-20';
+  if(tr.grid[y+1][x]==='.')paths+='v20';
+}));
+const floor='<path d="'+paths+'" fill="none" stroke="#34535d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+function draw(){
+  const run=tr.policies[el('player').value];
+  step.max=run.steps;
+  const t=Number(step.value), pts=run.frames[t];
+  let out=floor;
+  for(let i=0;i<3;i++){
+    for(let k=Math.max(1,t-11);k<=t;k++){
+      const prev=xy(run.frames[k-1][i]),next=xy(run.frames[k][i]);
+      out+='<path fill="none" d="M'+prev.join(' ')+'L'+next.join(' ')+'" stroke="'+colors[i]+'" opacity="'+(.9-(t-k)*.064)+'" stroke-width="5" stroke-linecap="round"/>';
+    }
+  }
+  pts.forEach((p,i)=>{
+    const [x,y]=xy(p), same=pts.map((v,j)=>String(v)===String(p)?j:-1).filter(j=>j>=0);
+    const scale=same.length===1?1:.7;
+    const offset=10*(same.indexOf(i)-(same.length-1)/2);
+    const sym=['<circle r="9"/>','<rect x="-8" y="-8" width="16" height="16" rx="2"/>','<path d="M0 -11L11 0 0 11 -11 0Z"/>'][i];
+    out+='<g transform="translate('+(x+offset)+' '+y+') scale('+scale+')" stroke="#102d38" stroke-width="2" fill="'+colors[i]+'">'+sym+'</g>';
+  });
+  board.innerHTML=out;
+  board.setAttribute('aria-label','Move '+t+'. Evader at '+pts[0]+', A at '+pts[1]+', B at '+pts[2]+'. Last twelve moves shown as trails.');
+  el('counter').textContent=t+' / '+run.steps;
+  el('prev').disabled=el('start').disabled=t===0;
+  el('next').disabled=el('end').disabled=t===run.steps;
+  el('conclusion').textContent=(run.captured?'Capture on move '+run.steps+(run.capture_type==='swap'?' · Swapped cells':' · Same cell'):'Timeout after 100 moves')+' · Last 12 moves shown';
+}
+step.oninput=draw;
+el('player').onchange=()=>{const atEnd=step.value===step.max;step.max=tr.policies[el('player').value].steps;if(atEnd)step.value=step.max;draw()};
+for(const [id,move] of Object.entries({start:()=>0,prev:t=>t-1,next:t=>t+1,end:()=>step.max})){
+  el(id).onclick=()=>{step.value=move(+step.value); draw()};
+}
+const names={teacher:'Frozen teacher (no RL)',base:'Original hybrid',clock:'Remaining time',nstep:'Five-step targets',imitate:'Teacher penalty',priority:'Prioritized replay',calibrate:'Brier loss',mask:'Timing mask',clock_il:'Time + teacher penalty',horizon_il:'Time + penalty + mask',full:'All six changes',qr:'QR-DQN',flow:'Flow matching'};
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>Math.sqrt(a.reduce((s,x)=>s+(x-mean(a))**2,0)/(a.length-1));
+const signed=(x,n=2)=>(x>0?'+':'')+x.toFixed(n).replace('-','−');
+// Percentile bootstrap that redraws maps and seeds independently, with a fixed random stream.
+function interval(d){
+  let state=20261225;
+  const rnd=()=>{state=state+0x6D2B79F5|0;let t=Math.imul(state^state>>>15,1|state);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pick=n=>Array.from({length:n},()=>Math.floor(rnd()*n)), draws=[];
+  for(let i=0;i<4000;i++){
+    const cols=pick(d[0].length);
+    draws.push(mean(pick(d.length).map(m=>mean(cols.map(s=>d[m][s])))));
+  }
+  draws.sort((a,b)=>a-b);
+  return [draws[99],draws[3899]];
+}
+const fmt=x=>x.toLocaleString('en-US');
+const maps=el('maps'),seed=el('seed'),ref=el('ref');
+for(const [m,f] of Object.entries(data.maps)){
+  maps.add(new Option(f[0].toUpperCase()+f.slice(1)+' '+m.match(/s(\d{4})/)[1],m));
+}
+for(let s=0;s<10;s++)seed.add(new Option('Seed '+s,s));
+function update(){
+  const ms=Object.keys(data.maps).filter(m=>maps.value==='all'||maps.value===m||data.maps[m]===maps.value);
+  const ss=seed.value==='all'?[0,1,2,3,4,5,6,7,8,9]:[+seed.value];
+  const total=200*ms.length;
+  const rates=k=>ss.map(s=>ms.reduce((n,m)=>n+data.counts[k][m][s],0)*100/total);
+  const gap=k=>rates(k).map((r,i)=>r-rates(ref.value)[i]);
+  const d=gap('horizon_il'),delta=mean(d);
+  const [low,high]=ss.length===10&&ms.length>1?interval(ms.map(m=>ss.map(s=>(data.counts.horizon_il[m][s]-data.counts[ref.value][m][s])/2))):[];
+  el('comparison').textContent='Time + penalty + mask vs. '+names[ref.value]+'  ·  '+signed(delta)+' points'+(ss.length===10?(low===undefined?'':'  ·  95% interval '+signed(low,1)+' to '+signed(high,1))+'  ·  Ahead in '+d.filter(x=>x>0).length+' of 10 seeds':'  ·  Seed '+ss[0]);
+  el('rows').innerHTML=Object.entries(names).map(([k,label])=>{
+    const a=rates(k),win=Math.round(mean(a)*ss.length*total/100);
+    return '<tr class="'+(k==='horizon_il'?'primary':'')+'"><th scope="row">'+label+'</th><td class="ncol">'+fmt(win)+' / '+fmt(ss.length*total)+'</td><td>'+mean(a).toFixed(2)+'%</td><td>'+(ss.length>1?sd(a).toFixed(2):'—')+'</td><td>'+(k===ref.value?'Ref.':signed(mean(gap(k))))+'</td></tr>';
+  }).join('');
+}
+maps.onchange=seed.onchange=ref.onchange=update;
+el('reset').onclick=()=>{maps.value=seed.value='all';ref.value='teacher';update()};
+draw();update();
+</script></body></html>

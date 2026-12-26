@@ -1,0 +1,13 @@
+captures,episodes,map,steps
+67,200,horizon_maze_b_s6003,16434
+10,200,horizon_maze_b_s6004,19387
+3,200,horizon_maze_nb_s6101,19812
+8,200,horizon_maze_nb_s6102,19311
+86,200,horizon_rooms_b_s6201,15684
+7,200,horizon_rooms_b_s6202,19498
+4,200,horizon_rooms_nb_s6301,19731
+4,200,horizon_rooms_nb_s6302,19686
+91,200,horizon_open_b_s6401,15065
+148,200,horizon_open_b_s6402_draw2,11876
+11,200,horizon_open_nb_s6501,19182
+9,200,horizon_open_nb_s6502,19347

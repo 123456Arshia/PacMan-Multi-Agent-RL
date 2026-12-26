@@ -1,0 +1,24 @@
+# calibration of the value head and adv_scale (src/rl/calibrate.hpp)
+rows=1996
+episodes=40
+captured_episodes=34
+fit_rows=1568
+heldout_rows=428
+mean_G=0.561220254102841
+beta_ls=-0.00040146803683544473
+beta=0.00032405666170485397
+clamped_lo=0
+clamped_hi=0
+floor_forced=0
+beta_rule=floor
+gap_median=15.429400444030762
+bias=0.17165627236102685
+ridge=13.695822458545836
+r2_fit_ls=0.719888930656464
+r2_heldout_ls=-0.1869915710937482
+r2_fit_used=0.7197672698426205
+r2_heldout_used=-0.1863269471778497
+qtot_min=-0.3418792409305029
+qtot_max=2.0477698240217457
+qtot_mean=0.5567675847305766
+mean_delta=-1.33810370252701

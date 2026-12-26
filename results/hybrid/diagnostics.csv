@@ -1,0 +1,4 @@
+policy,optimal_through_1_pct,optimal_through_5_pct,optimal_through_10_pct,optimal_through_20_pct,training_captures_q1,training_captures_q2,training_captures_q3,training_captures_q4,training_captures,crps,always_timeout_crps,crps_gain_vs_timeout
+gnn_warm_hybrid,80.441667,53.554167,31.637500,11.570833,537,368,620,844,2369,0.188562,0.127440,-0.061123
+gnn_warm_qr,92.795833,75.770833,51.266667,22.595833,841,1292,1714,2123,5970,0.299653,0.328127,0.028474
+gnn_warm_flow,92.783333,76.108333,51.695833,22.570833,815,1383,1824,2054,6076,0.246247,0.317379,0.071132

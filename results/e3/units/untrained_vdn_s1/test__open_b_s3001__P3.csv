@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+open_b_s3001,P3,untrained:vdn:1,untrained,0,100,0,500,2,0.004000,498,99.6360,9.0,498,1.0000,2,0,0,0,0.019080,658606ab3c664e2e4917c3a231d771802423f92118b6e2da4bca60abb7509c78,-

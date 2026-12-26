@@ -1,0 +1,16 @@
+map,captures,episodes,steps
+maze_b_s3001,88,500,46188
+maze_nb_s3001,4,500,49666
+rooms_b_s3001,271,500,34157
+rooms_nb_s3001,251,500,36085
+open_b_s3001,3,500,49764
+open_nb_s3001,294,500,34221
+loops_a,40,500,47091
+loops_b,46,500,46546
+branch_a,232,500,34069
+vendored,0,500,50000
+choke_rooms,0,500,50000
+loops_a_wrap,20,500,48279
+loops_b_wrap,15,500,48735
+branch_a_wrap,54,500,45579
+choke_rooms_wrap,0,500,50000

@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "episodes_sha": "f76ad8219e1c640e1d765cbc9507eda1608394e3e3ece5d33fc1fce63d75271d",
+  "forecasts_sha": "dcb83d7f47291698f1a87cc7ea30496a5ecb44f504001e7c287017a1857341fe",
+  "frozen": "1d6ae76a02a512c8b6ed05e3c002ce7e777d733324839f12f1bb13ca795abfc1",
+  "g4": {
+    "captures": 2,
+    "episodes": 200,
+    "map": "hybrid_maze_b_s5003",
+    "steps": 19826
+  }
+}

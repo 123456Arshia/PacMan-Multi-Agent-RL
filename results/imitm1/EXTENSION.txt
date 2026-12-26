@@ -1,0 +1,7 @@
+# The fixed extension rule (PROTOCOL.md), on the per-round training-map benchmark of wd
+rounds=6
+bench_catch_last=0.922083
+bench_valid_last=0.917287
+gain_last_round=0.017916
+thresholds_reached=no
+extend=no

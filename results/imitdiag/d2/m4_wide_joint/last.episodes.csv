@@ -1,0 +1,5 @@
+policy,spec,split,map,opponent,episodes,captures,capture_rate,timeouts,rmst,mean_T_captured,excess_n,mean_excess,max_excess,seconds,onpolicy_steps,onpolicy_forced,onpolicy_valid,onpolicy_valid_rate,onpolicy_lost
+m4_wide_joint,imit:joint:ego+dist,train,maze_b_s1002,P5,100,66,0.660000,34,67.9300,51.4091,0,0.0000,0,4.54,6793,6793,5733,0.843957,0
+m4_wide_joint,imit:joint:ego+dist,train,maze_nb_s1001,P5,100,8,0.080000,92,96.4500,55.6250,0,0.0000,0,6.30,9645,9645,6326,0.655884,0
+m4_wide_joint,imit:joint:ego+dist,train,rooms_b_s1001,P5,100,85,0.850000,15,56.6000,48.9412,0,0.0000,0,4.07,5660,5660,5153,0.910424,0
+m4_wide_joint,imit:joint:ego+dist,train,open_nb_s1001,P5,100,82,0.820000,18,52.2100,41.7195,0,0.0000,0,3.15,5221,5221,4473,0.856732,0

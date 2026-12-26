@@ -1,0 +1,6 @@
+# Diagnostics subset (results/imitdiag/PROTOCOL.md): one maze bordered, one maze borderless,
+# one rooms, one open. <map> <benchmark starts> <opponent>
+maps/e3/train/maze_b_s1002.txt maps/e3/starts/maze_b_s1002_imit_train.txt P5
+maps/e3/train/maze_nb_s1001.txt maps/e3/starts/maze_nb_s1001_imit_train.txt P5
+maps/e3/train/rooms_b_s1001.txt maps/e3/starts/rooms_b_s1001_imit_train.txt P5
+maps/e3/train/open_nb_s1001.txt maps/e3/starts/open_nb_s1001_imit_train.txt P5

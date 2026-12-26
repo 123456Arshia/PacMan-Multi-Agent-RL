@@ -1,0 +1,69 @@
+threads=1 (torch::get_num_threads=1)
+flat_dim (from dry forward on [1,5,20,29]) = 1280
+trainable params (online) = 180005
+    c1.weight  [16,5,3,3] 720
+    c1.bias    [16] 16
+    c2.weight  [32,16,3,3] 4608
+    c2.bias    [32] 32
+    c3.weight  [32,32,3,3] 9216
+    c3.bias    [32] 32
+    fc.weight  [128,1286] 164608
+    fc.bias    [128] 128
+    v.weight   [1,128] 128
+    v.bias     [1] 1
+    a.weight   [4,128] 512
+    a.bias     [4] 4
+input [256,5,20,29]:
+    conv1 [256,16,20,29] conv2 [256,32,10,15] conv3 [256,32,5,8] flat 1280
+    q [256,4]
+input [256,5,29,20]:
+    conv1 [256,16,29,20] conv2 [256,32,15,10] conv3 [256,32,8,5] flat 1280
+    q [256,4]
+UPDATE threads=1 iters=300 total_s=25.630 ms_per_update=85.434 updates_per_s=11.70 (last loss 0.1124)
+ACT threads=1 calls=5000 ms_per_call=0.3207 (incl. masked argmax + item) sink=0
+threads=2 (torch::get_num_threads=2)
+flat_dim (from dry forward on [1,5,20,29]) = 1280
+trainable params (online) = 180005
+    c1.weight  [16,5,3,3] 720
+    c1.bias    [16] 16
+    c2.weight  [32,16,3,3] 4608
+    c2.bias    [32] 32
+    c3.weight  [32,32,3,3] 9216
+    c3.bias    [32] 32
+    fc.weight  [128,1286] 164608
+    fc.bias    [128] 128
+    v.weight   [1,128] 128
+    v.bias     [1] 1
+    a.weight   [4,128] 512
+    a.bias     [4] 4
+input [256,5,20,29]:
+    conv1 [256,16,20,29] conv2 [256,32,10,15] conv3 [256,32,5,8] flat 1280
+    q [256,4]
+input [256,5,29,20]:
+    conv1 [256,16,29,20] conv2 [256,32,15,10] conv3 [256,32,8,5] flat 1280
+    q [256,4]
+UPDATE threads=2 iters=300 total_s=17.086 ms_per_update=56.954 updates_per_s=17.56 (last loss 0.1202)
+ACT threads=2 calls=5000 ms_per_call=0.3404 (incl. masked argmax + item) sink=0
+threads=4 (torch::get_num_threads=4)
+flat_dim (from dry forward on [1,5,20,29]) = 1280
+trainable params (online) = 180005
+    c1.weight  [16,5,3,3] 720
+    c1.bias    [16] 16
+    c2.weight  [32,16,3,3] 4608
+    c2.bias    [32] 32
+    c3.weight  [32,32,3,3] 9216
+    c3.bias    [32] 32
+    fc.weight  [128,1286] 164608
+    fc.bias    [128] 128
+    v.weight   [1,128] 128
+    v.bias     [1] 1
+    a.weight   [4,128] 512
+    a.bias     [4] 4
+input [256,5,20,29]:
+    conv1 [256,16,20,29] conv2 [256,32,10,15] conv3 [256,32,5,8] flat 1280
+    q [256,4]
+input [256,5,29,20]:
+    conv1 [256,16,29,20] conv2 [256,32,15,10] conv3 [256,32,8,5] flat 1280
+    q [256,4]
+UPDATE threads=4 iters=300 total_s=10.323 ms_per_update=34.409 updates_per_s=29.06 (last loss 0.1027)
+ACT threads=4 calls=5000 ms_per_call=0.2954 (incl. masked argmax + item) sink=0

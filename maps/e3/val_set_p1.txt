@@ -1,0 +1,7 @@
+# E3b ablation validation: the 6 E3 validation maps vs P1 (random Pac-Man), same start files as val_set.txt
+maps/e3/val/maze_b_s2001.txt maps/e3/starts/maze_b_s2001_val.txt P1
+maps/e3/val/maze_nb_s2001.txt maps/e3/starts/maze_nb_s2001_val.txt P1
+maps/e3/val/rooms_b_s2001.txt maps/e3/starts/rooms_b_s2001_val.txt P1
+maps/e3/val/rooms_nb_s2001.txt maps/e3/starts/rooms_nb_s2001_val.txt P1
+maps/e3/val/open_b_s2001.txt maps/e3/starts/open_b_s2001_val.txt P1
+maps/e3/val/open_nb_s2001.txt maps/e3/starts/open_nb_s2001_val.txt P1

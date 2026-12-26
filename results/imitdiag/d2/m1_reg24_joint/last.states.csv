@@ -1,0 +1,7 @@
+model,split,map,kind,subset,n,valid,valid_rate,g0_valid_rate,g1_valid_rate,lost_rate,mean_regret,nll
+m1_reg24_joint,train,maze_b_s1002,trajectory,trained,7221,7013,0.971195,0.986013,0.984490,0.000000,0.048608,0.095773
+m1_reg24_joint,train,maze_b_s1002,trajectory,heldout,551,522,0.947368,0.972777,0.974592,0.000000,0.061706,0.158767
+m1_reg24_joint,train,maze_b_s1002,trajectory,heldout_seen,228,220,0.964912,0.982456,0.982456,0.000000,0.039474,0.105898
+m1_reg24_joint,train,maze_b_s1002,uniform,trained,7200,6975,0.968750,0.983056,0.985556,0.000000,0.122083,0.092992
+m1_reg24_joint,train,maze_b_s1002,uniform,heldout,798,755,0.946115,0.971178,0.974937,0.000000,0.179198,0.132606
+m1_reg24_joint,train,maze_b_s1002,uniform,heldout_seen,2,2,1.000000,1.000000,1.000000,0.000000,0.000000,0.000848

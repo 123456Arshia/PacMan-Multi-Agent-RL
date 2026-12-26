@@ -1,0 +1,13 @@
+policy,reference,optimal_opening,pairs,both_capture,both_timeout,gained,lost,net_captures,contribution_pp
+horizon_il,base,both,19896,7727,6083,5250,836,4414,18.391667
+horizon_il,base,primary_only,2714,342,1029,1274,69,1205,5.020833
+horizon_il,base,reference_only,382,29,222,113,18,95,0.395833
+horizon_il,base,neither,1008,99,586,267,56,211,0.879167
+horizon_il,qr,both,22212,10386,5223,4002,2601,1401,5.837500
+horizon_il,qr,primary_only,398,109,151,96,42,54,0.225000
+horizon_il,qr,reference_only,274,71,131,44,28,16,0.066667
+horizon_il,qr,neither,1116,218,560,175,163,12,0.050000
+horizon_il,flow,both,22240,9921,5433,4470,2416,2054,8.558333
+horizon_il,flow,primary_only,370,103,130,99,38,61,0.254167
+horizon_il,flow,reference_only,194,42,104,24,24,0,0.000000
+horizon_il,flow,neither,1196,216,585,226,169,57,0.237500

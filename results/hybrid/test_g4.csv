@@ -1,0 +1,13 @@
+captures,episodes,map,steps
+22,200,hybrid_maze_b_s5002,18953
+2,200,hybrid_maze_b_s5003,19826
+1,200,hybrid_maze_nb_s5101,19914
+1,200,hybrid_maze_nb_s5102,19911
+68,200,hybrid_rooms_b_s5201,17208
+12,200,hybrid_rooms_b_s5202,19112
+14,200,hybrid_rooms_nb_s5301,19051
+1,200,hybrid_rooms_nb_s5302,19912
+1,200,hybrid_open_b_s5401,19915
+1,200,hybrid_open_b_s5402,19916
+95,200,hybrid_open_nb_s5501,16114
+13,200,hybrid_open_nb_s5502,19013

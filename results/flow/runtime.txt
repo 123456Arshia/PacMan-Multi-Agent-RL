@@ -1,0 +1,39 @@
+Verified 12 new maps against 168 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+[1/10] seed 1 · 2 models · 310s
+[2/10] seed 0 · 2 models · 311s
+[3/10] seed 2 · 2 models · 312s
+[4/10] seed 7 · 2 models · 312s
+[5/10] seed 6 · 2 models · 312s
+[6/10] seed 3 · 2 models · 313s
+[7/10] seed 5 · 2 models · 313s
+[8/10] seed 4 · 2 models · 314s
+[9/10] seed 9 · 2 models · 371s
+[10/10] seed 8 · 2 models · 371s
+Frozen 20 flow models 481f97a124c30aea4c7679c37c92aec19ea978489a766eae9fb2ee642ca7097e
+Verified 12 new maps against 168 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+Frozen 20 flow models 481f97a124c30aea4c7679c37c92aec19ea978489a766eae9fb2ee642ca7097e
+pm_oracle rooms_nb_s4301: /content/pursuit-aaf5c569ed92/runs/flow/eval/rooms_nb_s4301.oracle written (8.2s)
+pm_oracle rooms_b_s4202: /content/pursuit-aaf5c569ed92/runs/flow/eval/rooms_b_s4202.oracle written (10.4s)
+pm_oracle maze_b_s4001: /content/pursuit-aaf5c569ed92/runs/flow/eval/maze_b_s4001.oracle written (10.7s)
+pm_oracle maze_b_s4002: /content/pursuit-aaf5c569ed92/runs/flow/eval/maze_b_s4002.oracle written (11.7s)
+pm_oracle maze_nb_s4102: /content/pursuit-aaf5c569ed92/runs/flow/eval/maze_nb_s4102.oracle written (14.6s)
+pm_oracle maze_nb_s4101: /content/pursuit-aaf5c569ed92/runs/flow/eval/maze_nb_s4101.oracle written (21.5s)
+pm_oracle rooms_b_s4201: /content/pursuit-aaf5c569ed92/runs/flow/eval/rooms_b_s4201.oracle written (24.3s)
+pm_oracle rooms_nb_s4302: /content/pursuit-aaf5c569ed92/runs/flow/eval/rooms_nb_s4302.oracle written (24.4s)
+[1/12] rooms_nb_s4301 · 4,000 paired episodes and forecasts · 38s
+[2/12] rooms_b_s4202 · 4,000 paired episodes and forecasts · 41s
+[3/12] maze_b_s4001 · 4,000 paired episodes and forecasts · 45s
+pm_oracle open_b_s4401: /content/pursuit-aaf5c569ed92/runs/flow/eval/open_b_s4401.oracle written (8.2s)
+[4/12] maze_b_s4002 · 4,000 paired episodes and forecasts · 49s
+pm_oracle open_b_s4402: /content/pursuit-aaf5c569ed92/runs/flow/eval/open_b_s4402.oracle written (11.1s)
+[5/12] maze_nb_s4102 · 4,000 paired episodes and forecasts · 53s
+pm_oracle open_nb_s4501: /content/pursuit-aaf5c569ed92/runs/flow/eval/open_nb_s4501.oracle written (10.0s)
+pm_oracle open_nb_s4502: /content/pursuit-aaf5c569ed92/runs/flow/eval/open_nb_s4502.oracle written (9.5s)
+[6/12] rooms_b_s4201 · 4,000 paired episodes and forecasts · 65s
+[7/12] maze_nb_s4101 · 4,000 paired episodes and forecasts · 65s
+[8/12] open_b_s4401 · 4,000 paired episodes and forecasts · 66s
+[9/12] rooms_nb_s4302 · 4,000 paired episodes and forecasts · 71s
+[10/12] open_nb_s4501 · 4,000 paired episodes and forecasts · 74s
+[11/12] open_b_s4402 · 4,000 paired episodes and forecasts · 76s
+[12/12] open_nb_s4502 · 4,000 paired episodes and forecasts · 76s
+Saved 48,000 test episodes and forecasts in /content/pursuit-aaf5c569ed92/runs/flow

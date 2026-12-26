@@ -1,0 +1,184 @@
+{
+  "accelerator": "Tesla T4",
+  "arms": {
+    "flow": {
+      "critic": "flow",
+      "refresh": 100,
+      "span": 1,
+      "teacher": false
+    },
+    "flow_kl": {
+      "critic": "flow",
+      "refresh": 100,
+      "span": 1,
+      "teacher": true
+    },
+    "flow_n5": {
+      "critic": "flow",
+      "refresh": 100,
+      "span": 5,
+      "teacher": false
+    },
+    "flow_n5_kl": {
+      "critic": "flow",
+      "refresh": 100,
+      "span": 5,
+      "teacher": true
+    },
+    "hybrid": {
+      "critic": "hybrid",
+      "refresh": 100,
+      "span": 1,
+      "teacher": false
+    },
+    "hybrid_fast": {
+      "critic": "hybrid",
+      "refresh": 10,
+      "span": 1,
+      "teacher": false
+    },
+    "hybrid_kl": {
+      "critic": "hybrid",
+      "refresh": 100,
+      "span": 1,
+      "teacher": true
+    },
+    "hybrid_n5": {
+      "critic": "hybrid",
+      "refresh": 100,
+      "span": 5,
+      "teacher": false
+    },
+    "hybrid_n5_fast": {
+      "critic": "hybrid",
+      "refresh": 10,
+      "span": 5,
+      "teacher": false
+    },
+    "hybrid_n5_kl": {
+      "critic": "hybrid",
+      "refresh": 100,
+      "span": 5,
+      "teacher": true
+    },
+    "qr": {
+      "critic": "qr",
+      "refresh": 100,
+      "span": 1,
+      "teacher": false
+    },
+    "qr_kl": {
+      "critic": "qr",
+      "refresh": 100,
+      "span": 1,
+      "teacher": true
+    },
+    "qr_n5": {
+      "critic": "qr",
+      "refresh": 100,
+      "span": 5,
+      "teacher": false
+    },
+    "qr_n5_kl": {
+      "critic": "qr",
+      "refresh": 100,
+      "span": 5,
+      "teacher": true
+    }
+  },
+  "batches": 192,
+  "cublas": ":4096:8",
+  "cuda": "13.0",
+  "device": "cuda",
+  "machine": "x86_64",
+  "numpy": "2.4.6",
+  "published_batches": 48,
+  "python": "3.13.18",
+  "runner": "controls_study.fleet",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source": {
+    "maps/controls/SHA256SUMS": "44408aded55776acb141a92e5ae7e6b61bf4d26b53baffce2db401ea0332fc74",
+    "maps/e3/imit_train_set.txt": "63dbd7394987713c72365fbe9518c0418031170413ffd3b5f68fa6177eef64e2",
+    "maps/e3/val_set.txt": "78b3966e159125ccb228f7ba224698c7e92f19280acb763ed6a494fc9a2dfcd8",
+    "python/controls_study/_arena.pyx": "236ccb02f1bffaac87e93dce4c1cf86d3decb5affb054f1f1d99a6fede612cf0",
+    "python/controls_study/_encode.pyx": "35be97891a4bd60d0c068c2e16c7062117b53ca2564e7475d9fcb101c13cefef",
+    "python/controls_study/_fleet.pyx": "a199ff90183a6b9e54f341dc22f96846f30adfbf5919eefd9fac0aa0c9ff8bf9",
+    "python/controls_study/evaluate.py": "7f309d752b35cd9b2cd437d37cdc598f26dcc020021105c9fbc6885dcd02ad56",
+    "python/controls_study/features.hpp": "036d1ed6f19899213e6c1979dd5d0512731613b4adf70c48045c0a1ce1dbacad",
+    "python/controls_study/fleet.hpp": "f93a44bb384bd484dbf085791473d3aa595d291a84a85a958e79cdae0267a511",
+    "python/controls_study/fleet.py": "1ee78a465a4b135841bf9dc579997793fc0c939c6427836ed9aa0676a8a9ab89",
+    "python/controls_study/learner.py": "cb11df9fdf69bac64148ef0459d7549de61a40896a28504e56ea5e30bad1fb2a",
+    "python/controls_study/run.py": "5826aaf39cbdb82f149955807eb8d7dbf8f4a583b10d5a5fa487c8cb5a036096",
+    "python/flow_study/model.py": "807b986b5b6a3c1960cfc480b662fafc3259f7d2d47e0afdd0feaef1b7d6d5f2",
+    "python/horizon_study/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "python/horizon_study/learner.py": "97b36c4388ffc0326de236d6a05d46472feeb9c7f38dce671c78628b2a472bb8",
+    "python/horizon_study/model.py": "068d1f9cd5670c670203c51bcf1b71630e303554eb9abb779175299038246ac9",
+    "python/horizon_study/replay.py": "4842ca553fbe108743173a599d33c77d82d5c8f9a0c93886e0b12514858d36e7",
+    "python/horizon_study/run.py": "947891ba419b6699234e9f8439f711367758ab5f59527e1ebc9bf308b3d18c91",
+    "python/pursuit/_engine.pyx": "4ca5f6a982a8c72e7cccc9f06317f3d220fe56f830ddb4448f2299ec5bff45ef",
+    "python/pursuit/gnn.py": "2692e7cf498ecbc2b7384f40d4320a72822e869f8b05db46dce073230cec9247",
+    "python/pursuit/phase2.py": "a50cb3ce3e086660a44c68a31d111bf8ca5e6cd5d997d37aed451d40b7dd6098",
+    "python/pursuit/policy.py": "2b19cc78c5156cc3551f38096e1a816499d540eaf807058e05c05ed5b3146207",
+    "python/pursuit/rl.py": "4cdbdf05a7a639cd8e0b3af38220106867d66b88d420f619c1cfc14c22534ff1",
+    "python/pursuit/rl_train.py": "065c2fa8f9adf3a4b79a6ed4cce5602b2f535ee777b20d13643b217da975e7cc",
+    "results/controls/DEVIATIONS.md": "5036e662e77aa77d26b36c2e4329a322ecbe1ec166ef9a57b7b5e326cbcceb0b",
+    "results/controls/PROTOCOL.md": "337121fd53d1ba23c1aabe633af9897883dcbf8494f1d44524e69ac35f0c82cd",
+    "results/phase2/models/gnn_il_s0.pt": "5aa471b6c30311d67936c7f361b86cfbae48292b51e281ac79f7df6b254974a8",
+    "results/phase2/models/gnn_il_s1.pt": "48966b4b1e6ae1b0a1962f1a081e4936b9ad53ae59e415e322778fe4855a9911",
+    "results/phase2/models/gnn_il_s2.pt": "8fbf740b2913103f4fbcba2f96963854e25fec0af80c8f041f7b679766718e2c",
+    "results/phase2/models/gnn_il_s3.pt": "93e0e32dc8c43f591a229c8e5c9efc35fa3a73a9ddcc14aeba6eee41e739a767",
+    "results/phase2/models/gnn_il_s4.pt": "3526bc31ef5b09e7fd50fb3cd3a0333e5305d050cd2b943ddfe637cd35d10568",
+    "results/phase2/models/gnn_il_s5.pt": "cf906f7dd2251b0740dafa908288d27147957a659ca612f1d95d2f2f8b8ca799",
+    "results/phase2/models/gnn_il_s6.pt": "7376b0252be45b666e086d8c1db78bf9f5c4b25c3c87aededd01130e33d4de0e",
+    "results/phase2/models/gnn_il_s7.pt": "5981ebb026cf18b822576a587e881d1ab6df17080b4c181d387f36ed24c8176c",
+    "results/phase2/models/gnn_il_s8.pt": "5134b7da135ce56e397f8f0fce0c745175ad36217a526533400f839948417b68",
+    "results/phase2/models/gnn_il_s9.pt": "d4b86f4c244a83db4e29ab29483aad28ea878042c6db1bd692753fdd6e3faf8a",
+    "src/exact/CMakeLists.txt": "676955cb83780b0e4b504389bd7b84c503a2b8e5bc9d1abb297a85678799a352",
+    "src/exact/adjacency.hpp": "7ca4e44d2771fe687007c76e67cabdde735d7c02501c8290fc1178a6c452d6cb",
+    "src/exact/exact.cpp": "faf8f7f8c0be3d61fa88ff2d212e37ee61a16e6d1cf6d318e5133a7c89fa1a77",
+    "src/exact/exact.hpp": "13e3e8de0590e53d8d4ec904c522a4346f0b3a11691bf41153ea14ca3323f210",
+    "src/exact/forced_table.cpp": "1018fe40bbc2668c3fdca63ca74cbc024c80d1860dbb670d9ef72c9493829706",
+    "src/exact/forced_table.hpp": "1c83aa832901ae4953dce15823b1fcdb8fd3b4918599e4637934a998120968c2",
+    "src/exact/opponents.cpp": "51c75277dd687c1c8d49029b12b28e24912ae23a535edf9e4e3b97085feaee4c",
+    "src/exact/opponents.hpp": "e4aef922071315cf31fc9e02285fed4e0571f618848ea776413893150f8b734e",
+    "src/exact/oracle_data.cpp": "28852f34b76709a1fbbb8be106ea3daab6c5b584772d7102b858ee5362343826",
+    "src/exact/oracle_data.hpp": "3250b6b30fa8cf6d57fa188b344963a385cd0517c8707c8f13e8781f441076da",
+    "src/exact/p5.cpp": "4c33e18f3329d9c2f7de7857f297e15a58dddb15f52ba3515770f059cab8092c",
+    "src/exact/p5.hpp": "9bff152020285af29ec57d024e22c54927643eee9238d623fa05d2280fdefb42",
+    "src/exact/sim_table.cpp": "81aa54ffc016885176fded162bdca0e40abd3063552eb9f99fdb454bed36f35e",
+    "src/exact/sim_table.hpp": "0476d7d9e80fac1c6d064ccc2702daa350428bb9fd0dd70607291c959255b5c0",
+    "src/sim/CMakeLists.txt": "ec6107a28943b5ad33d3d8cbc6ff40b69351a34c13615f434d366d849d9b023d",
+    "src/sim/game.cpp": "72df29043af08a5d213c4d5b24e9e022a326efef09d489ca1995a776b97b723b",
+    "src/sim/game.hpp": "e36217da071d67da5db96bef74ca0b762ac984a832f1c68e84f9423f7bee84e9",
+    "src/sim/heuristics.cpp": "33e19b3f7ddc9228e55717a8554c2de1a3c48ffd39f740e36f7fcead6902ed31",
+    "src/sim/heuristics.hpp": "5cc59cf2eb2c12798b8ffb3b655c19cee43a9a6edaabbbaa88c49be2e4044b4c",
+    "src/sim/maze.cpp": "50adf853b16f79e8f746adcc07674c5f9376fa9e1b77f4679198978557a24cf8",
+    "src/sim/maze.hpp": "42d22a657d35fd681ae15c145eebc96fbb38d4323a6c4b52500ad60f2a81ce64",
+    "src/sim/pacman.cpp": "d7e4d32c667c55bf1891ff70f7cbeb0c37bcab1ebe6c059022292813b2af3c28",
+    "src/sim/pacman.hpp": "bf90150d0726ec2048f9ad367ee12848157661336147ee3d18ef748b860150bb",
+    "src/sim/rng.cpp": "e6d7e7f2c4e9cedcd01edfd0693d40c8e8fc5614f5d9ba4d7b9888718f3bde6c",
+    "src/sim/rng.hpp": "380fcb14474cd8d98c1d9349e51eb47ce92cf55ef74afce80b0668476c95aff9",
+    "src/sim/sha256.cpp": "08ad2d5a6a91727c1dc88531c9471923be36ba7144840f6027b0d0f202f4a637",
+    "src/sim/sha256.hpp": "18838d4744d15c1b6d05bf002f209e68cb6959284bb5d33fcc3d747322d0b28d",
+    "src/sim/startset.cpp": "fb9ccab5e95426b840438ab9758be1b2464c286e011f4b36e7bca21dc05c735d",
+    "src/sim/startset.hpp": "e376ab045478107107d63aacea0cc34b1ca06ee989868aff4b0628177bbf8aff",
+    "src/sim/trace.cpp": "44e650ca610631ef4556ad4a74bd5738ddd99125fcfe1da84a15fff3522df86c",
+    "src/sim/trace.hpp": "4dd82f17994fb0797b7a7e09e7b85e593a283bd8023f2288ebd019c346276ce8"
+  },
+  "system": "Linux",
+  "torch": "2.14.1+cu130",
+  "transitions_per_batch": 2560,
+  "updates_per_batch": 40,
+  "validation_starts": 100
+}

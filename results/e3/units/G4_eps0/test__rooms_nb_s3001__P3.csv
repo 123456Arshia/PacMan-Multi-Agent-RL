@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+rooms_nb_s3001,P3,heuristic:G4:0,-,0,100,0,500,413,0.826000,87,48.9960,33.0,83,0.9540,413,0,39,330,0.156383,55ae313dc02d6d25033a7771621b6a4ae9e87a7a232ecfbc50429cec7f91e3de,-

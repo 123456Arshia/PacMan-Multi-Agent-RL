@@ -1,0 +1,33 @@
+# E1 main runs (EXPERIMENT_PLAN 7.2): 3 arms x 10 seeds, 1,000,000 joint steps (budget from the G4 pilot),
+# lr 3e-4 for every arm (no per-arm search; see results/gate_g4/SUMMARY.md). loops_a, k=2 vs P5, H=100.
+# Run with: scripts/run_queue.sh configs/e1_jobs.txt runs/e1 4
+vdn_s0 --set arm=vdn --set seed=0 --set lr=3e-4 --set steps=1000000
+shared_s0 --set arm=shared --set seed=0 --set lr=3e-4 --set steps=1000000
+independent_s0 --set arm=independent --set seed=0 --set lr=3e-4 --set steps=1000000
+vdn_s1 --set arm=vdn --set seed=1 --set lr=3e-4 --set steps=1000000
+shared_s1 --set arm=shared --set seed=1 --set lr=3e-4 --set steps=1000000
+independent_s1 --set arm=independent --set seed=1 --set lr=3e-4 --set steps=1000000
+vdn_s2 --set arm=vdn --set seed=2 --set lr=3e-4 --set steps=1000000
+shared_s2 --set arm=shared --set seed=2 --set lr=3e-4 --set steps=1000000
+independent_s2 --set arm=independent --set seed=2 --set lr=3e-4 --set steps=1000000
+vdn_s3 --set arm=vdn --set seed=3 --set lr=3e-4 --set steps=1000000
+shared_s3 --set arm=shared --set seed=3 --set lr=3e-4 --set steps=1000000
+independent_s3 --set arm=independent --set seed=3 --set lr=3e-4 --set steps=1000000
+vdn_s4 --set arm=vdn --set seed=4 --set lr=3e-4 --set steps=1000000
+shared_s4 --set arm=shared --set seed=4 --set lr=3e-4 --set steps=1000000
+independent_s4 --set arm=independent --set seed=4 --set lr=3e-4 --set steps=1000000
+vdn_s5 --set arm=vdn --set seed=5 --set lr=3e-4 --set steps=1000000
+shared_s5 --set arm=shared --set seed=5 --set lr=3e-4 --set steps=1000000
+independent_s5 --set arm=independent --set seed=5 --set lr=3e-4 --set steps=1000000
+vdn_s6 --set arm=vdn --set seed=6 --set lr=3e-4 --set steps=1000000
+shared_s6 --set arm=shared --set seed=6 --set lr=3e-4 --set steps=1000000
+independent_s6 --set arm=independent --set seed=6 --set lr=3e-4 --set steps=1000000
+vdn_s7 --set arm=vdn --set seed=7 --set lr=3e-4 --set steps=1000000
+shared_s7 --set arm=shared --set seed=7 --set lr=3e-4 --set steps=1000000
+independent_s7 --set arm=independent --set seed=7 --set lr=3e-4 --set steps=1000000
+vdn_s8 --set arm=vdn --set seed=8 --set lr=3e-4 --set steps=1000000
+shared_s8 --set arm=shared --set seed=8 --set lr=3e-4 --set steps=1000000
+independent_s8 --set arm=independent --set seed=8 --set lr=3e-4 --set steps=1000000
+vdn_s9 --set arm=vdn --set seed=9 --set lr=3e-4 --set steps=1000000
+shared_s9 --set arm=shared --set seed=9 --set lr=3e-4 --set steps=1000000
+independent_s9 --set arm=independent --set seed=9 --set lr=3e-4 --set steps=1000000

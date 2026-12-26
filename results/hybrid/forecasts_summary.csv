@@ -1,0 +1,4 @@
+policy,episodes,predicted_mean,observed_mean,crps,point_mae,outside_unit_fraction,positive_gap_fraction,point_mae_minus_crps
+gnn_warm_hybrid,24000,0.361053,0.127440,0.188562,0.339338,0.000000,0.000000,0.150776
+gnn_warm_qr,24000,0.466262,0.328127,0.299653,0.307068,0.000138,0.232737,0.007415
+gnn_warm_flow,24000,0.469364,0.317379,0.246247,0.311669,0.005169,0.283333,0.065422

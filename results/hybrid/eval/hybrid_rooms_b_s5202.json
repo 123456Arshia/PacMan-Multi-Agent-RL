@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "episodes_sha": "112a9c2e1efaea145c9afc9ed6228d90f374a041fdf91d7b98dbfb5e50c7eaf3",
+  "forecasts_sha": "232ce27eb63098c574feb094a704edd479b4aa69d33371a9b7cfaa080e938e06",
+  "frozen": "1d6ae76a02a512c8b6ed05e3c002ce7e777d733324839f12f1bb13ca795abfc1",
+  "g4": {
+    "captures": 12,
+    "episodes": 200,
+    "map": "hybrid_rooms_b_s5202",
+    "steps": 19112
+  }
+}

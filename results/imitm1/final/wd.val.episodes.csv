@@ -1,0 +1,7 @@
+policy,spec,split,map,opponent,episodes,captures,capture_rate,timeouts,rmst,mean_T_captured,excess_n,mean_excess,max_excess,seconds,onpolicy_steps,onpolicy_forced,onpolicy_valid,onpolicy_valid_rate,onpolicy_lost
+wd,imit:shared:ego+dist,val,maze_b_s2001,P5,200,1,0.005000,199,99.5900,18.0000,0,0.0000,0,10.47,19918,19918,10416,0.522944,0
+wd,imit:shared:ego+dist,val,maze_nb_s2001,P5,200,0,0.000000,200,100.0000,0.0000,0,0.0000,0,11.27,20000,20000,10301,0.515050,0
+wd,imit:shared:ego+dist,val,rooms_b_s2001,P5,200,16,0.080000,184,96.9350,61.6875,0,0.0000,0,10.94,19387,19387,10159,0.524011,0
+wd,imit:shared:ego+dist,val,rooms_nb_s2001,P5,200,6,0.030000,194,97.6050,20.1667,0,0.0000,0,10.55,19521,19521,11614,0.594949,0
+wd,imit:shared:ego+dist,val,open_b_s2001,P5,200,49,0.245000,151,87.4850,48.9184,0,0.0000,0,9.57,17497,17497,10037,0.573641,0
+wd,imit:shared:ego+dist,val,open_nb_s2001,P5,200,3,0.015000,197,99.1350,42.3333,0,0.0000,0,10.67,19827,19827,9720,0.490241,0

@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "episodes_sha": "a632b153bda5c3d3a6d2c72f10ac1e6d3d13145030daaf3c099124ac55599e39",
+  "forecasts_sha": "80e4d23a8acbc4f2884f5041c8c72e802e5308407864662a375811df4f61f03a",
+  "frozen": "fc9c5547236f1f683d2466bb77feb97ec901c24932fbd278199eeaaeaccfeb9b",
+  "g4": {
+    "captures": 91,
+    "episodes": 200,
+    "map": "horizon_open_b_s6401",
+    "steps": 15065
+  }
+}

@@ -1,0 +1,19 @@
+HANDCHECK corridor k=1 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 210/210 agree
+HANDCHECK corridor k=2 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 1260/1260 agree
+HANDCHECK ring k=1 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 280/280 agree
+HANDCHECK ring k=2 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 1960/1960 agree
+HANDCHECK mixed k=1 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 1530/1530 agree
+HANDCHECK mixed k=2 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 26010/26010 agree
+HANDCHECK twoloop k=1 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 780/780 agree
+HANDCHECK twoloop k=2 P0: V_H == [min_i dist <= H] for H in 1,2,3,5,8: 9360/9360 agree
+HANDCHECK corridor 1-ghost order a: T == (6-x if y>x else x): 42/42 agree
+HANDCHECK corridor 1-ghost order b: T == (6-x if y>x else x): 42/42 agree
+HANDCHECK ring (bipartite, min degree 2) 1-ghost order a: forced states = 0 (expected 0)
+HANDCHECK ring (bipartite, min degree 2) 1-ghost order b: forced states = 0 (expected 0)
+HANDCHECK ring 1-ghost vs P3, H=20: max capture prob = 0.0 (expected 0)
+HANDCHECK mixed (bipartite, min degree 2) 1-ghost order a: forced states = 0 (expected 0)
+HANDCHECK mixed (bipartite, min degree 2) 1-ghost order b: forced states = 0 (expected 0)
+HANDCHECK mixed 1-ghost vs P3, H=20: max capture prob = 0.0 (expected 0)
+HANDCHECK twoloop (bipartite, min degree 2) 1-ghost order a: forced states = 0 (expected 0)
+HANDCHECK twoloop (bipartite, min degree 2) 1-ghost order b: forced states = 0 (expected 0)
+HANDCHECK twoloop 1-ghost vs P3, H=20: max capture prob = 0.0 (expected 0)

@@ -1,0 +1,54 @@
+ropt 1 P3 2s
+ropt 1 P5 2s
+ropt 0 P3 14s
+ropt 0 P5 17s
+ropt 4 P3 4s
+ropt 4 P5 5s
+ropt 3 P3 63s
+ropt 3 P5 76s
+ropt 2 P3 170s
+ropt 2 P5 205s
+eval 1 P3 G2 2s
+eval 1 P3 G5 10s
+eval 1 P5 G2 3s
+eval 1 P5 G5 10s
+eval 0 P3 G2 24s
+eval 0 P3 G5 112s
+eval 0 P5 G2 27s
+eval 0 P5 G5 117s
+DONE
+ropt2 1 P1 1s
+ropt2 1 P2 2s
+ropt2 1 P3 1s
+ropt2 1 P5 1s
+ropt2 0 P1 17s
+ropt2 0 P2 14s
+ropt2 0 P3 13s
+ropt2 0 P5 17s
+ropt2 4 P1 5s
+ropt2 4 P2 4s
+ropt2 4 P3 4s
+ropt2 4 P5 5s
+ropt2 3 P1 79s
+ropt2 3 P2 61s
+ropt2 3 P3 60s
+ropt2 3 P5 77s
+ropt2 2 P1 213s
+ropt2 2 P2 166s
+ropt2 2 P3 165s
+ropt2 2 P5 206s
+DONE2
+eval 4 P3 G2 7s
+eval 4 P3 G5 29s
+eval 4 P5 G2 7s
+eval 4 P5 G5 30s
+eval 3 P3 G2 67s
+eval 3 P3 G5 504s
+run_ropt2.sh was killed by the 30-min background limit during choke P5 G2 (partial row removed); remaining evals rerun via run_rest.sh
+eval 3 P5 G2 85s
+eval 3 P5 G5 508s
+eval 2 P3 G2 H150 145s
+eval 2 P3 G5 H100 952s
+eval 2 P5 G2 H150 189s
+eval 2 P5 G5 H100 974s
+DONE5

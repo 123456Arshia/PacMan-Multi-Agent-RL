@@ -1,0 +1,52 @@
+map val/corridor.txt: n=7
+GAME k=1 order=a: states=42 forced=42 maxT=6  mismatches_vs_cpp=0
+GAME k=1 order=b: states=42 forced=42 maxT=6  mismatches_vs_cpp=0
+MDP k=1 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.81e-13
+MDP k=1 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+GAME k=2 order=a: states=252 forced=252 maxT=6  mismatches_vs_cpp=0
+GAME k=2 order=b: states=252 forced=252 maxT=6  mismatches_vs_cpp=0
+MDP k=2 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.81e-13
+MDP k=2 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+map val/ring.txt: n=8
+GAME k=1 order=a: states=56 forced=0 maxT=0  mismatches_vs_cpp=0
+GAME k=1 order=b: states=56 forced=0 maxT=0  mismatches_vs_cpp=0
+MDP k=1 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.90e-13
+MDP k=1 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+GAME k=2 order=a: states=392 forced=392 maxT=4  mismatches_vs_cpp=0
+GAME k=2 order=b: states=392 forced=392 maxT=4  mismatches_vs_cpp=0
+MDP k=2 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.44e-13
+MDP k=2 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+map val/mixed.txt: n=18
+GAME k=1 order=a: states=306 forced=0 maxT=0  mismatches_vs_cpp=0
+GAME k=1 order=b: states=306 forced=0 maxT=0  mismatches_vs_cpp=0
+MDP k=1 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.96e-13
+MDP k=1 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+GAME k=2 order=a: states=5202 forced=5202 maxT=9  mismatches_vs_cpp=0
+GAME k=2 order=b: states=5202 forced=5202 maxT=8  mismatches_vs_cpp=0
+MDP k=2 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.94e-13
+MDP k=2 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 3.33e-13
+MDP k=2 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 3.33e-13
+map val/twoloop.txt: n=13
+GAME k=1 order=a: states=156 forced=0 maxT=0  mismatches_vs_cpp=0
+GAME k=1 order=b: states=156 forced=0 maxT=0  mismatches_vs_cpp=0
+MDP k=1 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.94e-13
+MDP k=1 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=1 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+GAME k=2 order=a: states=1872 forced=1872 maxT=7  mismatches_vs_cpp=0
+GAME k=2 order=b: states=1872 forced=1872 maxT=6  mismatches_vs_cpp=0
+MDP k=2 P0: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 0.00e+00
+MDP k=2 P1: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 4.82e-13
+MDP k=2 P3: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 3.33e-13
+MDP k=2 P4: max|python-cpp| over H in [1, 2, 3, 5, 8, 13, 20] = 3.33e-13

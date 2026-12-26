@@ -1,0 +1,20 @@
+# Arms of the RL-initialisation experiment (results/rlinit/PROTOCOL.md, section 4).
+# <arm> <wave> <warm-up steps> <overrides of configs/rlinit_template.cfg ...>
+# scripts/run_rlinit.sh adds steps (warm-up + N), snap_at, exclude_starts and out_dir, and
+# replaces @TABLES by the sim-table directory. In --smoke the warm-up is replaced.
+# "init=" (empty) means: no initialisation, random network.
+ft_td_s0  1 40000 seed=0
+ft_mc_s0  1 40000 seed=0 nstep=100
+ft_or_s0  1 40000 seed=0 target=oracle nstep=1 tables=@TABLES
+scr_s0    1 5000  seed=0 init= combine=mean calibrate=0 lr=3e-4 warmup_eps=1 eps_start=1.0 eps_end=0.05 eps_steps=100000
+ft_td_s1  2 40000 seed=1
+ft_hi_s0  2 40000 seed=0 lr=3e-4
+tandem_s0 2 5000  seed=0 init= combine=mean calibrate=0 lr=3e-4 behavior=results/imitm1/models/wd_last.pt
+# Wave 2, side slot (the 4th core): the frozen-body family (only the value and advantage heads
+# learn), with the three targets.
+ft_orfz_s0 2 40000 seed=0 target=oracle nstep=1 tables=@TABLES freeze_trunk=1
+ft_tdfz_s0 2 40000 seed=0 freeze_trunk=1
+ft_mcfz_s0 2 40000 seed=0 nstep=100 freeze_trunk=1
+# Wave 3 = the extension rule of the protocol (section 8); run only by the stage "extend".
+ft_mc_s1  3 40000 seed=1 nstep=100
+scr_s1    3 5000  seed=1 init= combine=mean calibrate=0 lr=3e-4 warmup_eps=1 eps_start=1.0 eps_end=0.05 eps_steps=100000

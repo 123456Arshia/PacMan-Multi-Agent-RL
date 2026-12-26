@@ -1,0 +1,3 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+loops_a,P5eta:0.1,untrained:shared:0,untrained,0,100,0,500,21,0.042000,479,96.4480,15.0,479,1.0000,12,9,0,16,0.157960,e121e21488e178fa8d275f120928e8c4b012e7c3059af3c2fcf83626914c97d2,0a51658a3ed6e09ba7a3baefceb2d78c791fc5b4b020068fc486fe22b117f050
+loops_a,P5eta:0.1,untrained:shared:0,untrained,0.3,100,0,500,23,0.046000,477,96.6900,27.0,477,1.0000,10,13,1,16,0.103733,e121e21488e178fa8d275f120928e8c4b012e7c3059af3c2fcf83626914c97d2,0a51658a3ed6e09ba7a3baefceb2d78c791fc5b4b020068fc486fe22b117f050

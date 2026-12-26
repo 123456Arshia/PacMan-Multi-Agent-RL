@@ -1,0 +1,9 @@
+# Gate G4 pilot (EXPERIMENT_PLAN 7.1): all three arms, 2 seeds, 1,000,000 joint steps, lr 3e-4,
+# loops_a, 2 ghosts vs the minimax evader P5, H = 100, defaults of configs/e1_template.cfg.
+# Run with: scripts/run_queue.sh configs/g4_pilot_jobs.txt runs/g4 4
+vdn_s0 --set arm=vdn --set seed=0 --set lr=3e-4 --set steps=1000000
+shared_s0 --set arm=shared --set seed=0 --set lr=3e-4 --set steps=1000000
+independent_s0 --set arm=independent --set seed=0 --set lr=3e-4 --set steps=1000000
+vdn_s1 --set arm=vdn --set seed=1 --set lr=3e-4 --set steps=1000000
+shared_s1 --set arm=shared --set seed=1 --set lr=3e-4 --set steps=1000000
+independent_s1 --set arm=independent --set seed=1 --set lr=3e-4 --set steps=1000000

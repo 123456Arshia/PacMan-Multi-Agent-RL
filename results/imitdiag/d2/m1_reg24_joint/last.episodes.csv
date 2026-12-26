@@ -1,0 +1,2 @@
+policy,spec,split,map,opponent,episodes,captures,capture_rate,timeouts,rmst,mean_T_captured,excess_n,mean_excess,max_excess,seconds,onpolicy_steps,onpolicy_forced,onpolicy_valid,onpolicy_valid_rate,onpolicy_lost
+m1_reg24_joint,imit:joint:ego+dist,train,maze_b_s1002,P5,100,57,0.570000,43,73.0600,52.7368,0,0.0000,0,0.90,7306,7306,6179,0.845743,0

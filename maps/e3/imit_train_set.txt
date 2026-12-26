@@ -1,0 +1,26 @@
+# Imitation experiment: protocol-R starts of the 24 training maps (episodes on training maps),
+# <map> <starts> <opponent>, scripts/run_imit.sh
+maps/e3/train/maze_b_s1002.txt maps/e3/starts/maze_b_s1002_imit_train.txt P5
+maps/e3/train/maze_b_s1003.txt maps/e3/starts/maze_b_s1003_imit_train.txt P5
+maps/e3/train/maze_b_s1004.txt maps/e3/starts/maze_b_s1004_imit_train.txt P5
+maps/e3/train/maze_b_s1007.txt maps/e3/starts/maze_b_s1007_imit_train.txt P5
+maps/e3/train/maze_nb_s1001.txt maps/e3/starts/maze_nb_s1001_imit_train.txt P5
+maps/e3/train/maze_nb_s1002.txt maps/e3/starts/maze_nb_s1002_imit_train.txt P5
+maps/e3/train/maze_nb_s1003.txt maps/e3/starts/maze_nb_s1003_imit_train.txt P5
+maps/e3/train/maze_nb_s1004.txt maps/e3/starts/maze_nb_s1004_imit_train.txt P5
+maps/e3/train/rooms_b_s1001.txt maps/e3/starts/rooms_b_s1001_imit_train.txt P5
+maps/e3/train/rooms_b_s1002.txt maps/e3/starts/rooms_b_s1002_imit_train.txt P5
+maps/e3/train/rooms_b_s1003.txt maps/e3/starts/rooms_b_s1003_imit_train.txt P5
+maps/e3/train/rooms_b_s1004.txt maps/e3/starts/rooms_b_s1004_imit_train.txt P5
+maps/e3/train/rooms_nb_s1001.txt maps/e3/starts/rooms_nb_s1001_imit_train.txt P5
+maps/e3/train/rooms_nb_s1002.txt maps/e3/starts/rooms_nb_s1002_imit_train.txt P5
+maps/e3/train/rooms_nb_s1003.txt maps/e3/starts/rooms_nb_s1003_imit_train.txt P5
+maps/e3/train/rooms_nb_s1004.txt maps/e3/starts/rooms_nb_s1004_imit_train.txt P5
+maps/e3/train/open_b_s1001.txt maps/e3/starts/open_b_s1001_imit_train.txt P5
+maps/e3/train/open_b_s1002.txt maps/e3/starts/open_b_s1002_imit_train.txt P5
+maps/e3/train/open_b_s1003.txt maps/e3/starts/open_b_s1003_imit_train.txt P5
+maps/e3/train/open_b_s1004.txt maps/e3/starts/open_b_s1004_imit_train.txt P5
+maps/e3/train/open_nb_s1001.txt maps/e3/starts/open_nb_s1001_imit_train.txt P5
+maps/e3/train/open_nb_s1002.txt maps/e3/starts/open_nb_s1002_imit_train.txt P5
+maps/e3/train/open_nb_s1003.txt maps/e3/starts/open_nb_s1003_imit_train.txt P5
+maps/e3/train/open_nb_s1004.txt maps/e3/starts/open_nb_s1004_imit_train.txt P5

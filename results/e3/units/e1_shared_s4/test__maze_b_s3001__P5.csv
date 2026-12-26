@@ -1,0 +1,3 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+maze_b_s3001,P5,snapshot:shared,snap_1000000.pt@1000000,0,100,0,500,2,0.004000,498,99.7980,49.5,498,1.0000,0,2,2,2,0.054040,a17bef26f3eb97b6d4d110f08721482a8062a6e1df26eafb014899c419ae3227,9918482d5ca868b19d450da08fddfea8ffb63b4f3e08a324ebddb5a26921c1b5
+maze_b_s3001,P5,snapshot:shared,snap_1000000.pt@1000000,0.05,100,0,500,3,0.006000,497,99.6360,39.0,497,1.0000,2,1,1,3,0.039462,a17bef26f3eb97b6d4d110f08721482a8062a6e1df26eafb014899c419ae3227,9918482d5ca868b19d450da08fddfea8ffb63b4f3e08a324ebddb5a26921c1b5

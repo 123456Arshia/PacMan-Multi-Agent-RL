@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+arena_pillars,P3,snapshot:vdn,snap_1000000.pt@1000000,0,100,0,500,6,0.012000,494,99.1700,33.0,343,0.6943,6,0,1,6,0.068080,4c7ff99d3e0e2ef30ba3011e0265b75eb79cfadf94387a99b40634efdc63db91,-

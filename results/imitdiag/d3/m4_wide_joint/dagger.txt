@@ -1,0 +1,38 @@
+# pm_imit dagger (results/imitdiag/PROTOCOL.md)
+parameters=1398672
+wall_seconds=3846.664866
+train_map maze_b_s1002 22a81b6900f8714fba996388d156713e7ab74e82123b4eb297e7c3199a104837
+train_map maze_nb_s1001 6b4e19f2e30ccf095cbeb9ca881bf7e3df11b0b14531fe405b73eda6bb26189e
+train_map rooms_b_s1001 c2aca0eed1f7ed82bf49b74f9b8c6fa0b0275078e9112a41ee53bb5245e9eb1a
+train_map open_nb_s1001 bebff27b0070f0220445bd14c9bf6be8f6497b80c99e004e76a9a1a155b1c43c
+git_commit=6022b7bd99ee128a910afbdfa52b8321f4deca2f
+source_digest=0955420f02aea2333fd3893c78f498f7b77f4748f1a9fea98ad186f7e6a20693
+build_git_commit=a5ffdfbf108f8963f40029ec9f78b11531a2ddd8 (dirty)
+build_source_digest=0955420f02aea2333fd3893c78f498f7b77f4748f1a9fea98ad186f7e6a20693
+build_matches_source=yes
+# config
+head=joint
+obs=ego+dist
+arch=base
+width=4
+fc=256
+labels=p5
+seed=0
+rounds=4
+epochs0=40
+lr=0.001
+lr_final=0.0001
+round_epochs=8
+round_lr=0.0005
+round_lr_final=0.0001
+batch=256
+threads=1
+H=100
+starts_per_round=100
+eval_limit=100
+eval_seed=0
+train_set=results/imitdiag/lists/sub4_set.txt
+data_dir=runs/imitdiag/data_ro
+tables=runs/imitdiag/tables_ro
+out_dir=runs/imitdiag/d3/m4_wide_joint
+init=runs/imitdiag/d2/m4_wide_joint/last.pt

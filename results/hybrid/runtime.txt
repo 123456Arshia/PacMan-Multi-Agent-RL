@@ -1,0 +1,181 @@
+Verified 12 new maps against 180 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+Device cuda Tesla T4 Torch 2.14.1+cu130 CUDA 13.0
+gnn_warm_hybrid seed 0 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 0 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 0 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 0 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 0 done · 246.8s
+gnn_warm_qr seed 0 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 0 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 0 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 0 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 0 done · 275.7s
+gnn_warm_flow seed 0 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 0 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 0 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 0 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 0 done · 323.8s
+gnn_warm_hybrid seed 1 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 1 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 1 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 1 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 1 done · 353.5s
+gnn_warm_qr seed 1 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 1 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 1 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 1 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 1 done · 382.5s
+gnn_warm_flow seed 1 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 1 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 1 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 1 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 1 done · 429.3s
+gnn_warm_hybrid seed 2 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 2 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 2 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 2 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 2 done · 459.2s
+gnn_warm_qr seed 2 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 2 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 2 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 2 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 2 done · 488.4s
+gnn_warm_flow seed 2 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 2 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 2 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 2 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 2 done · 535.1s
+gnn_warm_hybrid seed 3 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 3 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 3 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 3 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 3 done · 564.8s
+gnn_warm_qr seed 3 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 3 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 3 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 3 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 3 done · 593.9s
+gnn_warm_flow seed 3 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 3 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 3 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 3 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 3 done · 641.8s
+gnn_warm_hybrid seed 4 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 4 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 4 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 4 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 4 done · 672.3s
+gnn_warm_qr seed 4 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 4 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 4 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 4 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 4 done · 701.2s
+gnn_warm_flow seed 4 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 4 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 4 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 4 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 4 done · 749.3s
+gnn_warm_hybrid seed 5 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 5 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 5 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 5 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 5 done · 779.0s
+gnn_warm_qr seed 5 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 5 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 5 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 5 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 5 done · 808.4s
+gnn_warm_flow seed 5 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 5 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 5 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 5 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 5 done · 856.2s
+gnn_warm_hybrid seed 6 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 6 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 6 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 6 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 6 done · 886.3s
+gnn_warm_qr seed 6 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 6 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 6 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 6 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 6 done · 915.9s
+gnn_warm_flow seed 6 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 6 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 6 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 6 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 6 done · 963.0s
+gnn_warm_hybrid seed 7 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 7 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 7 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 7 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 7 done · 992.6s
+gnn_warm_qr seed 7 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 7 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 7 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 7 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 7 done · 1021.7s
+gnn_warm_flow seed 7 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 7 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 7 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 7 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 7 done · 1069.4s
+gnn_warm_hybrid seed 8 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 8 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 8 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 8 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 8 done · 1099.4s
+gnn_warm_qr seed 8 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 8 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 8 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 8 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 8 done · 1128.6s
+gnn_warm_flow seed 8 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 8 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 8 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 8 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 8 done · 1176.6s
+gnn_warm_hybrid seed 9 batch 12 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 9 batch 24 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 9 batch 36 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 9 batch 48 · cuda · 73022464 peak bytes
+gnn_warm_hybrid seed 9 done · 1206.2s
+gnn_warm_qr seed 9 batch 12 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 9 batch 24 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 9 batch 36 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 9 batch 48 · cuda · 70982144 peak bytes
+gnn_warm_qr seed 9 done · 1234.6s
+gnn_warm_flow seed 9 batch 12 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 9 batch 24 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 9 batch 36 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 9 batch 48 · cuda · 71031808 peak bytes
+gnn_warm_flow seed 9 done · 1282.3s
+Frozen 30 models 1d6ae76a02a512c8b6ed05e3c002ce7e777d733324839f12f1bb13ca795abfc1
+Verified 12 new maps against 180 prior layouts, 2400 valid starts, oracle guarantees and SHA256SUMS.
+Device cuda Tesla T4 Torch 2.14.1+cu130 CUDA 13.0
+Frozen 30 models 1d6ae76a02a512c8b6ed05e3c002ce7e777d733324839f12f1bb13ca795abfc1
+pm_oracle hybrid_maze_b_s5002: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_maze_b_s5002.oracle written (8.2s)
+[1/12] hybrid_maze_b_s5002 · 35.8s
+pm_oracle hybrid_maze_b_s5003: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_maze_b_s5003.oracle written (8.0s)
+[2/12] hybrid_maze_b_s5003 · 67.8s
+pm_oracle hybrid_maze_nb_s5101: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_maze_nb_s5101.oracle written (12.4s)
+[3/12] hybrid_maze_nb_s5101 · 110.2s
+pm_oracle hybrid_maze_nb_s5102: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_maze_nb_s5102.oracle written (19.5s)
+[4/12] hybrid_maze_nb_s5102 · 165.4s
+pm_oracle hybrid_rooms_b_s5201: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_rooms_b_s5201.oracle written (9.4s)
+[5/12] hybrid_rooms_b_s5201 · 199.6s
+pm_oracle hybrid_rooms_b_s5202: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_rooms_b_s5202.oracle written (10.5s)
+[6/12] hybrid_rooms_b_s5202 · 235.3s
+pm_oracle hybrid_rooms_nb_s5301: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_rooms_nb_s5301.oracle written (13.1s)
+[7/12] hybrid_rooms_nb_s5301 · 278.9s
+pm_oracle hybrid_rooms_nb_s5302: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_rooms_nb_s5302.oracle written (17.9s)
+[8/12] hybrid_rooms_nb_s5302 · 332.3s
+pm_oracle hybrid_open_b_s5401: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_open_b_s5401.oracle written (12.5s)
+[9/12] hybrid_open_b_s5401 · 374.9s
+pm_oracle hybrid_open_b_s5402: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_open_b_s5402.oracle written (10.7s)
+[10/12] hybrid_open_b_s5402 · 412.0s
+pm_oracle hybrid_open_nb_s5501: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_open_nb_s5501.oracle written (14.9s)
+[11/12] hybrid_open_nb_s5501 · 455.3s
+pm_oracle hybrid_open_nb_s5502: /content/pursuit-226bd3e3ccb0/runs/hybrid/eval/hybrid_open_nb_s5502.oracle written (4.6s)
+[12/12] hybrid_open_nb_s5502 · 478.0s
+Saved 72,000 episodes and forecasts in /content/pursuit-226bd3e3ccb0/runs/hybrid

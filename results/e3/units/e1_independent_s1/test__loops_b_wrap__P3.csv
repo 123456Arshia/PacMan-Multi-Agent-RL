@@ -1,0 +1,3 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+loops_b_wrap,P3,snapshot:independent,snap_750000.pt@750000,0,100,0,500,6,0.012000,494,99.6600,67.0,468,0.9474,6,0,2,6,0.011160,86b800e356477f63c394e992acfed4a6f508d9c14f2d305122e94e197e66053b,-
+loops_b_wrap,P3,snapshot:independent,snap_750000.pt@750000,0.1,100,0,500,5,0.010000,495,99.7720,72.0,490,0.9899,5,0,2,5,0.013880,86b800e356477f63c394e992acfed4a6f508d9c14f2d305122e94e197e66053b,-

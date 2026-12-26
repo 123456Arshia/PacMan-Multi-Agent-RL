@@ -1,0 +1,13 @@
+model,split,map,kind,subset,n,valid,valid_rate,g0_valid_rate,g1_valid_rate,lost_rate,mean_regret,nll
+shared_plain_s1,val,maze_b_s2001,trajectory,heldout,2000,961,0.480500,0.689000,0.712500,0.000000,1.327500,1.614075
+shared_plain_s1,val,maze_b_s2001,uniform,heldout,2000,1159,0.579500,0.783000,0.770500,0.000000,1.146000,1.298995
+shared_plain_s1,val,maze_nb_s2001,trajectory,heldout,2000,993,0.496500,0.713000,0.705500,0.000000,2.876000,1.374218
+shared_plain_s1,val,maze_nb_s2001,uniform,heldout,2000,1133,0.566500,0.769000,0.776500,0.000000,1.221500,1.050334
+shared_plain_s1,val,rooms_b_s2001,trajectory,heldout,2000,773,0.386500,0.630000,0.632500,0.000000,1.939500,3.081759
+shared_plain_s1,val,rooms_b_s2001,uniform,heldout,2000,943,0.471500,0.706000,0.715000,0.000000,1.392500,2.293736
+shared_plain_s1,val,rooms_nb_s2001,trajectory,heldout,2000,683,0.341500,0.575000,0.603500,0.000000,4.022000,2.391100
+shared_plain_s1,val,rooms_nb_s2001,uniform,heldout,2000,1280,0.640000,0.798500,0.809500,0.000000,1.107500,1.007799
+shared_plain_s1,val,open_b_s2001,trajectory,heldout,2000,959,0.479500,0.656500,0.644500,0.000000,2.650000,2.014504
+shared_plain_s1,val,open_b_s2001,uniform,heldout,2000,1621,0.810500,0.910500,0.888000,0.000000,0.465500,0.670402
+shared_plain_s1,val,open_nb_s2001,trajectory,heldout,2000,678,0.339000,0.579000,0.593000,0.000000,2.493000,3.301033
+shared_plain_s1,val,open_nb_s2001,uniform,heldout,2000,1093,0.546500,0.758500,0.746500,0.000000,1.213000,1.701896

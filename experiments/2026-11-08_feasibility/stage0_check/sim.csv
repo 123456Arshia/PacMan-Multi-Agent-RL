@@ -1,0 +1,3 @@
+policy,eps,cap_le100,cap_le150,cap_le200,cap_le500,mean_T_capped500,median_T_cap
+P3,500,348,368,380,404,138.926,28.0
+P5,500,0,0,0,0,500.000,-1.0

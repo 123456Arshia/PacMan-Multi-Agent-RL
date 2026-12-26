@@ -1,0 +1,13 @@
+# Horizon frozen test split. Each row gives map, starts and opponent.
+maps/horizon/test/horizon_maze_b_s6003.txt maps/horizon/starts/horizon_maze_b_s6003_test.txt P5
+maps/horizon/test/horizon_maze_b_s6004.txt maps/horizon/starts/horizon_maze_b_s6004_test.txt P5
+maps/horizon/test/horizon_maze_nb_s6101.txt maps/horizon/starts/horizon_maze_nb_s6101_test.txt P5
+maps/horizon/test/horizon_maze_nb_s6102.txt maps/horizon/starts/horizon_maze_nb_s6102_test.txt P5
+maps/horizon/test/horizon_rooms_b_s6201.txt maps/horizon/starts/horizon_rooms_b_s6201_test.txt P5
+maps/horizon/test/horizon_rooms_b_s6202.txt maps/horizon/starts/horizon_rooms_b_s6202_test.txt P5
+maps/horizon/test/horizon_rooms_nb_s6301.txt maps/horizon/starts/horizon_rooms_nb_s6301_test.txt P5
+maps/horizon/test/horizon_rooms_nb_s6302.txt maps/horizon/starts/horizon_rooms_nb_s6302_test.txt P5
+maps/horizon/test/horizon_open_b_s6401.txt maps/horizon/starts/horizon_open_b_s6401_test.txt P5
+maps/horizon/test/horizon_open_b_s6402_draw2.txt maps/horizon/starts/horizon_open_b_s6402_draw2_test.txt P5
+maps/horizon/test/horizon_open_nb_s6501.txt maps/horizon/starts/horizon_open_nb_s6501_test.txt P5
+maps/horizon/test/horizon_open_nb_s6502.txt maps/horizon/starts/horizon_open_nb_s6502_test.txt P5

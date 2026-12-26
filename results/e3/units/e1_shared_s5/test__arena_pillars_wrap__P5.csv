@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+arena_pillars_wrap,P5,snapshot:shared,snap_675000.pt@675000,0,100,0,500,0,0.000000,500,100.0000,-1.0,376,0.7520,0,0,0,0,0.071060,bb19d8e8270943b29399f8e44a58dfafbeae6ac8d08372b8f409047f70259b16,ccbfc1aa807ff1f97b2909e483dce3fc354c82fc6076e08daea8354676d15532

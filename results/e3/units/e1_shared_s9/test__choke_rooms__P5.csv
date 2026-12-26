@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+choke_rooms,P5,snapshot:shared,snap_925000.pt@925000,0,100,0,500,0,0.000000,500,100.0000,-1.0,500,1.0000,0,0,0,0,0.096940,7ce5ed974a8f4dd700ead42f8ec4596bfc460f3b30c98ee83dbd9c88c968b6d2,acc1d443f9861af22047564b95dd8414dbf7c268c2f4962d62aa6191e2c023cf

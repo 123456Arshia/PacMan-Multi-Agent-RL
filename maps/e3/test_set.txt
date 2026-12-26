@@ -1,0 +1,20 @@
+# E3 held-out test maps: <map> <starts> <opponent>, scripts/e3_maps.py.
+# In-family (generated, unseen seeds), the six handcrafted maps and their borderless versions.
+maps/e3/test/maze_b_s3001.txt maps/e3/starts/maze_b_s3001_test.txt P5
+maps/e3/test/maze_nb_s3001.txt maps/e3/starts/maze_nb_s3001_test.txt P5
+maps/e3/test/rooms_b_s3001.txt maps/e3/starts/rooms_b_s3001_test.txt P5
+maps/e3/test/rooms_nb_s3001.txt maps/e3/starts/rooms_nb_s3001_test.txt P5
+maps/e3/test/open_b_s3001.txt maps/e3/starts/open_b_s3001_test.txt P5
+maps/e3/test/open_nb_s3001.txt maps/e3/starts/open_nb_s3001_test.txt P5
+maps/loops_a.txt maps/e3/starts/loops_a_test.txt P5
+maps/loops_b.txt maps/e3/starts/loops_b_test.txt P5
+maps/branch_a.txt maps/e3/starts/branch_a_test.txt P5
+maps/vendored.txt maps/e3/starts/vendored_test.txt P5
+maps/arena_pillars.txt maps/e3/starts/arena_pillars_test.txt P5
+maps/choke_rooms.txt maps/e3/starts/choke_rooms_test.txt P5
+maps/test_borderless/loops_a_wrap.txt maps/e3/starts/loops_a_wrap_test.txt P5
+maps/test_borderless/loops_b_wrap.txt maps/e3/starts/loops_b_wrap_test.txt P5
+maps/test_borderless/branch_a_wrap.txt maps/e3/starts/branch_a_wrap_test.txt P5
+maps/test_borderless/vendored_wrap.txt maps/e3/starts/vendored_wrap_test.txt P5
+maps/test_borderless/arena_pillars_wrap.txt maps/e3/starts/arena_pillars_wrap_test.txt P5
+maps/test_borderless/choke_rooms_wrap.txt maps/e3/starts/choke_rooms_wrap_test.txt P5

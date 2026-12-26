@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+choke_rooms,P3,heuristic:G4:0,-,0,100,0,500,400,0.800000,100,55.6480,41.0,77,0.7700,400,0,35,274,0.125486,7ce5ed974a8f4dd700ead42f8ec4596bfc460f3b30c98ee83dbd9c88c968b6d2,-

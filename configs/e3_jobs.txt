@@ -1,0 +1,17 @@
+# E3 runs (maps/e3/README.md): 3 arms x 4 seeds, interleaved by seed, 2,000,000 joint steps, lr 3e-4 for every
+# arm (as E1). 24 generated training maps, opponent mix P5:0.5,P5eta:0.1:0.25,P3:0.25, validation on 6 unseen maps.
+# Run with: PM_TRAIN=build/final/src/app/pm_train scripts/run_queue.sh configs/e3_jobs.txt runs/e3 4 e3_template.cfg
+# PM_TRAIN must be a pm_train with multi-map support (build/final rebuilt from the current sources, or e.g.
+# build/e3/src/app/pm_train); run_queue.sh refuses an older binary (exit 2) before starting any job.
+vdn_s0 --set arm=vdn --set seed=0 --set lr=3e-4 --set steps=2000000
+shared_s0 --set arm=shared --set seed=0 --set lr=3e-4 --set steps=2000000
+independent_s0 --set arm=independent --set seed=0 --set lr=3e-4 --set steps=2000000
+vdn_s1 --set arm=vdn --set seed=1 --set lr=3e-4 --set steps=2000000
+shared_s1 --set arm=shared --set seed=1 --set lr=3e-4 --set steps=2000000
+independent_s1 --set arm=independent --set seed=1 --set lr=3e-4 --set steps=2000000
+vdn_s2 --set arm=vdn --set seed=2 --set lr=3e-4 --set steps=2000000
+shared_s2 --set arm=shared --set seed=2 --set lr=3e-4 --set steps=2000000
+independent_s2 --set arm=independent --set seed=2 --set lr=3e-4 --set steps=2000000
+vdn_s3 --set arm=vdn --set seed=3 --set lr=3e-4 --set steps=2000000
+shared_s3 --set arm=shared --set seed=3 --set lr=3e-4 --set steps=2000000
+independent_s3 --set arm=independent --set seed=3 --set lr=3e-4 --set steps=2000000

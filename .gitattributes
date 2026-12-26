@@ -1,0 +1,7 @@
+* -text
+*.f32 binary
+*.pt binary
+*.png binary
+*.pdf binary
+# Count the source code, not the notebooks, in GitHub's language statistics.
+*.ipynb linguist-documentation

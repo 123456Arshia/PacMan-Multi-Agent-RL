@@ -1,0 +1,17 @@
+# Frozen before wave 1 (results/rlinit/PROTOCOL.md, budget rule). Not edited later.
+date=2026-11-14T22:39:35Z
+speeds=45.70 45.50 45.18 44.95 (joint steps per second after the warm-up, 4 processes side by side)
+speed_min=44.95
+rule_N=300000
+N=300000
+arms=ft_td_s0 ft_mc_s0 ft_or_s0 scr_s0 ft_td_s1 ft_hi_s0 tandem_s0 ft_orfz_s0 ft_tdfz_s0 ft_mcfz_s0
+protocol_sha256=1f2784e4662377fef91654d1cc6fb148ae622ddfe818fe8e1ed4c0326998022b
+git_head=97bb1aa1a2be0717fbfb40fc8383b9ceb07241ef
+git_changed_paths=1 (uncommitted changes in the tree when the run started)
+sha256 build/imitdiag/src/app/pm_train=0e4d7b18a5d0a62624dd4d87947fafd9cfd118b03bf37788afc91139ed9e237f
+sha256 build/imitdiag/src/app/pm_imit=768732970b66d8d850f094a0075f4671c4439fb9a8c26ae78e6dc8c55c3aa1ce
+sha256 configs/rlinit_template.cfg=a4d63ccab3adbe7fa6e0cb17e2d61f3ec98479b93e7a8a3084100a559317e15c
+sha256 configs/rlinit_jobs.txt=48fe88e9fd8fc75a2e6993b785216269b134442f196ab35f9fd2818d7961067a
+sha256 scripts/run_rlinit.sh=95bf4096ec8966ed015c1f821df09a1ceee75c251bf2ddeae65be517739283da
+sha256 scripts/rlinit_report.py=709c65f30f311cc104036145d4cd08d9abdd200de5d086a746ddc0565cb99d96
+sha256 results/imitm1/models/wd_last.pt=f931295c1351eb2b0cb33265a7a343df3e7fee2b6886b64deb98e5f99628d04c

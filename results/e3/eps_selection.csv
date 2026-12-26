@@ -1,0 +1,44 @@
+policy,kind,arm,seed,validated_eps,source,val_maps,val_starts_per_map,complete,status,val_capture_eps0,val_capture_eps0.05,val_capture_eps0.1,val_capture_eps0.2,val_capture_eps0.3
+independent_s0,learned,independent,0,0,validation,6,200,1,complete,0.002500,0.001667,0.001667,0.002500,0.001667
+independent_s1,learned,independent,1,0,validation,6,200,1,complete,0.001667,0.001667,0.001667,0.001667,0.000833
+shared_s0,learned,shared,0,0,validation,6,200,1,complete,0.000833,0.000000,0.000000,0.000000,0.000000
+shared_s1,learned,shared,1,0,validation,6,200,1,complete,0.000833,0.000000,0.000000,0.000833,0.000000
+vdn_s0,learned,vdn,0,0,validation,6,200,1,complete,0.001667,0.000833,0.000833,0.000833,0.000000
+vdn_s1,learned,vdn,1,0.05,validation,6,200,1,complete,0.000833,0.001667,0.000833,0.000833,0.000833
+G4_eps0,scripted,G4,,0,"SELECTED.md (validation, e3_baselines)",,,1,complete,,,,,
+untrained_vdn_s0,untrained,vdn,0,0.2,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000833,0.000000
+untrained_vdn_s1,untrained,vdn,1,0,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000000,0.000000
+untrained_shared_s0,untrained,shared,0,0.2,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000833,0.000000
+untrained_shared_s1,untrained,shared,1,0,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000000,0.000000
+untrained_independent_s0,untrained,independent,0,0.2,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000833,0.000000
+untrained_independent_s1,untrained,independent,1,0,validation,6,200,1,complete,0.000000,0.000000,0.000000,0.000000,0.000000
+e1_independent_s0,e1,independent,0,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s1,e1,independent,1,0.1,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s2,e1,independent,2,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s3,e1,independent,3,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s4,e1,independent,4,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s5,e1,independent,5,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s6,e1,independent,6,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s7,e1,independent,7,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s8,e1,independent,8,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_independent_s9,e1,independent,9,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s0,e1,shared,0,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s1,e1,shared,1,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s2,e1,shared,2,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s3,e1,shared,3,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s4,e1,shared,4,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s5,e1,shared,5,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s6,e1,shared,6,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s7,e1,shared,7,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s8,e1,shared,8,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_shared_s9,e1,shared,9,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s0,e1,vdn,0,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s1,e1,vdn,1,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s2,e1,vdn,2,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s3,e1,vdn,3,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s4,e1,vdn,4,0.2,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s5,e1,vdn,5,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s6,e1,vdn,6,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s7,e1,vdn,7,0,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s8,e1,vdn,8,0.05,E1 validation (loops_a),,,1,complete,,,,,
+e1_vdn_s9,e1,vdn,9,0,E1 validation (loops_a),,,1,complete,,,,,

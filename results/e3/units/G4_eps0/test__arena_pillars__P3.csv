@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+arena_pillars,P3,heuristic:G4:0,-,0,100,0,500,360,0.720000,140,64.8960,47.5,48,0.3429,360,0,51,293,0.096128,4c7ff99d3e0e2ef30ba3011e0265b75eb79cfadf94387a99b40634efdc63db91,-

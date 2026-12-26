@@ -1,0 +1,2 @@
+map,opp,policy,checkpoint,eps,H,seed,starts,captures,capture_rate,timeouts,rmst,median_T,cycles,cycle_frac,same_cell,swap,interceptions,sandwiches,bunching,starts_sha256,p5_hash
+branch_a,P5,snapshot:independent,snap_1000000.pt@1000000,0,100,0,500,2,0.004000,498,99.8840,71.0,498,1.0000,1,1,0,0,0.007240,e0367169ab4e383d4aef9f8a10ab46bdf46831020aae558b0bd46e36cc3be880,63281f6fdf1e05164cd88dadba14b7374b7c194f12ca09604d95d192d3ef01f2

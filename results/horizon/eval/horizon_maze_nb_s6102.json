@@ -1,0 +1,12 @@
+{
+  "device": "cuda",
+  "episodes_sha": "b3bb2ba0cb77b796937443ca5bdfe7537dcecec650a0a180096243145061a32c",
+  "forecasts_sha": "1abca5791d8b6b15f06220ce46655aa1615118e1f053c01a1dfa6552a9d243d5",
+  "frozen": "fc9c5547236f1f683d2466bb77feb97ec901c24932fbd278199eeaaeaccfeb9b",
+  "g4": {
+    "captures": 8,
+    "episodes": 200,
+    "map": "horizon_maze_nb_s6102",
+    "steps": 19311
+  }
+}

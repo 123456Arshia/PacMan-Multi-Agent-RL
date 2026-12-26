@@ -1,0 +1,255 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{authblk}
+\usepackage{setspace}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./figures/}}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{lineno}
+\usepackage{hyperref}
+\linenumbers
+% The NEJM style ships with TeX Live full. The fallback keeps the numeric citations.
+\IfFileExists{nejm.bbx}
+  {\usepackage[style=nejm,citestyle=numeric-comp,sorting=none,backend=bibtex,
+               articledoi=true,maxbibnames=20]{biblatex}}
+  {\usepackage[style=numeric-comp,giveninits=true,sorting=none,backend=bibtex,maxbibnames=20]{biblatex}}
+\addbibresource{references.bib}
+\hypersetup{hidelinks,pdftitle={Does Reinforcement Learning Improve on Its Imitation Teacher? Matched Controls in a Pursuit Game},
+pdfauthor={Arshia Taghavinejad}}
+\urlstyle{same}
+\captionsetup{labelsep=period,labelfont=bf,font=small}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\studyurl}{https://github.com/123456Arshia/PacMan-Multi-Agent-RL}
+% The primitive \input can be followed by \hline inside a tabular.
+\makeatletter\newcommand{\tablerows}[1]{\@@input tables/#1.tex }\makeatother
+\newcommand{\tablenote}[1]{\par\smallskip\begin{minipage}{.98\linewidth}\footnotesize #1\end{minipage}}
+\title{Does Reinforcement Learning Improve on\\Its Imitation Teacher?\\[.4em]\large Matched Controls in a Pursuit Game}
+\author[1]{Arshia Taghavinejad}
+\affil[1]{Project origin at Amirkabir University of Technology, Tehran, Iran}
+\date{\vspace{1em}}% This space keeps the page breaks, with every reference on page 14.
+\onehalfspacing
+\begin{document}
+\maketitle
+\begin{abstract}
+Reinforcement learning can improve a policy that was first trained by imitation, or it can erase what that policy knew. We measured both effects in a pursuit game on small grid maps. One central controller moves two pursuers against a scripted evader for at most 100 moves. The first version of this report said that a penalty for departing from the imitation teacher, combined with time-aware features, raised capture from 38\% to 63\%. It never tested the teacher itself. On the same cases and without any reinforcement learning, the teacher captures in 67\% of episodes, a higher rate than any of the twelve fine-tuned configurations. We then trained 140 new models that give the penalty and five-step targets to all three critics, and tested them on 36 new maps. At the original training budget, no configuration reliably beat the teacher (58.2\%) and nine of fourteen were reliably worse. Four times more training brought the best average to 61.2\%, a gain of 3.0 points with a 95\% interval of $-1.8$ to 7.8 over training seeds and maps. The penalty mattered most when the evader changed. If the evader made a random move 10\% of the time, models trained without the penalty captured in 75--83\% of episodes, while penalized models, the teacher and a scripted team all reached 99\%. The time features had no measurable benefit. In this game the penalty mostly protects what imitation had already taught, and we found no reliable average gain from reinforcement learning.
+\end{abstract}
+
+\section{Introduction}
+Imitation gives a controller a useful starting point. Fixed examples do not show it how to recover from its own mistakes \cite{ross}, so reinforcement learning is a natural next step. That step can also destroy the starting policy before it improves on it. Recent work argues that much of the difficulty in fine-tuning comes from such forgetting \cite{forget}. A common remedy keeps a frozen copy of the teacher and penalizes the student for departing from it \cite{kick}.
+
+The first version of this report studied that remedy in a pursuit game. A critic that predicts whether and when the evader is caught, here called the hybrid, reached 38\% capture after reinforcement learning. Adding a teacher penalty, a remaining-time input and a mask for impossible capture times raised this to 63\%. The report presented the result as an improvement, and criticism of it raised several valid objections. The baseline was weak. The competing critics received neither the penalty nor longer targets. The intervals ignored variation between maps. The outcome depended on a single evader. Most importantly, the teacher had never been played on its own.
+
+This revision answers those objections with a replay of the archived models and a new experiment. We ask four questions. Does reinforcement learning improve on the frozen teacher it starts from? Do the teacher penalty and five-step targets help other critics as much as the hybrid? Does more training change the answer? Do the conclusions hold against other evaders? The lead of the hybrid over the other critics does not survive this test, and the headline improvement turns out to be recovery from damage that reinforcement learning had caused.
+
+\section{Results}
+\subsection{The benchmark had omitted its strongest baseline}
+The original experiment, which we call the benchmark, trained twelve configurations with ten seeds each and played 2,400 shared starts on twelve maps. Its primary policy combined the teacher penalty, the time input and the mask. We replayed all 120 archived models and added the ten imitation teachers they started from. The frozen teachers captured in 67.1\% of episodes (Figure~\ref{fig:seeds}). No fine-tuned configuration reached that average. For eleven of the twelve, a 95\% interval over seeds and maps places the capture rate below the teacher's. Five-step targets are the exception, at 3.5 points below with an interval of $-10.8$ to 3.3.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{ablation.pdf}
+\caption{Benchmark capture rates on twelve maps, with the frozen teacher added. Circles show single training seeds on 2,400 starts each and diamonds show means. SD is the sample standard deviation across seeds in percentage points. The solid line marks the average of the ten imitation teachers without any reinforcement learning. The dashed line marks the scripted G4 team. KL denotes the teacher penalty.}
+\label{fig:seeds}
+\end{figure}
+
+The large gains in the first report are therefore gains over a damaged policy. Reinforcement learning took the one-step hybrid from the teacher's 67\% down to 38\%. The penalty prevented most of that loss. Table~\ref{tab:benchmark} also shows what happens when maps are resampled together with seeds. The lead of the primary policy over flow matching, previously reported as 0.6 to 17.5 points, becomes $-0.3$ to 19.1. The lead over QR-DQN, the quantile regression critic, was already uncertain. Only the lead over the original hybrid remains.
+
+\begin{table}[htbp]
+\caption{Differences in capture rate between benchmark policies on the twelve published maps.}
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+Contrast & Gap (pp) & Seeds only & Seeds and maps \\
+\hline
+\tablerows{benchmark}
+\hline
+\end{tabular}
+\label{tab:benchmark}
+\tablenote{The last two columns are 95\% intervals in percentage points (pp). \emph{Seeds only} is the paired Student interval of the first report, which holds the twelve maps fixed. \emph{Seeds and maps} resamples both. Bold gaps have a seeds-and-maps interval that excludes zero. Intervals are not adjusted for multiple comparisons.}
+\end{table}
+
+Time awareness contributed nothing that we can measure. The time input changed the original hybrid by 0.1 points ($-4.3$ to 4.7). Adding the time input and the mask to the teacher penalty changed capture by $-0.1$ points ($-1.9$ to 1.4). The mask alone reduced capture by 13.8 points (5.9 to 23.2). We removed time awareness from the title and the claims.
+
+\subsection{With equal treatment, the hybrid has no advantage}
+The new experiment gives every critic the same options. It crosses the hybrid, QR-DQN and flow matching with the teacher penalty and with five-step targets, and adds two hybrids that refresh the target network ten times as often. All 140 models were frozen before testing on 36 maps generated for this study. Table~\ref{tab:capture} and Figure~\ref{fig:factorial} give the results.
+
+\begin{table}[htbp]
+\caption{Capture rates of the matched controls on 36 new maps (\%).}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{P5} & P5, 10\% & Distance \\
+Controller & Published budget & Long budget & random & evader \\
+\hline
+\tablerows{capture}
+\hline
+\end{tabular}
+\label{tab:capture}
+\tablenote{P5 is the evader used in training. Parentheses give the standard deviation across ten training seeds. The last two columns use the long budget and evaders that no model trained against. The first three rows involve no reinforcement learning, so their single P5 value applies to both budgets. Each rate averages 3,600 starts per seed.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{controls_factorial.pdf}
+\caption{Effect of the two interventions on each critic at both training budgets. Open circles show the published budget of 122,880 transitions and filled circles show four times that budget. The dashed line is the average of the frozen teachers.}
+\label{fig:factorial}
+\end{figure}
+
+At the published budget the teacher penalty raised the average of every critic, by 20.8 points for the hybrid, 3.3 for QR-DQN and 7.3 for flow matching with one-step targets (Table~\ref{tab:interventions}). The hybrid gained most because it had fallen furthest. Once all critics had the penalty, the ranking in the first report reversed. The hybrid trailed QR-DQN by 3.0 points (1.3 to 4.9) and flow matching by 3.2 points (1.5 to 5.1). With the long budget these differences disappeared, at 0.8 points in favor of the hybrid against QR-DQN ($-0.9$ to 2.6) and 1.0 against flow matching ($-0.8$ to 2.9). We find no evidence that modeling capture and timing separately leads to more captures.
+
+\begin{table}[htbp]
+\caption{Effect of each intervention within each critic on the 36 new maps.}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Published budget} & \multicolumn{2}{c}{Long budget} \\
+& Gap (pp) & 95\% interval & Gap (pp) & 95\% interval \\
+\hline
+\tablerows{interventions}
+\hline
+\end{tabular}
+\label{tab:interventions}
+\tablenote{Intervals resample ten seeds and 36 maps. Bold gaps have an interval that excludes zero. The table contains 24 comparisons without adjustment, so an isolated narrow result deserves caution.}
+\end{table}
+
+\subsection{No configuration reliably beat the frozen teacher}
+The frozen teachers captured in 58.2\% of episodes on the new maps. At the published budget none of the fourteen configurations exceeded that rate reliably, and nine fell reliably below it. At the long budget three still fell reliably below it, the two one-step hybrids and one-step flow matching, all without the penalty. The other eleven could not be distinguished from the teacher. The hybrid with five-step targets had the highest average, 61.2\%, a gain of 3.0 points with an interval of $-1.8$ to 7.8.
+
+A small change without any learning did as well. Penalizing the teacher for returning to positions it had already visited raised its rate to 60.6\%, a gain of 2.4 points (1.4 to 3.5). No configuration reliably exceeded this version either. We did not add the same rule to the fine-tuned policies, which might also have gained from it.
+
+Averages hide a pattern that we examined only after seeing the data. In the twelve new mazes, five-step targets without the penalty captured in 61--64\% of episodes at the long budget, against 49.9\% for the teacher. All three critics showed the gain, by 11 to 14 points, and all three intervals exclude zero. In rooms and open arenas the same models averaged 2 to 7 points below the teacher, with intervals that include zero. Reinforcement learning may therefore have found something useful in mazes. This needs a test on fresh maps.
+
+\subsection{Five-step targets help, but not by faster target refresh}
+One suggested explanation for the weak hybrid was slow propagation. The benchmark refreshed its target network 19 times, so a reward could travel back about 20 moves with one-step targets, whereas the median capture takes about 48. Our data do not support this as the main cause. Refreshing ten times as often changed the one-step hybrid by $-0.2$ points at the published budget ($-4.5$ to 3.7) and by 0.2 at the long budget ($-2.5$ to 3.7). Five-step targets still added 18.2 and 11.9 points when both hybrids refreshed often.
+
+Five-step targets helped only the hybrid at the published budget. With more training they helped all three critics, by 5.9 to 13.6 points. Once the penalty was active they added at most 1.3 points at either budget. The two interventions are largely substitutes. Each repairs most of the same loss.
+
+\subsection{Training had not converged at the published budget}
+Figure~\ref{fig:curves} shows greedy capture on six validation maps during training. Every run starts from its teacher's play, at 43.1\% on these maps. Without the penalty, performance collapses at first. The one-step hybrid falls to 9.7\% within 41,000 transitions and is still at 41\% after 491,520. The five-step hybrid falls to 15.4\% and recovers to 51\%. With the penalty no critic falls below 37\%, and none ends more than about two points from where it started.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{controls_curves.pdf}
+\caption{Greedy capture on six validation maps during training, averaged over ten seeds. Dark lines have no teacher penalty and colored lines have it. Dotted lines use one-step targets and solid lines use five-step targets. The curves were not used to select models or stop training.}
+\label{fig:curves}
+\end{figure}
+
+Three of the hybrids were still improving by 9 to 11 points over the last quarter of the published budget, so the benchmark compared them before they had settled. On the 36 test maps, training four times longer raised capture for eight of the fourteen configurations, by 3.7 to 14.2 points. These were all six hybrids and the other two critics with five-step targets and no penalty. Over the last quarter of the long budget no configuration showed a resolved change. With only six validation maps this is weak evidence of convergence. The one-step hybrid still gained 3.2 points in that window ($-2.2$ to 8.8).
+
+\subsection{The ranking depends on the evader}
+P5, the evader used in training and in the benchmark, always follows a worst-case plan. A small amount of noise breaks that plan and changes the ranking (Figure~\ref{fig:evaders}). When P5 plays a random move 10\% of the time, the scripted G4 team rises from 18.7\% to 99.4\% on the published maps. QR-DQN rises only from 56.8\% to 79.5\%. Five percent noise is already enough for G4 to overtake every benchmark policy that lacks the teacher penalty. A comparison against P5 alone would have ranked G4 last.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{controls_evaders.pdf}
+\caption{Capture on the twelve published maps as P5 errs more often. The horizontal axis gives the probability that P5 replaces its move with a random legal one. Labels give capture rates at 25\%.}
+\label{fig:evaders}
+\end{figure}
+
+The new models show the same split (Table~\ref{tab:capture}). Against P5 with 10\% noise, the six main configurations without the penalty captured in 75.3--83.4\% of episodes after the long budget. All six with the penalty reached at least 99.0\%, as did the teacher and G4. The gain from the penalty was 15.8 to 23.7 points in this setting and every interval excluded zero. An evader that flees by path distance gave a similar picture, with gains of 5.6 to 18.3 points. Fine-tuning without the penalty made the controllers worse at an easier game. This cost was invisible in the benchmark, because it tested only the evader used for training.
+
+\subsection{Longer training improved forecasts more than recalibration did}
+The primary benchmark policy predicted capture in 91.5\% of cases at its first move and achieved 62.9\%. Its forecasts scored worse than a constant equal to its validation capture rate, with a Brier score of 0.314 against 0.286. We fitted a two-parameter recalibration on the validation maps and applied it to the test maps. Overconfidence turned into underconfidence, with an average forecast of 41.5\%, because the validation maps are harder. The Brier score became 0.285, no better than the constant. After recalibration the forecasts still said little about which starts would end in capture (Figure~\ref{fig:reliability}, left).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{controls_reliability.pdf}
+\caption{Forecast and observed capture for three hybrids. The first two panels show benchmark models on the published maps. The third shows the matched control with five-step targets and the penalty at the long budget on the new maps. Bins with fewer than 100 episodes are omitted.}
+\label{fig:reliability}
+\end{figure}
+
+The matched controls show that training matters more. On the new maps the expected calibration error of the one-step hybrid fell from 0.285 at the published budget to 0.059 at the long budget. The best-calibrated hybrid used five-step targets, the penalty and the long budget. It predicted 60.9\% on average and achieved 59.7\%, with a calibration error of 0.042, and its Brier score of 0.233 beat the constant forecast (0.263). Recalibrating it on the validation maps made it worse. The one-step hybrid with the penalty stayed overconfident even after the long budget, predicting 78.5\% and achieving 58.7\%. The forecasts of the benchmark models should not be read as probabilities.
+
+\section{Discussion}
+In this game, imitation did most of the work. No reinforcement-learning configuration reliably beat its frozen policy, at the original budget or at four times that budget. The first report asked which change improves reinforcement learning. A better first question would have been whether reinforcement learning improves on the policy it starts from. An earlier study in this project had already hinted at the answer. On another set of twelve maps, the imitation policy with the repeat penalty captured in 66.3\% of episodes and its fine-tuned QR-DQN version in 62.2\%.
+
+The teacher penalty is still useful, for a different reason than we first gave. It keeps the student close to the teacher, which prevents both the early collapse and the loss of skill against other evaders. This agrees with the view that fine-tuning is largely a problem of avoiding forgetting \cite{forget}. It also explains why the penalized students of all three critics end between 57.6\% and 59.7\%, close to the teacher's 58.2\%. A constraint strong enough to prevent forgetting may leave little room to improve. We did not test other penalty weights or a schedule that relaxes the penalty over time.
+
+Several results in the first report were consequences of its design. The hybrid was the weakest of the three critics under the shared training settings, so interventions tested only on the hybrid looked large. The competing critics lacked the same interventions, so the winning combination looked like a better critic. Holding the maps fixed made the intervals too narrow for the claims drawn from them. Reporting of variation across runs is a known weakness in reinforcement learning \cite{precipice}, and here variation across maps mattered too.
+
+\subsection{Limitations}
+\emph{One training evader.} All models trained against P5, and the teachers learned from an oracle that knows P5's rule. The other evaders are weaker than P5 for most controllers. We have not tested a stronger or adaptive one.
+
+\emph{Familiar map types.} Training and test maps come from the same three generators. The results describe new instances of known types. They say nothing about other kinds of layout.
+
+\emph{A design chosen with hindsight.} The matched controls were planned after seeing the benchmark. The new maps and the comparisons were fixed before any new model was tested, but the choice of questions was not blind. The analysis by map family was not planned at all.
+
+\emph{No tuning.} Learning rate, penalty weight, network size and exploration kept their benchmark values. Another setting might let fine-tuning improve on the teacher. Our claim covers these settings and up to 491,520 transitions.
+
+\emph{Limited precision.} Ten seeds and 36 maps leave intervals several points wide. A true average gain of 3 points over the teacher remains plausible for the best configurations. We report many comparisons without adjustment.
+
+\emph{Hand-made features and full information.} The controller sees all positions and uses 43 designed features. The results may not carry over to controllers that learn from raw maps or to pursuers that act on private observations.
+
+\section{Materials and Methods}
+\subsection{The game, the evader and the oracle}\label{sec:game}
+Two pursuers and one evader move at the same time on a grid graph. Capture occurs when a pursuer shares the evader's cell or exchanges cells with it in one move. An episode ends at capture or after 100 moves.
+
+P5 is a fixed scripted policy that earlier reports in this project call the \emph{minimax evader}. Before each move, P5 rates every legal option by the time two pursuers would need to force a capture \emph{if they saw that move before choosing theirs}. An exact solution of this sequential game supplies the ratings. P5 plays the option with the longest time and breaks ties at random. The pursuers in our experiments move simultaneously and never see its choice in advance. P5 is therefore the worst-case policy of a game in which the evader commits first, used in a game where it does not. It is not an equilibrium strategy, and we do not claim that it is the hardest opponent.
+
+The \emph{oracle} knows P5's rule. In each position it lists the moves P5 might play and selects the pursuer moves that minimize the longest time to capture over that list. It is a worst-case best response to P5. \emph{Oracle-optimal} means belonging to that set and nothing more. The same solver can let the evader play any legal move. Every one of the 72,126,396 eligible starts on the twelve published maps has a guaranteed capture against P5. Against an arbitrary evader, a deterministic pursuit with no limit on the number of moves can guarantee capture from 62.9\% of them, namely all starts in mazes, 41.2\% in rooms and 21.9\% in open arenas. On the 36 new maps the corresponding share is 60.9\% of 249,187,798 starts.
+
+We used further evaders for evaluation only. The first is P5 with an error rate, which replaces its move by a uniformly random legal option with probability 5\%, 10\% or 25\%. The second flees by shortest-path distance. A third, which walks at random, was used for the archived models and is reported in the repository. G4 is a scripted pursuit team without learning.
+
+\subsection{Controller and maps}
+Every learned policy is one central controller. It observes all three positions and the whole map, scores each legal pair of pursuer moves and plays the pair with the highest score. The pursuers do not communicate, act on private observations or learn separately. The task is single-agent reinforcement learning with a joint action. The graph network has up to sixteen nodes, one per legal pair of moves. An edge joins two pairs that differ in one pursuer's move. Two rounds of message passing exchange information among these \emph{alternative actions}. The network does not pass messages between maze cells. All knowledge of the maze enters through 43 hand-made features of each pair, such as shortest-path distances, the area the evader can reach first and its escape options after the move.
+
+All maps come from three procedural generators, which produce mazes, rooms and open arenas with bordered or wrapping edges. Training uses 24 maps and validation six. A solver filter keeps candidates on which P5 can be caught in time. Test maps have new generator seeds and new graph shapes.
+
+\subsection{Critics}
+For state $s$ and joint action $a$, the hybrid critic estimates the probability of capture $p$ and the probability $q_k$ of capture on move $k$ given eventual success. A timeout pays zero. Equation~\ref{eq:score} gives the expected return used to rank actions.
+\begin{equation}\label{eq:score}
+Q(s,a)=p(s,a)\sum_{k=1}^{100}q_k(s,a)\,0.99^{k-1}.
+\end{equation}
+The hybrid learns this joint distribution by cross-entropy, in the spirit of distributional reinforcement learning \cite{dist}. At a continuing transition the online network selects the next legal action and the target network estimates its distribution, following Double Q-learning \cite{double}. Predicted times shift by the observed span, and mass beyond step 100 moves to timeout. QR-DQN fits sixteen quantiles of the return \cite{qr}. The flow critic transports sixteen Gaussian quantile points with four Heun steps \cite{flow}. Both use potential shaping. The hybrid has 16,426 weights and the other two critics 10,816. Initialization scales also differ, so a contrast between critics compares whole designs.
+
+\subsection{Interventions}
+Each seed has an imitation teacher trained for eight epochs on 85,997 oracle-labeled examples. Every reinforcement-learning run starts from its seed's teacher. The \emph{teacher penalty} keeps a frozen copy and adds a divergence to the critic's loss, as in Equation~\ref{eq:loss}. Here $\pi_T$ is a softmax over the teacher's legal logits.
+\begin{equation}\label{eq:loss}
+\mathcal L=\mathcal L_{\mathrm{critic}}+
+0.1\,D_{\mathrm{KL}}\!\left(\pi_T(\cdot\mid s)\,\Vert\,
+\mathrm{softmax}\left(Q(s,\cdot)/0.05\right)\right).
+\end{equation}
+For QR-DQN and flow matching, $Q$ is the mean of the predicted shaped return. The shaping potential depends on the state alone and cancels in the softmax. \emph{Five-step targets} use up to five moves of one exploratory trajectory before bootstrapping, with no off-policy correction. A shaped return over $m$ moves telescopes to $0.99^{m-1}c-\varphi(s)+0.99^{m}\varphi(s')$, where $c$ indicates capture and $\varphi$ is the potential. The benchmark also tested a remaining-time input, a mask that removes capture times beyond the deadline, prioritized replay and an auxiliary squared-error loss on observed captures.
+
+\subsection{The two experiments}
+The \emph{benchmark} compared twelve configurations on twelve maps with 200 starts each. Its design was fixed before the learned controllers were evaluated. Each model received 48 batches of 2,560 transitions with 40 Adam updates per batch, a learning rate of 0.0003, minibatches of 128, a replay capacity of 16,384 and a target-network refresh every 100 updates. Neural computation used an NVIDIA L4 GPU.
+
+The \emph{matched-control study} followed criticism of the benchmark. Its protocol was fixed before any of its models was trained but after the benchmark's results were known. It crosses three critics with the teacher penalty (off or on) and the target span (one or five moves), and adds two hybrids that refresh the target network every 10 updates. No setting was tuned. Training lasted 192 batches. The first 48 repeat the benchmark's map order, start streams and exploration schedule, and weights were saved after batch 48 (the \emph{published budget}) and batch 192 (the \emph{long budget}). Every 16 batches the policy played 100 starts on each of the six validation maps. The 140 runs were frozen before testing on 36 new maps, six per family and boundary type, with 100 starts each. The frozen teachers and G4 played the same cases.
+
+The protocol named a CPU for training. We moved all 140 runs to one NVIDIA T4 GPU before any new model had played a test map, by stacking the runs of one critic into a single batched network and playing their games in a multithreaded C++ simulator. The repository records this deviation and what had been seen by then. Only GPU runs are reported. The 55 CPU runs that had finished serve as a check. Their validation capture after 192 batches differs from the matching GPU runs by 0.35 points on average (standard error 0.55).
+
+\subsection{Reproducibility of the benchmark}
+Archived models replayed on a different processor reproduced every published average within 0.1 points. Five benchmark configurations were also retrained as part of the new study. Their averages on the published maps differ from the archived ones by $-1.8$ to 2.6 points, and all five intervals include zero.
+
+\subsection{Statistical analysis}
+The unit of analysis is the capture rate of one training seed on one map. Contrasts are paired on both. The main 95\% interval is a percentile bootstrap with 20,000 draws that resamples the ten seeds and the maps independently. It covers new training runs and new maps from the same generators, given this training set. Maps are pooled across families, because resampling two maps within a stratum would understate their variation. A result is called reliable or resolved when its interval excludes zero. In simulations with ten seeds and 36 maps these intervals covered the true value in about 94\% of trials. We also report the interval of the first version, a paired Student interval over seeds with maps held fixed. No interval is adjusted for multiple comparisons.
+
+A run counts as converged only if the paired change in validation capture over the last quarter of training is unresolved. Forecasts concern the first selected move and are scored against the outcome of the same policy. Recalibration fits a two-parameter logistic map for each model on its episodes on the validation maps and leaves every action unchanged. We report the Brier score, which is the average squared error of the predicted probability, and the expected calibration error over ten equal bins \cite{guo}. As a reference, a constant forecast assigns every start the model's validation capture rate.
+
+\subsection{Software and research assistance}
+AI assistants helped with implementation, experiments, numerical checks, figures and drafting. Anthropic's Claude wrote the C++ simulator, the exact solver, the evader and their tests under the author's direction. OpenAI Codex was used for the benchmark and the first version of this report. Claude was also used for the matched-control study and this revision. File digests, training logs and episode records allow the reported tables to be rebuilt. Simulations involved no human or animal participants.
+
+\section*{Acknowledgments}
+\subsection*{General}
+The project began as an Advanced Programming project at Amirkabir University of Technology. The C++ code and the research extension used AI assistance as described in Materials and Methods.
+\subsection*{Author Contributions}
+A. Taghavinejad directed the project, selected the research questions and specified the model comparisons and evaluation scope.
+\subsection*{Funding}
+No external funding was reported.
+\subsection*{Competing interests}
+No competing interests were reported.
+\subsection*{Data Availability}
+The \href{\studyurl}{PacMan-Multi-Agent-RL repository} contains the code, maps, weights and episode records of both experiments. The \href{\studyurl/releases/tag/v2.0.0}{v2.0.0 release} holds the first version of this report and the benchmark's forecast files. The \href{https://123456arshia.github.io/PacMan-Multi-Agent-RL/}{interactive demonstration} compares the benchmark policies with the frozen teacher. This is a project report and has not undergone peer review.
+
+\section*{Supplementary Materials}
+\href{\studyurl/blob/main/results/controls/PROTOCOL.md}{Protocol} and \href{\studyurl/blob/main/results/controls/DEVIATIONS.md}{deviations} of the matched-control study. \href{\studyurl/blob/main/results/controls/contrasts.csv}{All contrasts}, \href{\studyurl/blob/main/results/controls/evaders.csv}{results by evader}, \href{\studyurl/blob/main/results/controls/family_contrasts.csv}{results by map family} and \href{\studyurl/blob/main/results/controls/calibration.csv}{forecast scores}. \href{\studyurl/blob/main/results/horizon/PROTOCOL.md}{Protocol of the benchmark} and its \href{\studyurl/blob/main/results/horizon/paired.csv}{original contrasts}. \href{\studyurl/blob/main/docs/DEFINITIONS.md}{Definitions} of the evader, the oracle and the controllers. \href{\studyurl/blob/main/docs/CONTROLS.md}{Reproduction guide}.
+
+\printbibliography
+\end{document}

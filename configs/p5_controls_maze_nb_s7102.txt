@@ -1,0 +1,15 @@
+# P5 forced-capture-time table (order b, k=2) golden values, written by pm_ptable.
+# Checked at every load (load_or_build_forced_table). prot_* are over protocol-R
+# valid ordered tuples (every ghost at BFS distance >= 8 from Pac-Man).
+map=controls_maze_nb_s7102
+map_sha256=8a95dc064a8585265b7028bc865b4797c80517c5ab65d0187bb96da97e7311e2
+n=221
+solver=orderb-v1
+sweeps=69
+prot_valid_ordered=8698748
+prot_forced=8698748
+prot_mean_T=49.138882
+prot_median_T=51
+prot_p90_T=58
+prot_max_T=69
+table_sha256=50d6b7ab5c8c682b90cb604e904a2ed9a0fdf30c1dc74b5f96c81d42e06eae1d

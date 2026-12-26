@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PacMan-Multi-Agent-RL · Arshia Taghavinejad</title>
+<meta name="description" content="Does reinforcement learning improve on imitation? Replay matched pursuits and compare twelve fine-tuned policies with the teacher they started from.">
+<style>
+:root{--paper:#f8f8f4;--ink:#132d32;--teal:#016957;--soft:#536b6b;--edge:#d5deda;--navy:#112f39;--cream:#fbfdf9;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+main,header,footer{width:min(1160px,91vw);margin:auto}
+header,nav,.line,.controls,.legend,.filters,.row,footer{display:flex;align-items:center;gap:20px}
+header,footer,.line{justify-content:space-between}
+header{min-height:82px;border-bottom:1px solid var(--edge);font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:#008365}
+nav a,.actions a,.brand,footer a{text-decoration:none;font-weight:600}
+nav{gap:30px}.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-size:16px;letter-spacing:-.2px}
+main>section{padding:60px 0;border-bottom:1px solid var(--edge)}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.05;letter-spacing:-.044em}
+h1{font-size:clamp(46px,5vw,72px);margin:21px 0 24px}
+h1 em{color:var(--teal)}
+h2{font-size:clamp(35px,3.75vw,49px);margin:12px 0 17px}
+p{color:var(--soft);max-width:70ch}
+.lead{font-size:clamp(17px,1.42vw,20px);line-height:1.55;max-width:45ch}
+.eyebrow,.kicker{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.actions{margin:31px 0 26px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 25px}
+.actions a{font-size:15px}
+.actions .primary{color:white;background:var(--teal);border-radius:8px;padding:13px 20px}
+.actions .primary:hover{background:#08493f}
+.byline{font-size:14px;color:var(--soft)}
+.byline b{color:var(--ink)}
+.case{background:var(--navy);border-radius:18px;padding:21px 26px 20px;color:white;box-shadow:0 14px 25px -18px #213b3f80;min-width:0}
+.case .kicker{color:#b3cbc9;font-size:11px}
+select,button{cursor:pointer;font:inherit;color:inherit}
+select{padding:7px 10px;border-radius:6px;background:white;border:1px solid var(--edge);min-width:0;max-width:100%}
+.case select{color:white;background:#1a3c46;border:1px solid #47636c;font-weight:500;font-size:14px;max-width:66%}
+#board{width:100%;display:block;aspect-ratio:29/18;margin:10px 0}
+.legend{justify-content:center;gap:16px;font-size:13px;color:#edf7f5}
+.legend i{width:.72em;height:.72em;display:inline-block;margin-right:6px;border-radius:50%;background:#ffcb63}
+.legend span:nth-child(2) i{background:#61e7b3;border-radius:2px}
+.legend span:nth-child(3) i{background:#a6bdff;transform:rotate(45deg);border-radius:1px}
+.controls{gap:7px;border-top:1px solid #35535c;margin-top:16px;padding-top:16px}
+.controls button{background:#224550;border:1px solid #496570;border-radius:6px;width:32px;height:32px;font-size:19px;line-height:1;padding:0}
+.controls button:disabled{opacity:.4;cursor:auto}
+.controls input{flex:1;min-width:30px;margin:0 6px;accent-color:#87e4cf;cursor:pointer}
+.controls output{font:13px var(--mono);min-width:76px;text-align:right}
+#conclusion{font-size:13px;color:#d4e4e2;text-align:center;margin:10px 0 0;min-height:20px}
+.note{font-size:13px;line-height:1.55;color:var(--soft);margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 0;gap:25px}
+.fact{border-left:1px solid var(--edge);padding-left:26px;font-size:14px;color:var(--soft)}
+.fact:first-child{border:0;padding-left:0}
+.fact strong{display:block;font:normal 39px/1.2 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
+.filters{margin-top:27px;gap:14px;flex-wrap:wrap;align-items:end}
+.filters label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.filters select{font-size:15px;font-weight:400;color:var(--ink);padding:9px 16px}
+button.reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);font-size:14px;padding:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--edge);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--soft);font-weight:600}
+tbody th{font-size:15px;font-weight:500}
+tr.primary{background:#e2f1eb;color:#005e4e}
+tr.primary th,tr.primary td{font-weight:700}
+td:last-child{font-family:var(--mono);font-size:14px}
+#comparison{margin-top:25px;background:#e7eee9;border-left:3px solid var(--teal);padding:14px 18px;max-width:none;font-size:16px;color:var(--ink)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:26px 0 8px}
+h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
+:focus-visible{outline:3px solid #d88023;outline-offset:3px}
+@media(max-width:850px){
+ .hero,.twocol{grid-template-columns:minmax(0,1fr);gap:30px}.hero{padding-top:36px}
+ .case{padding:18px 21px}.lead{max-width:none}.facts{grid-template-columns:1fr 1fr;gap:21px}
+ .fact:nth-child(3){border:0;padding-left:0}nav{gap:15px}header{min-height:68px}
+ .caseblock{max-width:600px;width:100%;margin:auto}
+}
+@media(max-width:595px){
+ nav a:first-child,nav a:nth-child(2){display:none}
+ .brand{font-size:14px;gap:7px}.brand svg{width:26px}
+ h1{font-size:clamp(39px,10.9vw,54px)}.eyebrow{font-size:11px}main>section{padding:33px 0}
+ .case{padding:15px 13px}.line{gap:8px}.case .kicker{font-size:10px}
+ .controls{gap:4px}.controls output{font-size:12px;min-width:64px}
+ .legend{font-size:12px;gap:11px}.fact strong{font-size:31px}.fact{padding-left:14px}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filters label{min-width:0}
+ .filters select{font-size:14px;padding:9px 4px}
+ .reset{text-align:left}th,td{padding:10px 4px}thead th,td:last-child{font-size:12px}
+ tbody th,td{font-size:13px}th:first-child{width:42%}.ncol{display:none}
+ .actions{margin:24px 0 19px;gap:16px}.actions .primary{padding:12px 14px}
+}
+</style></head>
+<body>
+<header>
+<a href="#" class="brand"><svg viewBox="0 0 34 34" width="33" height="33" aria-hidden="true">
+<rect width="34" height="34" rx="8" fill="#016957"/><path d="M7 24V9h9v7h10v10h-9v-4" fill="none" stroke="#effef1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="8" r="3" fill="#ffcb63"/></svg>PacMan-Multi-Agent-RL</a>
+<nav><a href="#results">Results</a><a href="#method">Methods</a><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">Imitation and reinforcement learning</div>
+<h1>Does practice<br>beat a <em>good<br>teacher?</em></h1>
+<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. On twelve test maps, a network trained only by imitation succeeds in <b>67.1%</b> of games. After reinforcement learning, all twelve versions average less.</p>
+<div class="actions"><a href="#results" class="primary">Compare methods ↓</a><a href="https://123456arshia.github.io/PacMan-Multi-Agent-RL/paper.pdf">Read the paper ↗</a></div>
+<div class="byline"><b>Arshia Taghavinejad</b> &nbsp;·&nbsp; Python, PyTorch and C++20</div>
+</div>
+<div class="caseblock">
+<div class="case">
+<div class="line"><span class="kicker">Episode replay</span><select aria-label="Replay policy" id="player">
+<option value="horizon_il">Time + penalty + mask</option><option value="base">Original hybrid</option><option value="qr">QR-DQN</option><option value="flow">Flow matching</option></select></div>
+<svg id="board" role="img" aria-label="Agent positions and trails over the last 12 moves" viewBox="0 0 580 360"></svg>
+<div class="legend"><span><i></i>Evader</span><span><i></i>Pursuer A</span><span><i></i>Pursuer B</span></div>
+<div class="controls">
+<button id="start" aria-label="Go to start" title="Start">⇤</button>
+<button id="prev" aria-label="Previous move">‹</button>
+<input id="step" type="range" value="15" min="0" max="65" aria-label="Move number">
+<button id="next" aria-label="Next move">›</button>
+<button id="end" aria-label="Go to outcome" title="Outcome">⇥</button>
+<output id="counter" for="step"></output>
+</div>
+<div id="conclusion" aria-live="polite"></div>
+</div>
+<p class="note">Maze 6004 · Seed 0 · Start 2. This is the first start on this map and seed where the time-aware model captures and the original hybrid times out. It was chosen because the outcomes differ. Drag the slider to inspect a move.</p>
+</div>
+</section>
+<section class="facts" aria-label="Study size">
+<div class="fact"><strong>12</strong>fine-tuned configurations</div>
+<div class="fact"><strong>10</strong>training seeds each</div>
+<div class="fact"><strong>2,400</strong>shared test starts</div>
+<div class="fact"><strong>12</strong>maps from three generators</div>
+</section>
+<section id="results">
+<div class="eyebrow">01 &nbsp;/&nbsp; Results on twelve maps</div>
+<h2>The teacher sets the bar.</h2>
+<p>Every policy starts from the same imitation teacher. Most of them lose skill during reinforcement learning. Five-step targets and a penalty for departing from the teacher limit the damage. Neither brings the average back to the teacher’s level.</p>
+<div class="filters">
+<label>Test layouts<select id="maps"><option value="all">All 12 maps</option><option value="maze">Mazes</option><option value="rooms">Rooms</option><option value="open">Open arenas</option></select></label>
+<label>Training seed<select id="seed"><option value="all">All 10 seeds</option></select></label>
+<label>Compare with<select id="ref"><option value="teacher">Frozen teacher</option><option value="base">Original hybrid</option><option value="qr">QR-DQN</option><option value="flow">Flow matching</option><option value="imitate">Teacher penalty</option></select></label>
+<button class="reset" id="reset">Reset filters</button>
+</div>
+<p id="comparison" aria-live="polite"></p>
+<table aria-label="Capture on selected maps and seeds">
+<thead><tr><th>Method</th><th class="ncol">Captures / episodes</th><th>Capture</th><th>Seed SD</th><th>Gap</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Gap and sample standard deviation (SD) are in percentage points. Each map has 200 starting cases shared across methods and seeds. The 95% interval redraws both the ten training seeds and the selected maps, so it covers new training runs and new maps from the same generators. With four maps it is likely too narrow. Comparisons are exploratory and unadjusted.</p>
+</section>
+<section id="method">
+<div class="eyebrow">02 &nbsp;/&nbsp; Method and interpretation</div>
+<h2>One controller, two pursuers.</h2>
+<div class="twocol">
+<div><h3>How it chooses</h3><p>A graph network scores every legal pair of moves. Two pairs are linked when just one pursuer’s move differs. The controller sees all positions and learns about the map from 43 hand-made features, such as shortest-path distances. The pursuers do not decide separately.</p></div>
+<div><h3>A fairer test on 36 new maps</h3><p>A second study gave three learning methods the same teacher penalty and five-step targets, with up to four times more training. The teacher captured 58.2%. The best average was 61.2%, and the 95% interval for the gain runs from −1.8 to 7.8 points. No version was reliably better.</p></div>
+<div><h3>The evader changes the ranking</h3><p>The evader follows a worst-case plan and was the only training opponent. If it makes a random move 10% of the time, a scripted team goes from 18.7% to 99.4%. QR-DQN reaches 79.5%. Training without the teacher penalty made controllers worse at this easier game.</p></div>
+<div><h3>What remains open</h3><p>Five-step targets beat the teacher in the 12 new mazes, a pattern noticed only afterwards. It needs a fresh test. So does an evader that adapts to its pursuers. All maps come from the same three generators, so other layouts are untested.</p></div>
+</div>
+<div class="actions"><a class="primary" href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main/results/controls/ANALYSIS.md">Read the analysis ↗</a><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main/docs/CONTROLS.md">Reproduce the study ↗</a><a href="https://colab.research.google.com/github/123456Arshia/PacMan-Multi-Agent-RL/blob/main/notebooks/Pursuit-Controls.ipynb">Open in Colab ↗</a></div>
+</section></main>
+<footer><span>Arshia Taghavinejad · Research project</span><a href="https://github.com/123456Arshia/PacMan-Multi-Agent-RL/tree/main/results">Data and checkpoints ↗</a></footer>
+<noscript>JavaScript is required for the interactive trajectory and results table. All values are in the linked report.</noscript>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const tr=data.trace, board=el('board'), step=el('step');
+const xy=p=>[20*p[0]+10,20*p[1]];
+const colors=['#ffcb63','#61e7b3','#a6bdff'];
+let paths='';
+tr.grid.forEach((row,y)=>[...row].forEach((cell,x)=>{
+  if(cell!=='.')return;
+  const [cx,cy]=xy([x,y]);
+  paths+='M'+cx+' '+cy;
+  if(row[x+1]==='.')paths+='h20h-20';
+  if(tr.grid[y+1][x]==='.')paths+='v20';
+}));
+const floor='<path d="'+paths+'" fill="none" stroke="#34535d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+function draw(){
+  const run=tr.policies[el('player').value];
+  step.max=run.steps;
+  const t=Number(step.value), pts=run.frames[t];
+  let out=floor;
+  for(let i=0;i<3;i++){
+    for(let k=Math.max(1,t-11);k<=t;k++){
+      const prev=xy(run.frames[k-1][i]),next=xy(run.frames[k][i]);
+      out+='<path fill="none" d="M'+prev.join(' ')+'L'+next.join(' ')+'" stroke="'+colors[i]+'" opacity="'+(.9-(t-k)*.064)+'" stroke-width="5" stroke-linecap="round"/>';
+    }
+  }
+  pts.forEach((p,i)=>{
+    const [x,y]=xy(p), same=pts.map((v,j)=>String(v)===String(p)?j:-1).filter(j=>j>=0);
+    const scale=same.length===1?1:.7;
+    const offset=10*(same.indexOf(i)-(same.length-1)/2);
+    const sym=['<circle r="9"/>','<rect x="-8" y="-8" width="16" height="16" rx="2"/>','<path d="M0 -11L11 0 0 11 -11 0Z"/>'][i];
+    out+='<g transform="translate('+(x+offset)+' '+y+') scale('+scale+')" stroke="#102d38" stroke-width="2" fill="'+colors[i]+'">'+sym+'</g>';
+  });
+  board.innerHTML=out;
+  board.setAttribute('aria-label','Move '+t+'. Evader at '+pts[0]+', A at '+pts[1]+', B at '+pts[2]+'. Last twelve moves shown as trails.');
+  el('counter').textContent=t+' / '+run.steps;
+  el('prev').disabled=el('start').disabled=t===0;
+  el('next').disabled=el('end').disabled=t===run.steps;
+  el('conclusion').textContent=(run.captured?'Capture on move '+run.steps+(run.capture_type==='swap'?' · Swapped cells':' · Same cell'):'Timeout after 100 moves')+' · Last 12 moves shown';
+}
+step.oninput=draw;
+el('player').onchange=()=>{const atEnd=step.value===step.max;step.max=tr.policies[el('player').value].steps;if(atEnd)step.value=step.max;draw()};
+for(const [id,move] of Object.entries({start:()=>0,prev:t=>t-1,next:t=>t+1,end:()=>step.max})){
+  el(id).onclick=()=>{step.value=move(+step.value); draw()};
+}
+const names={teacher:'Frozen teacher (no RL)',base:'Original hybrid',clock:'Remaining time',nstep:'Five-step targets',imitate:'Teacher penalty',priority:'Prioritized replay',calibrate:'Brier loss',mask:'Timing mask',clock_il:'Time + teacher penalty',horizon_il:'Time + penalty + mask',full:'All six changes',qr:'QR-DQN',flow:'Flow matching'};
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>Math.sqrt(a.reduce((s,x)=>s+(x-mean(a))**2,0)/(a.length-1));
+const signed=(x,n=2)=>(x>0?'+':'')+x.toFixed(n).replace('-','−');
+// Percentile bootstrap that redraws maps and seeds independently, with a fixed random stream.
+function interval(d){
+  let state=20261225;
+  const rnd=()=>{state=state+0x6D2B79F5|0;let t=Math.imul(state^state>>>15,1|state);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pick=n=>Array.from({length:n},()=>Math.floor(rnd()*n)), draws=[];
+  for(let i=0;i<4000;i++){
+    const cols=pick(d[0].length);
+    draws.push(mean(pick(d.length).map(m=>mean(cols.map(s=>d[m][s])))));
+  }
+  draws.sort((a,b)=>a-b);
+  return [draws[99],draws[3899]];
+}
+const fmt=x=>x.toLocaleString('en-US');
+const maps=el('maps'),seed=el('seed'),ref=el('ref');
+for(const [m,f] of Object.entries(data.maps)){
+  maps.add(new Option(f[0].toUpperCase()+f.slice(1)+' '+m.match(/s(\d{4})/)[1],m));
+}
+for(let s=0;s<10;s++)seed.add(new Option('Seed '+s,s));
+function update(){
+  const ms=Object.keys(data.maps).filter(m=>maps.value==='all'||maps.value===m||data.maps[m]===maps.value);
+  const ss=seed.value==='all'?[0,1,2,3,4,5,6,7,8,9]:[+seed.value];
+  const total=200*ms.length;
+  const rates=k=>ss.map(s=>ms.reduce((n,m)=>n+data.counts[k][m][s],0)*100/total);
+  const gap=k=>rates(k).map((r,i)=>r-rates(ref.value)[i]);
+  const d=gap('horizon_il'),delta=mean(d);
+  const [low,high]=ss.length===10&&ms.length>1?interval(ms.map(m=>ss.map(s=>(data.counts.horizon_il[m][s]-data.counts[ref.value][m][s])/2))):[];
+  el('comparison').textContent='Time + penalty + mask vs. '+names[ref.value]+'  ·  '+signed(delta)+' points'+(ss.length===10?(low===undefined?'':'  ·  95% interval '+signed(low,1)+' to '+signed(high,1))+'  ·  Ahead in '+d.filter(x=>x>0).length+' of 10 seeds':'  ·  Seed '+ss[0]);
+  el('rows').innerHTML=Object.entries(names).map(([k,label])=>{
+    const a=rates(k),win=Math.round(mean(a)*ss.length*total/100);
+    return '<tr class="'+(k==='horizon_il'?'primary':'')+'"><th scope="row">'+label+'</th><td class="ncol">'+fmt(win)+' / '+fmt(ss.length*total)+'</td><td>'+mean(a).toFixed(2)+'%</td><td>'+(ss.length>1?sd(a).toFixed(2):'—')+'</td><td>'+(k===ref.value?'Ref.':signed(mean(gap(k))))+'</td></tr>';
+  }).join('');
+}
+maps.onchange=seed.onchange=ref.onchange=update;
+el('reset').onclick=()=>{maps.value=seed.value='all';ref.value='teacher';update()};
+draw();update();
+</script></body></html>

@@ -1,0 +1,5 @@
+# trained-state valid rate (both kinds), mean of the two heads, 4-map subset
+base200 0.999879
+wide 0.999896
+s1 0.999705
+best wide

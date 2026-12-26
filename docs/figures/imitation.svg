@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="254" viewBox="0 0 960 254" role="img" aria-labelledby="title description">
+  <title id="title">Shared behaviour cloning on 15 unseen layouts</title>
+  <desc id="description">With the original board, 47.8% of joint actions were optimal and the ghosts caught the minimax evader in 1.0% of episodes. Centring each ghost raised the rates to 59.8% and 6.0%. Adding shortest-path distance raised them to 66.2% and 7.6%.</desc>
+  <rect width="960" height="254" rx="12" fill="#f3f6fa"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#16293f">
+    <g font-size="18" font-weight="bold">
+      <text x="26" y="37">Policy input</text>
+      <text x="278" y="37" fill="#164ea6">Optimal joint actions</text>
+      <text x="623" y="37" fill="#006c5f">Captures against P5</text>
+    </g>
+    <g font-size="15" fill="#42586f">
+      <text x="26" y="61">Shared network</text>
+      <text x="278" y="61">120,000 state evaluations</text>
+      <text x="623" y="61">15,000 episodes</text>
+    </g>
+    <path d="M26 80 H934" stroke="#c7d4e3"/>
+    <path d="M604 22 V230" stroke="#d7e1eb"/>
+    <g transform="translate(0 106)" font-size="17">
+      <text x="26" y="6">Original board</text>
+      <rect x="278" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="278" y="-8" width="112.24" height="16" fill="#2b63bd"/>
+      <text x="581" y="6" text-anchor="end" font-weight="bold">47.8%</text>
+      <rect x="623" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="623" y="-8" width="2.40" height="16" fill="#008475"/>
+      <text x="927" y="6" text-anchor="end" font-weight="bold">1.0%</text>
+    </g>
+    <g transform="translate(0 157)" font-size="17">
+      <text x="26" y="6">Ghost-centred</text>
+      <rect x="278" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="278" y="-8" width="140.64" height="16" fill="#2b63bd"/>
+      <text x="581" y="6" text-anchor="end" font-weight="bold">59.8%</text>
+      <rect x="623" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="623" y="-8" width="14.04" height="16" fill="#008475"/>
+      <text x="927" y="6" text-anchor="end" font-weight="bold">6.0%</text>
+    </g>
+    <g transform="translate(0 208)" font-size="17">
+      <text x="26" y="6">Ghost-centred + distance</text>
+      <rect x="278" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="278" y="-8" width="155.57" height="16" fill="#2b63bd"/>
+      <text x="581" y="6" text-anchor="end" font-weight="bold">66.2%</text>
+      <rect x="623" y="-8" width="235" height="16" fill="#dbe4ef"/>
+      <rect x="623" y="-8" width="17.95" height="16" fill="#008475"/>
+      <text x="927" y="6" text-anchor="end" font-weight="bold">7.6%</text>
+    </g>
+  </g>
+</svg>

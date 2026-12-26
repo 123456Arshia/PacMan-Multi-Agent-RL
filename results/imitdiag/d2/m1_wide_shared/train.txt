@@ -1,0 +1,41 @@
+# pm_imit train (results/imit/PROTOCOL.md)
+best_epoch=15
+best_val_valid=0.491958
+train_states=14421
+heldout_states=1349
+val_states=24000
+parameters=1391492
+wall_seconds=839.439664
+train_map maze_b_s1002 22a81b6900f8714fba996388d156713e7ab74e82123b4eb297e7c3199a104837
+val_map maze_b_s2001 ce89c55c2d8c05bf0e1e807eb64ce0c9319174828a918fa5fccb29ee6ffc253f
+val_map maze_nb_s2001 1421307b545baa4831aa9872cc1ba18199739cc970878f21cb905cafedcc6812
+val_map rooms_b_s2001 3ec337d77f15ff28f943148f6f12fd4a710c07a56d9207d122b03c5894249558
+val_map rooms_nb_s2001 09f044c74da86f931aadad4d91dc50f750531b51d3340aca1a3eb7d161fc56c7
+val_map open_b_s2001 204df2bd31ae2ac1058278a5786ee64fb1b8ddcc0431d43e44cbd2de9ee5deec
+val_map open_nb_s2001 ffd5f740ceda42c64264f0e56f775bf5b0b8546273321a15238e4bdca99fc515
+git_commit=ddc7d7df04b670b86ba454bb2b347bad9de2de16
+source_digest=0955420f02aea2333fd3893c78f498f7b77f4748f1a9fea98ad186f7e6a20693
+build_git_commit=a5ffdfbf108f8963f40029ec9f78b11531a2ddd8 (dirty)
+build_source_digest=0955420f02aea2333fd3893c78f498f7b77f4748f1a9fea98ad186f7e6a20693
+build_matches_source=yes
+# config
+head=shared
+obs=ego+dist
+labels=p5
+seed=0
+epochs=60
+batch=256
+lr=0.001
+lr_final=0.0001
+threads=1
+H=100
+train_maps=results/imitdiag/lists/single_set.txt
+val_maps=maps/e3/val_set.txt
+data_dir=runs/imitdiag/data_ro
+out_dir=runs/imitdiag/d2/m1_wide_shared
+train_limit=0
+monitor_per_group=500
+arch=base
+width=4
+fc=256
+eval_every=5

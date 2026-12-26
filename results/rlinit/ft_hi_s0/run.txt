@@ -1,0 +1,141 @@
+# pm_train run
+status=OK
+start_time=2026-11-15T01:37:49Z
+wall_seconds=6776.81395
+git_commit=fe3cc88fa24d7a90539c76238072ff0be0128025
+source_digest=3b52f2030e521c7c3a2c62958bd55023025b124ed75bb08ebb60cf25a6997b85
+build_git_commit=b4a20b9bd120749f6f24677a8b1beaaeef929d11
+build_source_digest=3b52f2030e521c7c3a2c62958bd55023025b124ed75bb08ebb60cf25a6997b85
+build_matches_source=yes
+maps_file=maps/e3/train_maps.txt sha256=9ad3e95c88e6a5223b466dc61a221031c13232a3130247f6cb7992f3c856f529
+train_maps=24
+train_map 0=maps/e3/train/maze_b_s1002.txt name=maze_b_s1002 sha256=22a81b6900f8714fba996388d156713e7ab74e82123b4eb297e7c3199a104837 cells=198 border_free_cells=0 p5_table_hash=954d58517ecf282f17243784306afa91a161a224e5951789241524b41f94a71d episodes=173 captures=48
+train_map 1=maps/e3/train/maze_b_s1003.txt name=maze_b_s1003 sha256=d512c93c7bf9adc8add59d9865b15e7cbc444fbd151edbf2e6296f4de86622ff cells=204 border_free_cells=0 p5_table_hash=8db6058714dc464b912107afbd5e0ea6835f39bd03f9f5c1d30e7950bd1f2af2 episodes=191 captures=28
+train_map 2=maps/e3/train/maze_b_s1004.txt name=maze_b_s1004 sha256=25dc4059556ed0611059dcb5cce47489c798bbdd438b420f0cd1171015597d43 cells=193 border_free_cells=0 p5_table_hash=73054d9ca05c331a9773958c607e14b67d42056696edfabb3773204782534a89 episodes=180 captures=13
+train_map 3=maps/e3/train/maze_b_s1007.txt name=maze_b_s1007 sha256=397094289bf2a624b92f300c31990d68b7e09cb09b24b1cb71f777e9f01d60cb cells=225 border_free_cells=0 p5_table_hash=d1fd1a21ea23d048afb10973e2f22204329e4bf88e191ad63eede9785ac529fd episodes=146 captures=23
+train_map 4=maps/e3/train/maze_nb_s1001.txt name=maze_nb_s1001 sha256=6b4e19f2e30ccf095cbeb9ca881bf7e3df11b0b14531fe405b73eda6bb26189e cells=216 border_free_cells=33 p5_table_hash=ebce5351fb56f0c77d0f54b64c5a3023dfd00cee4ad4df284cbc8c232e192bc0 episodes=144 captures=6
+train_map 5=maps/e3/train/maze_nb_s1002.txt name=maze_nb_s1002 sha256=b1bc1d8881b50328fdf78ab5d06de4904923874d8e4283b0cfe91eee39697d2b cells=214 border_free_cells=40 p5_table_hash=0257aaf3766591051125c7947af2fbc03c8cd0872fa8700f472d52a838ea4b52 episodes=152 captures=28
+train_map 6=maps/e3/train/maze_nb_s1003.txt name=maze_nb_s1003 sha256=ba2afb7e56121c2cecd327c6f4ec83ca51944ec7f9355f33c7ea2de516339bfc cells=234 border_free_cells=30 p5_table_hash=25dac5a555d4b5d47926b4ada5bfbd1902d6acd5902bd8e43a2687cadf464ae1 episodes=157 captures=30
+train_map 7=maps/e3/train/maze_nb_s1004.txt name=maze_nb_s1004 sha256=a42fa2ebd5a8d25a0a4501dfa8fcd671492cd72835eda157b932d038da1a9218 cells=235 border_free_cells=33 p5_table_hash=b87e0e6c548350d69be4e7037762b318e49c204ffff6fbae9fb936943a3e7023 episodes=153 captures=28
+train_map 8=maps/e3/train/rooms_b_s1001.txt name=rooms_b_s1001 sha256=c2aca0eed1f7ed82bf49b74f9b8c6fa0b0275078e9112a41ee53bb5245e9eb1a cells=191 border_free_cells=0 p5_table_hash=6331b5eeee72384ee4bd775f73271d97dda727cce8ee8af75cfc79a7ca48b1a0 episodes=153 captures=54
+train_map 9=maps/e3/train/rooms_b_s1002.txt name=rooms_b_s1002 sha256=24cbcdc4964edcaecb9283e3126a2ea7a348fb838734df0d72727471874b6d32 cells=216 border_free_cells=0 p5_table_hash=cb01be637ee6ba8d1c2a768921b9ac9c2676b58f8b0b412e3c7d8473e591d5a4 episodes=162 captures=48
+train_map 10=maps/e3/train/rooms_b_s1003.txt name=rooms_b_s1003 sha256=2ab7165acc542c0b6ec803a10c52390733cc60f0f1b452ccd466e5d4bf29ab28 cells=231 border_free_cells=0 p5_table_hash=6344892193cbb3b4fade304b6080bb4a1769985063e196ebe6f976b9b3016204 episodes=176 captures=49
+train_map 11=maps/e3/train/rooms_b_s1004.txt name=rooms_b_s1004 sha256=e3d137e85ee848c2397238f67f1e78a01d05b8aaabfd6da6768a4c46310c2369 cells=176 border_free_cells=0 p5_table_hash=bcf8b4d1ccfb8ecc38d42996fee74fc29ea87ee592c6a5f39bcf3e80ce94d07d episodes=199 captures=83
+train_map 12=maps/e3/train/rooms_nb_s1001.txt name=rooms_nb_s1001 sha256=04ce0b841ca12d83299b0025fcfe17a208995d73d2762f7968a49c74966a5fa6 cells=196 border_free_cells=31 p5_table_hash=e530cb358e5fdcad4b570428777f0f0d5add8322f25b674f634b462c31f055af episodes=170 captures=53
+train_map 13=maps/e3/train/rooms_nb_s1002.txt name=rooms_nb_s1002 sha256=edfc0c1cb96b95bc4840da9f405adbf1f02fca37b4ec59744482e669d67442ea cells=223 border_free_cells=33 p5_table_hash=8a37156062ecf9ed9e968cc2b5e419422174334b99e67101fd0153d04feff028 episodes=166 captures=46
+train_map 14=maps/e3/train/rooms_nb_s1003.txt name=rooms_nb_s1003 sha256=143fe2d4805d088ff50a24cc0fd8bb2abd3e277226dccda3180f2e9bdd8c7a47 cells=154 border_free_cells=29 p5_table_hash=12fdac77ea7256da63cb734ce1478adc76810932963414906583ab2c9d70d02b episodes=149 captures=16
+train_map 15=maps/e3/train/rooms_nb_s1004.txt name=rooms_nb_s1004 sha256=5890e2132e140a5c46eac709f113cb326494d8e9e4c151bbd61d4a225bd1c6cd cells=237 border_free_cells=35 p5_table_hash=fcbe7563b03f0e2e73405b82d9b385094183881422ac75c3146fc70273649d21 episodes=158 captures=54
+train_map 16=maps/e3/train/open_b_s1001.txt name=open_b_s1001 sha256=50f764767194868bf75284fc6511295bf659b1df8f82160cf20c67e4fa5d6fe0 cells=172 border_free_cells=0 p5_table_hash=f8d6dd2317d8606c5e7fb6208247df379da104a66ce7559b03c401999ab1f1e3 episodes=189 captures=73
+train_map 17=maps/e3/train/open_b_s1002.txt name=open_b_s1002 sha256=b9029d5c4ca0b9fc90e74c40f65cae6774290b88a466923f58232be62dd94b1c cells=225 border_free_cells=0 p5_table_hash=1b1f3a4b72157cad9d252d2b761f5ced3ee3381185192d75847f720ef0bfcfaf episodes=158 captures=27
+train_map 18=maps/e3/train/open_b_s1003.txt name=open_b_s1003 sha256=e1b2fa04241e2d8de88d9106d8b90e6b5d6aef5acb3d3cb7d29bcfdc41cf905e cells=210 border_free_cells=0 p5_table_hash=8461e472d4bfeab099e45f13310dda37fc2ba14eeaff16d7ef741a470a0045e9 episodes=158 captures=47
+train_map 19=maps/e3/train/open_b_s1004.txt name=open_b_s1004 sha256=9224a18a5ed25a487a50e9add1952c03b9ae434cf5244d512935a7f61c69c90d cells=222 border_free_cells=0 p5_table_hash=c1aae4a82dc27f6e15ccca5e3a7c16aa200b9a41072895b5ef54d51579db8738 episodes=158 captures=33
+train_map 20=maps/e3/train/open_nb_s1001.txt name=open_nb_s1001 sha256=bebff27b0070f0220445bd14c9bf6be8f6497b80c99e004e76a9a1a155b1c43c cells=201 border_free_cells=52 p5_table_hash=0ae9c8a78f1e711f7f983fc75614525c8ef4aa48d4cdaf48d7ef0007c2c721b1 episodes=153 captures=42
+train_map 21=maps/e3/train/open_nb_s1002.txt name=open_nb_s1002 sha256=4eb5d48de0ba8684878fc54590000e1a2b5f152954fba0a144e390d764326da0 cells=190 border_free_cells=53 p5_table_hash=02ae3ae3eea6dcade82d54255278c3e5d5da2051f4d10dff99915a4cd0afa13d episodes=175 captures=46
+train_map 22=maps/e3/train/open_nb_s1003.txt name=open_nb_s1003 sha256=627c078024463e458ff05525cfcad0db1bb3eea79f2f14ead5b58a3a7768b3af cells=163 border_free_cells=41 p5_table_hash=68242ed556d10e438964bff31277a1af58aa96390aa088afd779c63aec63f8e3 episodes=147 captures=66
+train_map 23=maps/e3/train/open_nb_s1004.txt name=open_nb_s1004 sha256=56e14ea22030e7d1c65bc178cbe654193407f394a9f696cef08c266933e0e790 cells=162 border_free_cells=42 p5_table_hash=9eae45645aff9ea49554b84dc79319f9071b6f44a4ec0dd8d7126c844ef17d0e episodes=142 captures=44
+opponent_mix=P5:1
+train_opponent 0=P5 weight=1 probability=1 episodes=3909
+p5_tables_loaded=24 (422301416 bytes, build seconds 93.2459857)
+exclude_sha256 maps/e3/starts/maze_b_s1002_imit_train.txt=5c05793b3b1457632bbdbc064cf560b686baf9e6ca50216b3894abcd5a1ae5d2 (training map maze_b_s1002)
+exclude_sha256 maps/e3/starts/maze_b_s1003_imit_train.txt=26c59ffebabcfc9dfa547a2a5a53f063018b9f413530a33a21ac65ee9f1e7b62 (training map maze_b_s1003)
+exclude_sha256 maps/e3/starts/maze_b_s1004_imit_train.txt=6d07aa5009d4b889e1a093f6f0350f130c48122c705a4fbf10c544f03736db82 (training map maze_b_s1004)
+exclude_sha256 maps/e3/starts/maze_b_s1007_imit_train.txt=bd44837f5bec59117422dbac4e989c7f70da1416e9c0d404992d69027892b44d (training map maze_b_s1007)
+exclude_sha256 maps/e3/starts/maze_nb_s1001_imit_train.txt=16124b233c4ff739619272a058607bee4028bc2384b169bf7b4de01df1c5b334 (training map maze_nb_s1001)
+exclude_sha256 maps/e3/starts/maze_nb_s1002_imit_train.txt=eb6fee231323bc5df4ed3854d90c13ddf6a4d37e63217f49a80da37b3330dc4a (training map maze_nb_s1002)
+exclude_sha256 maps/e3/starts/maze_nb_s1003_imit_train.txt=60259d5e0ad7f8435b4c3bae69b56e302276151e95d6d444c0cbc05d19585f82 (training map maze_nb_s1003)
+exclude_sha256 maps/e3/starts/maze_nb_s1004_imit_train.txt=f52599d8562870efe31ccae607efb9653c1de1b98ca8c3b4a50d5410b9cf5c25 (training map maze_nb_s1004)
+exclude_sha256 maps/e3/starts/rooms_b_s1001_imit_train.txt=95f7d3c4fe0f8186ee6b02f90e40053468a7a7cdd71e060ef9c17d1d2a2dacd9 (training map rooms_b_s1001)
+exclude_sha256 maps/e3/starts/rooms_b_s1002_imit_train.txt=e464f6baada3e845348a27257f419a37f103401250d0658f317c7a40bb56b168 (training map rooms_b_s1002)
+exclude_sha256 maps/e3/starts/rooms_b_s1003_imit_train.txt=defdd7233b9aa1905b05808add32210dcddbc84898c242fb903ca81fc0efbaa6 (training map rooms_b_s1003)
+exclude_sha256 maps/e3/starts/rooms_b_s1004_imit_train.txt=aff8ab37326df0a9096fd66cca123a1b6125168f035e29c5cb636481648d3840 (training map rooms_b_s1004)
+exclude_sha256 maps/e3/starts/rooms_nb_s1001_imit_train.txt=6511c8520e6c857e04474f69586c8d9bd6597b0dc19fba28770bf500d0588aad (training map rooms_nb_s1001)
+exclude_sha256 maps/e3/starts/rooms_nb_s1002_imit_train.txt=353597f56d25f047845b61891b99d6a49ca9aedd43072caaf3a9b25679c74546 (training map rooms_nb_s1002)
+exclude_sha256 maps/e3/starts/rooms_nb_s1003_imit_train.txt=0ead8598d929c623d95d9bed7f21cf75e46afa400f3dd11cff1eee52cdd9c29b (training map rooms_nb_s1003)
+exclude_sha256 maps/e3/starts/rooms_nb_s1004_imit_train.txt=5e08026ed35ae4aab45eeae233984ab9611201945aa00db8b1b92d6c40a34b6f (training map rooms_nb_s1004)
+exclude_sha256 maps/e3/starts/open_b_s1001_imit_train.txt=c0194b34acfe03578378535be33d698891f4069470bdfb48800a7bba0e81287c (training map open_b_s1001)
+exclude_sha256 maps/e3/starts/open_b_s1002_imit_train.txt=30b6e29ef79576d8fe16681666beffac8df933491ee1bdfbe55273fc06cd7539 (training map open_b_s1002)
+exclude_sha256 maps/e3/starts/open_b_s1003_imit_train.txt=dfef4d17c55784b56661dd6914c3650ef2a0ba7a82f7963784294c3ba3da0cdc (training map open_b_s1003)
+exclude_sha256 maps/e3/starts/open_b_s1004_imit_train.txt=91ad1ebf0d835f22a80ecb82e33282215cacebe40a44d219270d416c6befbf5a (training map open_b_s1004)
+exclude_sha256 maps/e3/starts/open_nb_s1001_imit_train.txt=658e742caeea4486490e295197ef52405cf6f81f7e205eb4f49d608aa18aa59e (training map open_nb_s1001)
+exclude_sha256 maps/e3/starts/open_nb_s1002_imit_train.txt=29c92983e7c3ed7636381fca3925b38cb1df2d40f346ba2a85397ced24f013be (training map open_nb_s1002)
+exclude_sha256 maps/e3/starts/open_nb_s1003_imit_train.txt=2b1666ae4a54a11abfb26d4bc43aaab37c33d3ae4cc4930bf0b36c6fcfa2adaa (training map open_nb_s1003)
+exclude_sha256 maps/e3/starts/open_nb_s1004_imit_train.txt=b771b22cd6f331e3a9071a20d5174f6df6cc1207d1770b20e0658a60a1a11955 (training map open_nb_s1004)
+shaping=off
+observation=obs-v1+dist+ego planes=7x20x29[walls,pac,self,others-by-slot-skip-self,bfsdist-to-pac/max(1,diameter);walls=1] roll=self->(10,14)mod(20,29) ctx=6[slot1hot4,k/4,(H-t)/H] (obs_dist_plane=1, obs_egocentric=1)
+network=cnnlite-dueling-v1x in=7x20x29+6 width=4 fc=256 combine=max
+init=pm-imit-x-v1 results/imitm1/models/wd_last.pt: conv1, conv2, fc copied; action logits -> advantage head; value head = 0
+calibration=beta 0.000315631355 (least squares -0.000118254826), explained variance fit 0.24516161 held-out 0.186062532, 39913 rows of 748 episodes
+adv_scale=0.0003156313549693556
+resumes=0
+seeds=run 0 (train-starts, train-env, explore, replay-sample, net-init, train-map, train-opp); eval-ties 0
+torch_version=2.15.0
+torch_threads=1
+hardware=Intel(R) Xeon(R) Processor @ 2.10GHz, 4 logical CPUs
+networks=1
+parameters_per_network=1391749
+online_parameters=1391749
+target_parameters=1391749
+replay_bytes=3600000 (3.6 MB)
+joint_steps=340000
+ghost_transitions=680000
+episodes=3909
+updates=75000
+batch=64
+training_captures=985
+update_seconds=6387.05033 (of which sampling and batch encoding 118.093953)
+act_seconds=277.52558
+validation_seconds=0
+steps_per_second_excluding_validation=50.8718504
+update_phase_steps_per_second=45.1545104
+checkpoint_rule=best validation capture rate among the evaluations every 0 joint steps; the final checkpoint is also reported
+# config
+map=loops_a
+opponent=P5
+k=2
+H=100
+gamma=0.99
+arm=vdn
+seed=0
+lr=3e-04
+grad_clip=10
+steps=340000
+batch=64
+replay=100000
+warmup=40000
+update_every=4
+target_every=100
+nstep=3
+eps_start=0.05
+eps_end=0.05
+eps_steps=1
+val_every=0
+val_file=maps/starts/loops_a_val.txt
+val_limit=0
+val_eps=0
+eval_seed=0
+exclude_starts=maps/e3/starts/maze_b_s1002_imit_train.txt,maps/e3/starts/maze_b_s1003_imit_train.txt,maps/e3/starts/maze_b_s1004_imit_train.txt,maps/e3/starts/maze_b_s1007_imit_train.txt,maps/e3/starts/maze_nb_s1001_imit_train.txt,maps/e3/starts/maze_nb_s1002_imit_train.txt,maps/e3/starts/maze_nb_s1003_imit_train.txt,maps/e3/starts/maze_nb_s1004_imit_train.txt,maps/e3/starts/rooms_b_s1001_imit_train.txt,maps/e3/starts/rooms_b_s1002_imit_train.txt,maps/e3/starts/rooms_b_s1003_imit_train.txt,maps/e3/starts/rooms_b_s1004_imit_train.txt,maps/e3/starts/rooms_nb_s1001_imit_train.txt,maps/e3/starts/rooms_nb_s1002_imit_train.txt,maps/e3/starts/rooms_nb_s1003_imit_train.txt,maps/e3/starts/rooms_nb_s1004_imit_train.txt,maps/e3/starts/open_b_s1001_imit_train.txt,maps/e3/starts/open_b_s1002_imit_train.txt,maps/e3/starts/open_b_s1003_imit_train.txt,maps/e3/starts/open_b_s1004_imit_train.txt,maps/e3/starts/open_nb_s1001_imit_train.txt,maps/e3/starts/open_nb_s1002_imit_train.txt,maps/e3/starts/open_nb_s1003_imit_train.txt,maps/e3/starts/open_nb_s1004_imit_train.txt
+log_every=1000
+div_lo=-1
+div_hi=2
+div_patience=1000
+div_hard=10
+out_dir=runs/rlinit/ft_hi_s0
+golden_dir=configs
+threads=1
+snapshots=1
+shaping_coef=0
+shaping_potential=bfs
+obs_dist_plane=1
+maps_file=maps/e3/train_maps.txt
+opponent_mix=P5:1
+obs_egocentric=1
+net_width=4
+net_fc=256
+combine=max
+init=results/imitm1/models/wd_last.pt
+warmup_eps=0.05
+calibrate=1
+calib_beta=floor
+snap_at=0,200,500,1000,2000,5000,10000,25000,50000,100000,150000,200000,250000,300000
+td_log=1
+ckpt_every=10000

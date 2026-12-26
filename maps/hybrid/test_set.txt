@@ -1,0 +1,13 @@
+# Hybrid frozen test split. Each row gives map, starts and opponent.
+maps/hybrid/test/hybrid_maze_b_s5002.txt maps/hybrid/starts/hybrid_maze_b_s5002_test.txt P5
+maps/hybrid/test/hybrid_maze_b_s5003.txt maps/hybrid/starts/hybrid_maze_b_s5003_test.txt P5
+maps/hybrid/test/hybrid_maze_nb_s5101.txt maps/hybrid/starts/hybrid_maze_nb_s5101_test.txt P5
+maps/hybrid/test/hybrid_maze_nb_s5102.txt maps/hybrid/starts/hybrid_maze_nb_s5102_test.txt P5
+maps/hybrid/test/hybrid_rooms_b_s5201.txt maps/hybrid/starts/hybrid_rooms_b_s5201_test.txt P5
+maps/hybrid/test/hybrid_rooms_b_s5202.txt maps/hybrid/starts/hybrid_rooms_b_s5202_test.txt P5
+maps/hybrid/test/hybrid_rooms_nb_s5301.txt maps/hybrid/starts/hybrid_rooms_nb_s5301_test.txt P5
+maps/hybrid/test/hybrid_rooms_nb_s5302.txt maps/hybrid/starts/hybrid_rooms_nb_s5302_test.txt P5
+maps/hybrid/test/hybrid_open_b_s5401.txt maps/hybrid/starts/hybrid_open_b_s5401_test.txt P5
+maps/hybrid/test/hybrid_open_b_s5402.txt maps/hybrid/starts/hybrid_open_b_s5402_test.txt P5
+maps/hybrid/test/hybrid_open_nb_s5501.txt maps/hybrid/starts/hybrid_open_nb_s5501_test.txt P5
+maps/hybrid/test/hybrid_open_nb_s5502.txt maps/hybrid/starts/hybrid_open_nb_s5502_test.txt P5

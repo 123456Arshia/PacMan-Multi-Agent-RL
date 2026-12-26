@@ -1,0 +1,7 @@
+run,arm,seed,status,joint_step,snapshot,val_capture,val_rmst,capture_L1,capture_L2,capture_L3,capture_L4,capture_L5,capture_L6,snapshots_considered,last_val_step,validated_eps,val_capture_at_validated_eps,val_reproduced
+independent_s0,independent,0,OK,500000,runs/e3/independent_s0/snap_500000.pt,0.0025,99.8908333,0.005,0,0,0,0,0.01,40,2000000,0,0.002500,yes
+independent_s1,independent,1,OK,450000,runs/e3/independent_s1/snap_450000.pt,0.00166666667,99.9516667,0,0,0,0,0,0.01,40,2000000,0,0.001667,yes
+shared_s0,shared,0,OK,250000,runs/e3/shared_s0/snap_250000.pt,0.000833333333,99.9333333,0,0,0.005,0,0,0,40,2000000,0,0.000833,yes
+shared_s1,shared,1,OK,200000,runs/e3/shared_s1/snap_200000.pt,0.000833333333,99.9333333,0,0,0.005,0,0,0,40,2000000,0,0.000833,yes
+vdn_s0,vdn,0,OK,250000,runs/e3/vdn_s0/snap_250000.pt,0.00166666667,99.8633333,0,0,0,0,0,0.01,40,2000000,0,0.001667,yes
+vdn_s1,vdn,1,OK,850000,runs/e3/vdn_s1/snap_850000.pt,0.000833333333,99.9325,0.005,0,0,0,0,0,40,2000000,0.05,0.001667,yes

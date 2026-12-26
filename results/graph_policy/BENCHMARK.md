@@ -1,0 +1,7 @@
+# Frozen benchmark comparison
+
+After validation and before evaluating any new policy on the archived test set, freeze the five final checkpoints listed in [models.sha256](models.sha256), the Python [policy](../../python/pursuit/policy.py), and the primary decision rule from [DESIGN.md](DESIGN.md). Repeat penalty 2.0, weights from epoch 8, seeds 0–4. No model selection, ensemble, hyperparameter changes or training after this point. The greedy ablation stays on validation.
+
+Use the original test eligibility rule and P5 only. Include all 15 qualifying maps with 500 frozen starts apiece, the original evaluation tie stream and horizon 100. The primary result is the equally weighted mean of capture rates over maps and seeds. Also report the sample SD across seeds, per-map outcomes, on-policy validity and history-free fixed-state validity (2,000 trajectory and 2,000 uniform states per map). Verify G4 counts and decision totals against the original archive on each layout. Score optimal actions after episodes using the original oracle. Stop on parity failure.
+
+Compare with the published selected shared and joint distance-input models and G4. Report all five seeds regardless of outcome. The earlier models' results on these maps were known when designing this method. This is a retrospective benchmark comparison. A stronger generalisation claim needs independent, previously unexamined maps.
