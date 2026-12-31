@@ -4,7 +4,7 @@
 
 ## Does fine-tuning improve imitation?
 
-The main comparison uses the same 36 unseen maps, ten training seeds and 100 starts per map. Each policy has 100 moves to catch the scripted P5 evader. Rows below show the frozen teacher and the three five-step critics without a teacher penalty at the longer training budget. Differences are percentage points relative to the greedy teacher.
+I compared the policies on the same 36 unseen maps, using ten training seeds and 100 starts per map. Each policy has 100 moves to catch the scripted P5 evader. Rows below show the frozen teacher and the three five-step critics without a teacher penalty at the longer training budget. Differences are percentage points relative to the greedy teacher.
 
 | Policy | Training maps | Unseen maps | Gain on unseen maps | Nominal 95% interval |
 |---|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ The main comparison uses the same 36 unseen maps, ten training seeds and 100 sta
 
 The hybrid led on 21 of 36 maps. It won 5,754 games the teacher lost and lost 4,679 games the teacher won. Its net gain of 1,075 came from mazes, where it gained 1,637 wins. It lost ground in rooms and open arenas.
 
-The 36,000 pairs share maps and training seeds. The intervals use 20,000 bootstrap draws that resample maps and seeds independently and keep policies paired. We chose the leading configuration after comparing 14 variants. Its approximate simultaneous 95% interval widens to **−3.5 to +9.5 points**. The training-map replay and layout comparisons are exploratory.
+The 36,000 pairs share maps and training seeds. To estimate uncertainty, I resampled maps and seeds independently in 20,000 bootstrap draws and kept the policies paired. I identified the leading configuration after comparing 14 variants. Its approximate simultaneous 95% interval widens to **−3.5 to +9.5 points**. The training-map replay and layout comparisons are exploratory.
 
 ## When did the hybrid catch up?
 
@@ -26,7 +26,7 @@ The 36,000 pairs share maps and training seeds. The intervals use 20,000 bootstr
 | 75 | 18,114 | 18,324 | +0.58 | [−2.92, +3.99] |
 | 100 | 20,952 | 22,027 | +2.99 | [−1.76, +7.84] |
 
-The hybrid trailed by 569 captures at move 50. It added 10,094 captures in the second half, compared with 8,450 for the teacher. Every interval includes zero. This retrospective analysis follows the original games through four cutoffs. It cannot tell us how the policies would respond to a shorter deadline.
+The hybrid trailed by 569 captures at move 50. It added 10,094 captures in the second half, compared with 8,450 for the teacher. Every interval includes zero. I counted captures at four points in the original games. Since the policies always had 100 moves, I cannot infer how they would play under a shorter deadline.
 
 ## Data files
 
@@ -47,6 +47,6 @@ For the main contrast, select `new36`, `P5`, `frozen_teacher`, budget `192` and 
 
 [Evidence ZIP](evidence.zip) contains 470 map and evaluation files, 125 configurations and 391 result files. [prepare.py](../code/prepare.py) verifies the archive and seven directly copied CSVs. The [timing script](../code/scripts/capture_timing.py) computes the eighth from the saved games.
 
-After setup, the original paths are under `code/`. Start with `results/controls/PROTOCOL.md` and `DEVIATIONS.md` for the design, `run.json` for settings and `episodes.npz` for the paired games. `results/controls/review/` holds the retrospective checks, including the training-map replay. `results/phase2/models/` holds the teachers. The [v3.0.1 release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.1) includes all three raw forecast downloads with SHA-256 checksums.
+After setup, the original paths are under `code/`. Start with `results/controls/PROTOCOL.md` and `DEVIATIONS.md` for the design, `run.json` for settings and `episodes.npz` for the paired games. `results/controls/review/` holds the retrospective checks, including the training-map replay. `results/phase2/models/` holds the teachers. The [v3.0.2 release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.2) includes all three raw forecast downloads with SHA-256 checksums.
 
 The archive includes six pilot records cited in Appendix D, alongside the original protocols, logs and tables. These historical files retain their original paths and references to earlier versions. Use the [current guide](../GUIDE.md) for commands and downloads. The paper links directly to [the matched study settings](https://123456arshia.github.io/catching-pacman-unseen-maps/records/results/controls/run.json) and [paired episodes](https://123456arshia.github.io/catching-pacman-unseen-maps/records/results/controls/episodes.npz) from the same archive.

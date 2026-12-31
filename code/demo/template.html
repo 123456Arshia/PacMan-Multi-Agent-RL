@@ -98,7 +98,7 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 <div>
 <div class="eyebrow">Earlier benchmark · 12 maps</div>
 <h1>Does practice<br>beat a <em>good<br>teacher?</em></h1>
-<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. On these twelve maps, the frozen imitation teacher catches the evader in <b>67.1%</b> of games. All twelve fine-tuned versions average less. Explore the replay here, then see the <a href="#new-maps">separate test on 36 unseen maps</a>.</p>
+<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. I compared a frozen imitation teacher with twelve fine-tuned policies. The teacher caught the evader in <b>67.1%</b> of games, more often than any of them. Explore the replay here, then see the <a href="#new-maps">separate test on 36 unseen maps</a>.</p>
 <div class="actions"><a href="#results" class="primary">Compare methods ↓</a><a href="../../paper.pdf">Read the paper ↗</a></div>
 <div class="byline"><b>Arshia Taghavinejad</b> &nbsp;·&nbsp; Python, PyTorch and C++20</div>
 </div>
@@ -118,7 +118,7 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 </div>
 <div id="conclusion" aria-live="polite"></div>
 </div>
-<p class="note">Maze 6004 · Seed 0 · Start 2. This is the first start on this map and seed where the time-aware model captures and the original hybrid times out. It was chosen because the outcomes differ. Drag the slider to inspect a move.</p>
+<p class="note">Maze 6004 · Seed 0 · Start 2. I chose the first opening on this map and seed where the time-aware model makes a capture and the original hybrid times out. Drag the slider to inspect a move.</p>
 </div>
 </section>
 <section class="facts" aria-label="Study size">
@@ -140,20 +140,20 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 <p id="comparison" aria-live="polite"></p>
 <table aria-label="Capture on selected maps and seeds">
 <thead><tr><th>Method</th><th class="ncol">Captures / episodes</th><th>Capture</th><th>Seed SD</th><th>Gap</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="note">Gap and sample standard deviation (SD) are in percentage points. Each map has 200 starting cases shared across methods and seeds. The demo compares the original GPU runs with a CPU replay of the frozen teacher. Appendix F compares CPU replays for both sides. The nominal 95% interval resamples the ten training seeds and selected maps. Its precision is limited, especially for the four-map family selections. Comparisons are exploratory and unadjusted.</p>
+<p class="note">Gap and sample standard deviation (SD) are in percentage points. Each map has 200 starting cases shared across methods and seeds. I compared the original GPU runs with a CPU replay of the frozen teacher. Appendix F compares CPU replays for both sides. The nominal 95% interval resamples the ten training seeds and selected maps. Its precision is limited, especially for the four-map family selections. Comparisons are exploratory and unadjusted.</p>
 </section>
 <section id="method">
 <div class="eyebrow">02 &nbsp;/&nbsp; Method and interpretation</div>
 <h2>One controller, two pursuers.</h2>
 <div class="twocol">
 <div><h3>How it chooses</h3><p>A graph network scores every legal pair of moves. Two pairs are linked when just one pursuer’s move differs. The controller uses 43 designed features. Its teacher learns the exact optimal-action sets and clipped regrets from the solver before fine-tuning.</p></div>
-<div id="new-maps"><h3>A test on 36 unseen maps</h3><p>In the later study, the best of 14 configurations was a five-step hybrid trained without a teacher penalty. It caught P5 in 61.2% of games against 58.2% for the greedy teacher. The nominal 95% interval for the gain spanned −1.8 to +7.8 percentage points. The evidence for a gain remains inconclusive.</p></div>
-<div><h3>The evader changes the ranking</h3><p>On the same 36 unseen maps, letting P5 choose a random move 10% of the time reversed the comparison. The greedy teacher caught it in 99.1% of games and the five-step hybrid in 83.4%.</p></div>
-<div><h3>Teacher strength and transfer</h3><p>In an earlier study on unseen maps, a weaker MLP teacher captured 31.4% and its warm QR-DQN counterpart 51.4%. On the 24 familiar training maps, a frozen-checkpoint replay found that the five-step hybrid exceeds the GNN teacher by 6.6 points. Five-step gains are smaller and unresolved on the four benchmark mazes.</p></div>
+<div id="new-maps"><h3>A test on 36 unseen maps</h3><p>I later tested 14 configurations on 36 unseen maps. The five-step hybrid trained without a teacher penalty had the highest capture rate. It caught P5 in 61.2% of games against 58.2% for the greedy teacher. The nominal 95% interval for the gain spanned −1.8 to +7.8 percentage points. The evidence for a gain remains inconclusive.</p></div>
+<div><h3>The evader changes the ranking</h3><p>When I let P5 choose a random move 10% of the time on those 36 maps, the ranking reversed. The greedy teacher caught it in 99.1% of games and the five-step hybrid in 83.4%.</p></div>
+<div><h3>Teacher strength and transfer</h3><p>In an earlier study on unseen maps, a weaker MLP teacher captured 31.4% and its warm QR-DQN counterpart 51.4%. When I replayed the frozen checkpoints on the 24 training maps, the five-step hybrid beat the GNN teacher by 6.6 points. Five-step gains are smaller and unresolved on the four benchmark mazes.</p></div>
 </div>
 <div class="actions"><a class="primary" href="../../results/README.md">Read the analysis ↗</a><a href="../../results/capture_timing.csv">Captures by turn ↗</a><a href="../../GUIDE.md">Reproduce the study ↗</a><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps/blob/main/code/demo/teacher_decisions.ipynb">Inspect a decision ↗</a></div>
 </section></main>
-<footer><span>Arshia Taghavinejad · Research project</span><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps/tree/main/results">Results and evidence ↗</a></footer>
+<footer><span>Catching Pac-Man on Unseen Maps</span><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps/tree/main/results">Results and evidence ↗</a></footer>
 <noscript>JavaScript is required for the interactive trajectory and results table. All values are in the linked report.</noscript>
 <script>
 const data=/*DATA*/null;

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this software and identify the commit used in your experiments."
 type: software
-version: "3.0.1"
+version: "3.0.2"
 date-released: 2026-12-31
 title: "Catching Pac-Man on Unseen Maps"
 authors:

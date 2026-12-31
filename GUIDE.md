@@ -50,7 +50,7 @@ python -m pip install -r demo/requirements.txt
 python -m jupyterlab demo/teacher_decisions.ipynb
 ```
 
-Run the cells in order. Change `turn` to see how the seed-0 teacher scores legal move pairs on a CPU. This example was chosen because the teacher times out where the solver succeeds.
+Run the cells in order. Change `turn` to see how the seed-0 teacher scores legal move pairs on a CPU. I chose this example because the teacher runs out of time where the solver succeeds.
 
 To regenerate the [side-by-side replay](code/demo/pursuit.gif) from the [recorded moves](code/demo/pursuit.json), run `python -m pip install Pillow matplotlib` and `python -B scripts/pursuit_figure.py`. The output goes to `build/demo/pursuit.gif`.
 
@@ -100,7 +100,7 @@ The verifier now runs **17 checks**, including opening forecasts and sensitivity
 
 ## Verify the earlier benchmark
 
-The default checks cover the [benchmark](results/benchmark.csv) and 288,000 recorded learned-policy outcomes. To recompute forecast scores, download the separate [v3.0.1 release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.1) stream and verify its checksum. The uncompressed file takes about 100 MB.
+The default checks cover the [benchmark](results/benchmark.csv) and 288,000 recorded learned-policy outcomes. To recompute forecast scores, download the separate [v3.0.2 release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.2) stream and verify its checksum. The uncompressed file takes about 100 MB.
 
 ```bash
 python -B scripts/fetch_forecasts.py --study horizon
