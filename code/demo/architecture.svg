@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="399" viewBox="0 0 820 426"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Does reinforcement learning improve on a frozen imitation policy?</title>
+  <desc id="desc">An exact oracle labels 85,997 examples on 24 training maps with optimal joint moves and action regret.
+    A graph neural network learns from those labels. Each of ten training seeds provides a frozen teacher
+    and starting weights for fourteen fine-tuning configurations using hybrid, QR-DQN or grid flow critics.
+    Each comparison uses identical starts on 36 unseen maps, giving 36,000 paired games per configuration.</desc>
+  <style>
+    text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; text-anchor: middle; fill: #172e43; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .detail { font-size: 18px; fill: #40596c; }
+    .links { fill: none; stroke: #60798a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .symbol { stroke-linejoin: round; stroke-linecap: round; stroke-width: 3; fill: none; stroke: #172e43; }
+  </style>
+  <rect width="820" height="426" fill="#f6f8fa" rx="12"/>
+
+  <!-- From generated maps to a network over legal joint moves. -->
+  <g class="symbol" transform="translate(142 53)">
+    <rect x="-29" y="-29" width="58" height="58" rx="3" fill="#fff"/>
+    <path d="M-29 8h14V-8H0v-21 M0-15h15V0h14 M-15 29V22H0V7 M15 29V15"/>
+    <g stroke="none">
+      <circle cx="-15" cy="-18" r="5" fill="#1d4f9e"/>
+      <circle cx="13" cy="7" r="5" fill="#008473"/>
+      <path d="M-7 0l6 6-6 6-6-6z" fill="#d45a0d" transform="translate(-1 6)"/>
+    </g>
+  </g>
+  <g class="symbol" transform="translate(410 53)">
+    <path d="M-25 0H-8V-22H18 M-8 0H18 M-8 0V22H18" stroke="#7d939f"/>
+    <path d="M-25 0H-8V-22H18" stroke="#008473" stroke-width="4"/>
+    <circle cx="-25" cy="0" r="6" fill="#172e43"/>
+    <circle cx="21" cy="0" r="6" fill="white" stroke="#7d939f"/>
+    <circle cx="21" cy="22" r="6" fill="white" stroke="#7d939f"/>
+    <circle cx="21" cy="-22" r="10" fill="#008473" stroke="#008473"/>
+    <path d="M16-22l4 4 6-8" stroke="white" stroke-width="2.5"/>
+  </g>
+  <g class="symbol" transform="translate(678 53)">
+    <path d="M-28-12L-19 21 12 25 29-6 4-25Z M-28-12L0 0-19 21 M4-25L0 0 29-6 M0 0L12 25"
+          stroke="#60798a" stroke-width="2.5"/>
+    <g fill="#fff">
+      <circle cx="-28" cy="-12" r="6"/><circle cx="-19" cy="21" r="6"/>
+      <circle cx="12" cy="25" r="6"/><circle cx="29" cy="-6" r="6"/>
+      <circle cx="4" cy="-25" r="6"/>
+    </g>
+    <circle r="8" fill="#008473" stroke="#008473"/>
+  </g>
+  <g class="links">
+    <path d="M205 53H347m-8-7 8 7-8 7 M473 53H615m-8-7 8 7-8 7"/>
+  </g>
+  <g class="heading">
+    <text x="142" y="117">24 training maps</text>
+    <text x="410" y="117">Exact oracle</text>
+    <text x="678" y="117">GNN imitation</text>
+  </g>
+  <g>
+    <text class="detail" x="142" y="144">Mazes, rooms, open arenas</text>
+    <text class="detail" x="410" y="144">Optimal joint moves and regret</text>
+    <text class="detail" x="678" y="144">85,997 labeled examples</text>
+  </g>
+
+  <!-- Identical initial weights for both branches of each comparison. -->
+  <g class="links">
+    <path d="M678 157V165Q678 174 669 174H178Q169 174 169 183V195m-7-8 7 8 7-8"/>
+    <path d="M563 174V195m-7-8 7 8 7-8"/>
+  </g>
+  <circle cx="563" cy="174" r="4" fill="#60798a"/>
+  <rect x="24" y="202" width="290" height="84" rx="9" fill="#e0f2ee" stroke="#98ccc1"/>
+  <rect x="330" y="202" width="466" height="84" rx="9" fill="#fff0d9" stroke="#e7c28c"/>
+  <text class="heading" x="169" y="238" style="fill:#086356">Frozen teacher</text>
+  <text class="detail" x="169" y="265">Greedy imitation policy</text>
+  <text class="heading" x="563" y="238" style="fill:#864508">14 RL configurations</text>
+  <text class="detail" x="563" y="265">Hybrid, QR-DQN and grid flow critics</text>
+  <g class="links">
+    <path d="M169 293V316m-7-8 7 8 7-8 M563 293V316m-7-8 7 8 7-8"/>
+  </g>
+
+  <!-- Comparison unit and outcome. -->
+  <rect x="24" y="323" width="772" height="83" rx="9" fill="#172e43"/>
+  <text class="heading" x="410" y="358" style="fill:#fff">Capture rate within 100 moves</text>
+  <text class="detail" x="410" y="386" style="fill:#d9e8ef">36 unseen maps × 10 seeds × 100 shared starts = 36,000 paired games</text>
+</svg>

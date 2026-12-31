@@ -1,0 +1,31 @@
+# Build output
+build/
+build_*/
+cmake-build-*/
+compile_commands.json
+
+# Editors / OS
+.vscode/
+.idea/
+.cache/
+*.swp
+.DS_Store
+
+# Scratch output from short experiments. Published configurations and results are tracked.
+scratch/
+*.log
+
+# Training run outputs (snapshots, logs). Curated summaries are copied to results/.
+runs/
+
+# Python tooling and regenerated release assets
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Restored by code/prepare.py from the checked research archive.
+/code/maps/
+/code/configs/
+/code/results/
