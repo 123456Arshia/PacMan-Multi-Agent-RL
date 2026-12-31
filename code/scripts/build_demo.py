@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GITHUB = "https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main"
+GITHUB = "https://github.com/123456Arshia/catching-pacman-unseen-maps/blob/main"
 STUDY = ROOT / "results/horizon"
 CONTROLS = ROOT / "results/controls"
 # The JSON embedded in the published benchmark demo, independent of the HTML layout.

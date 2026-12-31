@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "Please cite this software and identify the commit used in your experiments."
 type: software
-version: "3.0.0"
+version: "3.0.1"
 date-released: 2026-12-31
-title: "PacMan-Multi-Agent-RL"
+title: "Catching Pac-Man on Unseen Maps"
 authors:
   - family-names: "Taghavinejad"
     given-names: "Arshia"
 license: MIT
-repository-code: "https://github.com/123456Arshia/PacMan-Multi-Agent-RL"
-url: "https://github.com/123456Arshia/PacMan-Multi-Agent-RL/blob/main/paper.pdf"
+repository-code: "https://github.com/123456Arshia/catching-pacman-unseen-maps"
+url: "https://github.com/123456Arshia/catching-pacman-unseen-maps/blob/main/paper.pdf"
 keywords:
   - reinforcement learning fine-tuning
   - graph neural networks

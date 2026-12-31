@@ -100,7 +100,7 @@ The verifier now runs **17 checks**, including opening forecasts and sensitivity
 
 ## Verify the earlier benchmark
 
-The default checks cover the [benchmark](results/benchmark.csv) and 288,000 recorded learned-policy outcomes. To recompute forecast scores, download the separate [v3.0.0 release](https://github.com/123456Arshia/PacMan-Multi-Agent-RL/releases/tag/v3.0.0) stream and verify its checksum. The uncompressed file takes about 100 MB.
+The default checks cover the [benchmark](results/benchmark.csv) and 288,000 recorded learned-policy outcomes. To recompute forecast scores, download the separate [v3.0.1 release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.1) stream and verify its checksum. The uncompressed file takes about 100 MB.
 
 ```bash
 python -B scripts/fetch_forecasts.py --study horizon

@@ -66,6 +66,39 @@ class ReplayProvenanceTests(unittest.TestCase):
         with changed(ROOT / "results/controls/SHA256SUMS"), self.assertRaisesRegex(ValueError, "source_manifest"):
             known_vs_new.known_rates()
 
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "requires NumPy")
+    def test_comparison_csv_tolerates_only_small_numeric_differences(self):
+        import known_vs_new as comparison
+        rows = [dict(maps="all", controller="teacher", known_maps=24, new_maps=36,
+                     new_pct=58.2, new_minus_known_low=-11.4003)]
+        saved = comparison.csv_text(rows)
+        with mock.patch.object(comparison, "CSV") as path:
+            for value in ("58.2", "58.1990", "58.2010"):
+                path.read_text.return_value = saved.replace("58.2000", value).replace("-11.4003", "-11.4004")
+                comparison.check_csv(rows)
+            for value in ("58.1989", "58.2011", "nan", "inf", "", "invalid"):
+                path.read_text.return_value = saved.replace("58.2000", value)
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "Stale results/known_vs_new"):
+                    comparison.check_csv(rows)
+            path.write_text.assert_not_called()
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "requires NumPy")
+    def test_comparison_csv_requires_exact_layout_and_identifiers(self):
+        import known_vs_new as comparison
+        rows = [dict(maps="all", controller=k, known_maps=24, new_maps=36, new_pct=58.2)
+                for k in ("teacher", "hybrid")]
+        header, first, last = comparison.csv_text(rows).splitlines(keepends=True)
+        for data in (header + last + first, header + first, header + first + last * 2,
+                     header.replace("maps,controller", "controller,maps") + first + last,
+                     header + first.replace("24,", "24.0001,") + last,
+                     header + first.replace("teacher", "other") + last,
+                     header + first.replace(",58.2000", "") + last,
+                     header + first.replace("58.2000", "58.2000,0") + last):
+            with self.subTest(data=data), mock.patch.object(comparison, "CSV") as path:
+                path.read_text.return_value = data
+                with self.assertRaisesRegex(ValueError, "Stale results/known_vs_new"):
+                    comparison.check_csv(rows)
+
     @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "requires Matplotlib")
     def test_stale_comparison_blocks_all_figure_writes(self):
         import controls_figure as figures

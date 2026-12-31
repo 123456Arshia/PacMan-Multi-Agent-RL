@@ -1,4 +1,4 @@
-"""Restore the optional forecast files from release v3.0.0 or local .gz assets.
+"""Restore the optional forecast files from release v3.0.1 or local .gz assets.
 
 Each decompressed file must match its study's committed SHA256SUMS before
 installation. Existing files are checked and never overwritten.
@@ -16,7 +16,7 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_URL = "https://github.com/123456Arshia/PacMan-Multi-Agent-RL/releases/download/v3.0.0/"
+BASE_URL = "https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/download/v3.0.1/"
 FILES = {
     "horizon": ("forecasts.f32", 100_032_000),
     "hybrid": ("forecasts.csv", 50_056_439),

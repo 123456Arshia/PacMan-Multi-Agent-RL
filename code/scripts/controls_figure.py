@@ -224,8 +224,7 @@ def verify_inputs():
     report.verify()
     study = report.Study()
     comparison = known_vs_new.comparison(study)
-    if known_vs_new.CSV.read_text() != known_vs_new.csv_text(comparison):
-        raise ValueError("Stale results/known_vs_new.csv, run python3 scripts/known_vs_new.py")
+    known_vs_new.check_csv(comparison)
     tables = report.tables(study)
     for name in ("capture", "contrasts", "validation_curves", "evaders", "reliability"):
         path = DATA / f"{name}.csv"

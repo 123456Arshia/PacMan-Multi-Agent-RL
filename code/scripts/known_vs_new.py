@@ -14,6 +14,7 @@ import csv
 import io
 import json
 import re
+from decimal import Decimal, DecimalException
 
 import numpy as np
 
@@ -25,6 +26,7 @@ ROOT = c.ROOT
 REVIEW = c.DATA/"review"
 NEW = "controls", "controls", "P5"
 CSV = ROOT/"results/known_vs_new.csv"
+CSV_TOLERANCE = Decimal("0.001")
 FAMILIES = "maze", "rooms", "open"
 GROUPS = tuple((family, border) for family in FAMILIES for border in ("b", "nb"))
 SHOWN = (("teacher", "Frozen teacher"), ("hybrid_n5", "Hybrid, five-step targets"),
@@ -123,18 +125,38 @@ def csv_text(rows):
     return stream.getvalue()
 
 
+def check_csv(rows):
+    """Allow small numerical differences across platforms, keeping map counts and labels exact."""
+    stale = "Stale results/known_vs_new.csv, run python3 scripts/known_vs_new.py"
+    expected = list(csv.reader(io.StringIO(csv_text(rows))))
+    try:
+        saved = list(csv.reader(io.StringIO(CSV.read_text()), strict=True))
+        c.require(len(saved) == len(expected) and saved[0] == expected[0], stale)
+        for i, (old, new) in enumerate(zip(saved[1:], expected[1:]), 2):
+            c.require(len(old) == len(new), f"{stale} (row {i})")
+            for key, a, b in zip(expected[0], old, new):
+                if key in ("maps", "controller", "known_maps", "new_maps"):
+                    valid = a == b
+                else:
+                    # Compare decimal strings so a difference of exactly 0.001 is accepted.
+                    x, y = Decimal(a), Decimal(b)
+                    valid = x.is_finite() and y.is_finite() and abs(x - y) <= CSV_TOLERANCE
+                c.require(valid, f"{stale} (row {i}, {key})")
+    except (csv.Error, DecimalException) as error:
+        raise ValueError(stale) from error
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--check", action="store_true")
     args = cli.parse_args()
     c.verify()
     rows = comparison(c.Study())
-    content = csv_text(rows)
     output_table("known_new", table(rows), args.check)
     if args.check:
-        c.require(CSV.read_text() == content, "Stale results/known_vs_new.csv, run python3 scripts/known_vs_new.py")
+        check_csv(rows)
     else:
-        CSV.write_text(content)
+        CSV.write_text(csv_text(rows))
     print("Verified" if args.check else "Wrote", CSV.relative_to(ROOT))
     print(f"\n{'Capture within 100 moves':<30}{'24 known':>9}{'36 new':>9}{'new - known':>13}  95% interval")
     for k, label in SHOWN:
