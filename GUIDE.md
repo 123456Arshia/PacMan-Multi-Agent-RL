@@ -12,7 +12,9 @@ python3.11 prepare.py
 python3.11 -B scripts/build_demo.py
 ```
 
-Open `code/build/demo/index.html` in a browser to compare four recorded trajectories from the same opening. This works offline without installing packages, compiling code or training a model.
+Open `code/build/demo/index.html` in a browser. Choose any of the 36 unseen maps to replay the frozen teacher and five-step hybrid from one shared opening. The results table uses all 100 openings per map and seed. Switch to **12-map benchmark** (`benchmark.html`) to replay four policies from the earlier study. Both demos work offline without installing packages, compiling code or training a model.
+
+The [demo builder](code/scripts/build_demo.py) checks all 72 reconstructed paths against the maps, starting positions, capture outcomes and durations. Run `python3.11 -B scripts/build_demo.py --check` to verify both demos without writing HTML.
 
 [prepare.py](code/prepare.py) verifies [evidence.zip](results/evidence.zip) and restores 986 files under `maps/`, `configs/` and `results/`. These local folders are ignored by Git. The script fills in missing files and stops if it finds edits. Run `python3.11 prepare.py --check` to check an existing copy without writing. The study protocol and deviations are in `results/controls/PROTOCOL.md` and `results/controls/DEVIATIONS.md`.
 
@@ -97,6 +99,8 @@ python -B scripts/inspect_game.py
 ```
 
 The verifier now runs **17 checks**, including opening forecasts and sensitivity to the remaining clock. The forecast check reconstructs actions from weights because the GPU archive omitted action IDs. Near ties can produce different choices across processors. The final two commands replay the maze and compare the solver, teacher and hybrid move by move.
+
+To check the 36-map demo against the frozen models, run `python -B scripts/study_replays.py --check` in the same environment. The [replay script](code/scripts/study_replays.py) reconstructs both paths on CPU and checks the moves in the C++ simulator. I fixed training seed 0 and chose the first opening on each map where both outcomes and durations matched the archive. That was start 0 on 34 maps. Earlier starts differed in duration on Rooms 7902 (start 1 used) and Rooms 8402 (start 2 used). The archive does not establish the exact sequence of moves. The results table includes every opening, even when a replay differs.
 
 ## Verify the earlier benchmark
 

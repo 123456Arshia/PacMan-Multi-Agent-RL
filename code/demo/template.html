@@ -1,73 +1,30 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catching Pac-Man on Unseen Maps · Arshia Taghavinejad</title>
+<title>12-map benchmark · Catching Pac-Man on Unseen Maps</title>
 <meta name="description" content="Can a learned controller catch Pac-Man on unseen maps, and does reinforcement learning improve it beyond imitation? Replay the benchmark and inspect the frozen-teacher comparison.">
+<link rel="stylesheet" href="shared.css">
 <style>
-:root{--paper:#f8f8f4;--ink:#132d32;--teal:#016957;--soft:#536b6b;--edge:#d5deda;--navy:#112f39;--cream:#fbfdf9;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}
-main,header,footer{width:min(1160px,91vw);margin:auto}
-header,nav,.line,.controls,.legend,.filters,.row,footer{display:flex;align-items:center;gap:20px}
-header,footer,.line{justify-content:space-between}
-header{min-height:82px;border-bottom:1px solid var(--edge);font-size:14px}
-a{color:var(--teal);text-underline-offset:4px}a:hover{color:#008365}
-nav a,.actions a,.brand,footer a{text-decoration:none;font-weight:600}
-nav{gap:30px}.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-size:16px;letter-spacing:-.2px}
 main>section{padding:60px 0;border-bottom:1px solid var(--edge)}
 .hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:6%}
-h1,h2,h3,p{margin:0}
-h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.05;letter-spacing:-.044em}
 h1{font-size:clamp(46px,5vw,72px);margin:21px 0 24px}
-h1 em{color:var(--teal)}
-h2{font-size:clamp(35px,3.75vw,49px);margin:12px 0 17px}
-p{color:var(--soft);max-width:70ch}
-.lead{font-size:clamp(17px,1.42vw,20px);line-height:1.55;max-width:45ch}
-.eyebrow,.kicker{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
 .actions{margin:31px 0 26px;display:flex;align-items:center;flex-wrap:wrap;gap:14px 25px}
 .actions a{font-size:15px}
 .actions .primary{color:white;background:var(--teal);border-radius:8px;padding:13px 20px}
 .actions .primary:hover{background:#08493f}
 .byline{font-size:14px;color:var(--soft)}
 .byline b{color:var(--ink)}
-.case{background:var(--navy);border-radius:18px;padding:21px 26px 20px;color:white;box-shadow:0 14px 25px -18px #213b3f80;min-width:0}
-.case .kicker{color:#b3cbc9;font-size:11px}
-select,button{cursor:pointer;font:inherit;color:inherit}
-select{padding:7px 10px;border-radius:6px;background:white;border:1px solid var(--edge);min-width:0;max-width:100%}
-.case select{color:white;background:#1a3c46;border:1px solid #47636c;font-weight:500;font-size:14px;max-width:66%}
 #board{width:100%;display:block;aspect-ratio:29/18;margin:10px 0}
-.legend{justify-content:center;gap:16px;font-size:13px;color:#edf7f5}
-.legend i{width:.72em;height:.72em;display:inline-block;margin-right:6px;border-radius:50%;background:#ffcb63}
-.legend span:nth-child(2) i{background:#61e7b3;border-radius:2px}
-.legend span:nth-child(3) i{background:#a6bdff;transform:rotate(45deg);border-radius:1px}
-.controls{gap:7px;border-top:1px solid #35535c;margin-top:16px;padding-top:16px}
-.controls button{background:#224550;border:1px solid #496570;border-radius:6px;width:32px;height:32px;font-size:19px;line-height:1;padding:0}
-.controls button:disabled{opacity:.4;cursor:auto}
-.controls input{flex:1;min-width:30px;margin:0 6px;accent-color:#87e4cf;cursor:pointer}
-.controls output{font:13px var(--mono);min-width:76px;text-align:right}
 #conclusion{font-size:13px;color:#d4e4e2;text-align:center;margin:10px 0 0;min-height:20px}
 .note{font-size:13px;line-height:1.55;color:var(--soft);margin-top:12px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);padding:27px 0;gap:25px}
 .fact{border-left:1px solid var(--edge);padding-left:26px;font-size:14px;color:var(--soft)}
 .fact:first-child{border:0;padding-left:0}
 .fact strong{display:block;font:normal 39px/1.2 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
-.filters{margin-top:27px;gap:14px;flex-wrap:wrap;align-items:end}
-.filters label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:6px}
-.filters select{font-size:15px;font-weight:400;color:var(--ink);padding:9px 16px}
-button.reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);font-size:14px;padding:10px}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px}
-th,td{padding:11px 14px;border-bottom:1px solid var(--edge);text-align:right}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:13px;color:var(--soft);font-weight:600}
-tbody th{font-size:15px;font-weight:500}
-tr.primary{background:#e2f1eb;color:#005e4e}
-tr.primary th,tr.primary td{font-weight:700}
 td:last-child{font-family:var(--mono);font-size:14px}
 #comparison{margin-top:25px;background:#e7eee9;border-left:3px solid var(--teal);padding:14px 18px;max-width:none;font-size:16px;color:var(--ink)}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:26px 0 8px}
 h3{font-size:20px;line-height:1.35;margin-bottom:10px}
-footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
-:focus-visible{outline:3px solid #d88023;outline-offset:3px}
 @media(max-width:850px){
  .hero,.twocol{grid-template-columns:minmax(0,1fr);gap:30px}.hero{padding-top:36px}
  .case{padding:18px 21px}.lead{max-width:none}.facts{grid-template-columns:1fr 1fr;gap:21px}
@@ -75,7 +32,6 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
  .caseblock{max-width:600px;width:100%;margin:auto}
 }
 @media(max-width:595px){
- nav a:first-child,nav a:nth-child(2){display:none}
  .brand{font-size:14px;gap:7px}.brand svg{width:26px}
  h1{font-size:clamp(39px,10.9vw,54px)}.eyebrow{font-size:11px}main>section{padding:33px 0}
  .case{padding:15px 13px}.line{gap:8px}.case .kicker{font-size:10px}
@@ -92,14 +48,16 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 <header>
 <a href="#" class="brand"><svg viewBox="0 0 34 34" width="33" height="33" aria-hidden="true">
 <rect width="34" height="34" rx="8" fill="#016957"/><path d="M7 24V9h9v7h10v10h-9v-4" fill="none" stroke="#effef1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="8" r="3" fill="#ffcb63"/></svg>Catching Pac-Man on Unseen Maps</a>
-<nav><a href="#results">Results</a><a href="#method">Methods</a><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps">GitHub ↗</a></nav></header>
+<nav class="switch" aria-label="Choose a study">
+<a href="study.html">36 unseen maps</a><a href="template.html" aria-current="page">12-map benchmark</a>
+</nav></header>
 <main>
 <section class="hero">
 <div>
 <div class="eyebrow">Earlier benchmark · 12 maps</div>
 <h1>Does practice<br>beat a <em>good<br>teacher?</em></h1>
-<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. I compared a frozen imitation teacher with twelve fine-tuned policies. The teacher caught the evader in <b>67.1%</b> of games, more often than any of them. Explore the replay here, then see the <a href="#new-maps">separate test on 36 unseen maps</a>.</p>
-<div class="actions"><a href="#results" class="primary">Compare methods ↓</a><a href="../../paper.pdf">Read the paper ↗</a></div>
+<p class="lead">One controller moves two pursuers. It has 100 moves to catch an evader. I compared a frozen imitation teacher with twelve fine-tuned policies. The teacher caught the evader in <b>67.1%</b> of games, more often than any of them. Explore the replay here, then see the <a href="study.html">separate test on 36 unseen maps</a>.</p>
+<div class="actions"><a href="#results" class="primary">Compare methods ↓</a><a href="../../paper.pdf">Read the paper ↗</a><a href="#method">Methods ↓</a></div>
 <div class="byline"><b>Arshia Taghavinejad</b> &nbsp;·&nbsp; Python, PyTorch and C++20</div>
 </div>
 <div class="caseblock">
@@ -147,7 +105,7 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 <h2>One controller, two pursuers.</h2>
 <div class="twocol">
 <div><h3>How it chooses</h3><p>A graph network scores every legal pair of moves. Two pairs are linked when just one pursuer’s move differs. The controller uses 43 designed features. Its teacher learns the exact optimal-action sets and clipped regrets from the solver before fine-tuning.</p></div>
-<div id="new-maps"><h3>A test on 36 unseen maps</h3><p>I later tested 14 configurations on 36 unseen maps. The five-step hybrid trained without a teacher penalty had the highest capture rate. It caught P5 in 61.2% of games against 58.2% for the greedy teacher. The nominal 95% interval for the gain spanned −1.8 to +7.8 percentage points. The evidence for a gain remains inconclusive.</p></div>
+<div id="new-maps"><h3>A test on 36 unseen maps</h3><p>I later tested 14 configurations on 36 unseen maps. The five-step hybrid trained without a teacher penalty had the highest capture rate. It caught P5 in 61.2% of games against 58.2% for the greedy teacher. The nominal 95% interval for the gain spanned −1.8 to +7.8 percentage points. The evidence for a gain remains inconclusive. <a href="study.html">Replay the 36-map study ↗</a></p></div>
 <div><h3>The evader changes the ranking</h3><p>When I let P5 choose a random move 10% of the time on those 36 maps, the ranking reversed. The greedy teacher caught it in 99.1% of games and the five-step hybrid in 83.4%.</p></div>
 <div><h3>Teacher strength and transfer</h3><p>In an earlier study on unseen maps, a weaker MLP teacher captured 31.4% and its warm QR-DQN counterpart 51.4%. When I replayed the frozen checkpoints on the 24 training maps, the five-step hybrid beat the GNN teacher by 6.6 points. Five-step gains are smaller and unresolved on the four benchmark mazes.</p></div>
 </div>
@@ -155,41 +113,17 @@ footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
 </section></main>
 <footer><span>Catching Pac-Man on Unseen Maps</span><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps/tree/main/results">Results and evidence ↗</a></footer>
 <noscript>JavaScript is required for the interactive trajectory and results table. All values are in the linked report.</noscript>
+<script src="replay.js"></script>
 <script>
 const data=/*DATA*/null;
 const el=id=>document.getElementById(id);
 const tr=data.trace, board=el('board'), step=el('step');
-const xy=p=>[20*p[0]+10,20*p[1]];
-const colors=['#ffcb63','#61e7b3','#a6bdff'];
-let paths='';
-tr.grid.forEach((row,y)=>[...row].forEach((cell,x)=>{
-  if(cell!=='.')return;
-  const [cx,cy]=xy([x,y]);
-  paths+='M'+cx+' '+cy;
-  if(row[x+1]==='.')paths+='h20h-20';
-  if(tr.grid[y+1][x]==='.')paths+='v20';
-}));
-const floor='<path d="'+paths+'" fill="none" stroke="#34535d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>';
+setLayout(board,tr.grid);
 function draw(){
   const run=tr.policies[el('player').value];
   step.max=run.steps;
-  const t=Number(step.value), pts=run.frames[t];
-  let out=floor;
-  for(let i=0;i<3;i++){
-    for(let k=Math.max(1,t-11);k<=t;k++){
-      const prev=xy(run.frames[k-1][i]),next=xy(run.frames[k][i]);
-      out+='<path fill="none" d="M'+prev.join(' ')+'L'+next.join(' ')+'" stroke="'+colors[i]+'" opacity="'+(.9-(t-k)*.064)+'" stroke-width="5" stroke-linecap="round"/>';
-    }
-  }
-  pts.forEach((p,i)=>{
-    const [x,y]=xy(p), same=pts.map((v,j)=>String(v)===String(p)?j:-1).filter(j=>j>=0);
-    const scale=same.length===1?1:.7;
-    const offset=10*(same.indexOf(i)-(same.length-1)/2);
-    const sym=['<circle r="9"/>','<rect x="-8" y="-8" width="16" height="16" rx="2"/>','<path d="M0 -11L11 0 0 11 -11 0Z"/>'][i];
-    out+='<g transform="translate('+(x+offset)+' '+y+') scale('+scale+')" stroke="#102d38" stroke-width="2" fill="'+colors[i]+'">'+sym+'</g>';
-  });
-  board.innerHTML=out;
-  board.setAttribute('aria-label','Move '+t+'. Evader at '+pts[0]+', A at '+pts[1]+', B at '+pts[2]+'. Last twelve moves shown as trails.');
+  const t=Number(step.value);
+  drawMove(board,run,t);
   el('counter').textContent=t+' / '+run.steps;
   el('prev').disabled=el('start').disabled=t===0;
   el('next').disabled=el('end').disabled=t===run.steps;

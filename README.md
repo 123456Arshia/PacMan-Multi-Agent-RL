@@ -2,11 +2,13 @@
 
 [![Verify study](https://github.com/123456Arshia/catching-pacman-unseen-maps/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/123456Arshia/catching-pacman-unseen-maps/actions/workflows/verify.yml)
 
-[Paper (PDF)](paper.pdf) · [Demo of the earlier 12-map benchmark](https://123456arshia.github.io/catching-pacman-unseen-maps/) · [Results](results/README.md) · [Code](code/) · [Run guide](GUIDE.md) · [Release v3.0.2](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.2)
+[Paper (PDF)](paper.pdf) · [36-map demo](https://123456arshia.github.io/catching-pacman-unseen-maps/) · [12-map benchmark](https://123456arshia.github.io/catching-pacman-unseen-maps/benchmark.html) · [Results](results/README.md) · [Code](code/) · [Run guide](GUIDE.md) · [Paper release](https://github.com/123456Arshia/catching-pacman-unseen-maps/releases/tag/v3.0.2)
 
 **Does reinforcement learning (RL) help two pursuers catch an evader on unfamiliar maps after they learn to imitate an exact solver?**
 
 I compared 14 fine-tuning configurations with a frozen imitation policy on 36 unseen maps. The best configuration caught the evader in **61.19%** of games, compared with **58.20%** for imitation alone. It gained ground in mazes and lost ground in rooms and open arenas. I found **no consistent improvement across layouts**.
+
+**QR-DQN was overconfident.** On the first move, one-step QR-DQN predicted a range for the discounted return in each game. Its central **80% prediction intervals covered just 2.4%** of actual returns (850 of 36,000). With five-step targets, [coverage rose to only 6.7%](results/README.md#how-reliable-were-the-return-forecasts), even though the policy caught the evader in 59.95% of games.
 
 ## How the comparison works
 
@@ -36,9 +38,11 @@ Two further tests showed how much the result depends on the baseline and the opp
 
 ## Same opening, two policies
 
+[Replay the final study](https://123456arshia.github.io/catching-pacman-unseen-maps/) to watch the frozen teacher and five-step hybrid side by side on any of the 36 maps. I reconstructed one opening per map from the trained models and checked each outcome and duration against the archive. [Compare the full results](https://123456arshia.github.io/catching-pacman-unseen-maps/#results) by layout, training seed and evader.
+
 ![Two pursuers chase the same scripted evader. The exact solver catches it on move 55, while the imitation teacher reaches the 100-move limit.](code/demo/pursuit.gif)
 
-I chose this opening because the solver catches the evader on move 55, while the teacher runs out of time. [Inspect the teacher’s move scores](code/demo/teacher_decisions.ipynb) or [replay four policies](https://123456arshia.github.io/catching-pacman-unseen-maps/) from the separate 12-map benchmark.
+The animation above compares the **exact solver and the teacher**. I chose this opening because the solver catches the evader on move 55, while the teacher runs out of time. [Inspect the teacher’s move scores](code/demo/teacher_decisions.ipynb) or [replay four policies from the earlier 12-map benchmark](https://123456arshia.github.io/catching-pacman-unseen-maps/benchmark.html).
 
 ## Verify the evidence
 

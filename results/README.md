@@ -17,6 +17,17 @@ The hybrid led on 21 of 36 maps. It won 5,754 games the teacher lost and lost 4,
 
 The 36,000 pairs share maps and training seeds. To estimate uncertainty, I resampled maps and seeds independently in 20,000 bootstrap draws and kept the policies paired. I identified the leading configuration after comparing 14 variants. Its approximate simultaneous 95% interval widens to **−3.5 to +9.5 points**. The training-map replay and layout comparisons are exploratory.
 
+## How reliable were the return forecasts?
+
+I checked whether the discounted return from each game fell between the critic’s predicted 10th and 90th percentiles on the first move. The target coverage was 80%. A faster capture earns a higher return, and a timeout earns zero.
+
+| QR-DQN target | Capture rate | Mean interval width | Returns inside the interval |
+|---|---:|---:|---:|
+| One step | 54.07% | 0.030 | **2.4%** |
+| Five steps | 59.95% | 0.201 | **6.7%** |
+
+Both variants used 192 training batches and no teacher penalty. I scored each policy against its own 36,000 games on the unseen maps against P5. The archive stores outcomes without action IDs, so I reconstructed the forecasts on CPU. Excluding 4,179 near ties left one-step coverage at 2.36% to two decimal places. See [Table 5 in the paper](../paper.pdf#page=14) and the [forecast check](../code/scripts/paper_forecasts.py).
+
 ## When did the hybrid catch up?
 
 | By move | Teacher captures | Hybrid captures | Difference | Pointwise 95% interval |
@@ -39,7 +50,7 @@ The hybrid trailed by 569 captures at move 50. It added 10,094 captures in the s
 | [Training vs. unseen maps](known_vs_new.csv) | Replay on 24 training maps and evaluation on 36 new maps |
 | [Alternative evaders](evaders.csv) | Sensitivity to opponent behavior |
 | [Calibration](calibration.csv) | Forecast errors before and after recalibration |
-| [Earlier benchmark](benchmark.csv) | Separate study on 12 test maps shown in the demo |
+| [Earlier benchmark](benchmark.csv) | Separate study on 12 test maps with its own [replay](https://123456arshia.github.io/catching-pacman-unseen-maps/benchmark.html) |
 
 For the main contrast, select `new36`, `P5`, `frozen_teacher`, budget `192` and `hybrid_n5` in the paired comparisons. The budget counts training batches. `greedy` is the frozen imitation teacher.
 

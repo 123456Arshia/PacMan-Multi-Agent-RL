@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36-map study · Catching Pac-Man on Unseen Maps</title>
+<meta name="description" content="Replay two learned pursuit policies on 36 unseen maps. Compare capture rates by map, training seed and evader, and check how well QR-DQN predicted returns.">
+<link rel="stylesheet" href="shared.css">
+<style>
+.intro{display:grid;grid-template-columns:1fr auto;gap:14px 38px;align-items:center;padding:30px 0 24px}
+h1{font-size:clamp(40px,4.5vw,62px)}
+.intro a{font-size:15px;font-weight:600}
+.intro p{grid-column:1/-1;max-width:88ch;font-size:17px}
+.case{padding:18px 26px}
+.tools,.pick,.boards,.labels,.transport,.links{display:flex;align-items:center;gap:10px}
+.tools,.labels{justify-content:space-between}
+.pick{gap:6px;min-width:0}
+.pick select{font-size:15px;font-weight:600;min-width:0;padding:7px 13px;max-width:100%}
+.pick button,.controls button{height:36px;width:36px;color:white;border:1px solid #52717b;background:#224550;border-radius:6px;font-size:20px;line-height:1}
+.case button:enabled:hover{background:#35616b}
+#opening{font:12px var(--mono);color:#c3d6d8;margin-left:8px}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 0;border-top:1px solid #35535c}
+figure{min-width:0;margin:0;padding:14px 24px 0 0}
+figure+figure{border-left:1px solid #35535c;padding:14px 0 0 24px}
+.labels{font-size:17px;gap:6px;font-weight:600}
+.outcome{font-size:13px;font-weight:500;color:#bed6db}
+.outcome[data-end=win]{color:#85efc6}
+.outcome[data-end=loss]{color:#ffcb88}
+.board{display:block;width:100%;max-height:340px;margin:6px auto 0;aspect-ratio:29/20}
+.controls{gap:15px;margin-top:10px;padding-top:14px}
+.transport{gap:6px}
+#play{background:#87e4cf;border:1px solid transparent;color:var(--ink);width:85px;display:flex;align-items:center;justify-content:center;gap:7px}
+#play:hover{background:#adf7e4}
+#play span{font:600 14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.controls output{text-align:right;min-width:110px}
+.detail{display:flex;justify-content:space-between;gap:24px;margin:15px 3px 0;font-size:14px}
+.detail p{max-width:82ch}
+.detail a{white-space:nowrap;font-weight:600}
+section+section{border-top:1px solid var(--edge);padding-top:40px;margin-top:38px}
+#results>p{max-width:84ch}
+.filters label{min-width:0}
+#comparison{margin-top:20px;padding:14px 18px;border-left:3px solid var(--teal);background:#e7eee9;color:var(--ink);font-size:16px;max-width:none}
+.track{width:28%}
+.track div{position:relative;background:#e1e8e5;height:10px;border-radius:2px}
+.track i{display:block;height:100%;background:#739994;border-radius:2px}
+.track b{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.primary .track i{background:var(--teal)}
+.teacher th,.teacher td{font-weight:bold}
+td:last-child{font:14px var(--mono)}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:20px}
+.notes p{font-size:15px}
+h3{font-size:19px;margin-bottom:6px}
+#forecasts{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#forecasts h2{font-size:clamp(34px,3.2vw,46px)}
+.chart{padding:26px 32px;border:1px solid var(--edge);border-radius:13px;background:#fff}
+.chart figcaption{font-weight:600;margin-bottom:19px}
+.bar{margin:12px 0 20px;position:relative;height:13px;border-radius:3px;background:#edf1ee}
+.bar span{display:block;height:100%;background:#b45833;border-radius:3px}
+.bar.goal span{background:#417c71}
+.chart .line{font-size:14px;gap:9px}
+.chart p{font-size:13px}
+.links{gap:12px 24px;flex-wrap:wrap;padding:36px 0;font-size:15px;font-weight:600}
+footer{border-top:1px solid var(--edge)}
+@media(max-width:900px){
+ .intro{padding:23px 0 20px;grid-template-columns:1fr;gap:11px}.intro a{grid-row:3;justify-self:start;font-size:14px}
+ .intro p{font-size:16px}.case{padding:16px}
+ .tools{flex-wrap:wrap}.labels{flex-direction:column;gap:1px}
+ figure{padding-right:12px}figure+figure{padding-left:12px}
+ .controls{gap:8px}#opening{font-size:11px}
+ .track{width:18%}
+ #forecasts{grid-template-columns:1fr;gap:22px}
+ .notes{gap:24px}.detail{flex-direction:column;gap:7px}
+}
+@media(max-width:720px){
+ .legend{font-size:12px;gap:11px;width:100%}.pick{width:100%;justify-content:center}
+ #opening{margin-left:4px}.case{padding:14px}
+ .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .filters select{font-size:14px;padding:9px 5px}
+ .track,.wins,.key{display:none}th,td{padding:10px 5px}
+ .notes{grid-template-columns:1fr}
+ .controls{flex-wrap:wrap;justify-content:space-between}
+ .controls input{order:-1;flex:0 0 100%;margin:3px 0 10px}
+ .controls output{min-width:0;font-size:12px}
+ .chart{padding:20px}
+}
+@media(max-width:560px){
+ .intro{padding-top:18px;gap:8px}.intro p{font-size:15px}.intro h1 em{display:block}.intro h1{font-size:clamp(35px,10.1vw,46px)}
+ .pick{flex-wrap:wrap}.pick select{font-size:14px;padding:6px 9px;flex:1;max-width:240px}
+ #opening{width:100%;text-align:center;margin:5px 0}
+ .boards{grid-template-columns:1fr;margin-top:12px}
+ figure,figure+figure{border:0;padding:11px 0 0}
+ figure+figure{border-top:1px solid #35535c;margin-top:8px}
+ .labels{flex-direction:row;font-size:15px}.outcome{font-size:12px}
+ .board{max-height:200px}
+ .controls{gap:4px;padding-top:9px}.transport{gap:4px}.controls button{width:31px}#play{width:69px;gap:4px}
+ .controls output{font-size:11px}#comparison{font-size:15px;padding:12px}
+ thead th,td:last-child{font-size:12px}tbody th,td{font-size:13px}
+ .detail{font-size:13px}
+}
+@media(max-width:370px){.controls output{width:100%;text-align:center;margin-top:5px}.controls{justify-content:center}.labels{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<a href="#" class="brand"><svg viewBox="0 0 34 34" width="33" height="33" aria-hidden="true">
+<rect width="34" height="34" rx="8" fill="#016957"/><path d="M7 24V9h9v7h10v10h-9v-4" fill="none" stroke="#effef1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="8" r="3" fill="#ffcb63"/></svg>Catching Pac-Man on Unseen Maps</a>
+<nav class="switch" aria-label="Choose a study">
+<a href="study.html" aria-current="page">36 unseen maps</a><a href="template.html">12-map benchmark</a>
+</nav>
+</header>
+<main>
+<section id="replay">
+<div class="intro">
+<h1>Does fine-tuning <em>beat imitation?</em></h1>
+<a href="#results">Compare all policies ↓</a>
+<p>The five-step hybrid caught the evader in <b>61.19%</b> of games against <b>58.20%</b> for imitation alone. I found a gain in mazes and losses in rooms and open arenas.</p>
+</div>
+<div class="case">
+<div class="tools">
+<div class="pick">
+<button id="back" aria-label="Previous map" title="Previous map">‹</button>
+<select id="layout" aria-label="Replay map"></select>
+<button id="forward" aria-label="Next map" title="Next map">›</button>
+<span id="opening"></span>
+</div>
+<div class="legend"><span><i></i>Evader P5</span><span><i></i>Pursuer A</span><span><i></i>Pursuer B</span></div>
+</div>
+<div class="boards">
+<figure><figcaption class="labels">Frozen teacher <span class="outcome" role="status" id="teacher-status"></span></figcaption>
+<svg id="teacher" class="board" role="img"></svg></figure>
+<figure><figcaption class="labels">Five-step hybrid <span class="outcome" role="status" id="hybrid_n5-status"></span></figcaption>
+<svg id="hybrid_n5" class="board" role="img"></svg></figure>
+</div>
+<div class="controls">
+<div class="transport">
+<button id="play"><svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M1 0L11 6 1 12Z"/></svg><span>Play</span></button>
+<button id="start" aria-label="Go to start" title="Start">⇤</button>
+<button id="prev" aria-label="Previous move" title="Previous move">‹</button>
+<button id="next" aria-label="Next move" title="Next move">›</button>
+<button id="end" aria-label="Go to outcomes" title="Outcomes">⇥</button>
+</div>
+<input id="step" type="range" min="0" max="100" value="0" aria-label="Move number">
+<output id="counter" for="step"></output>
+</div>
+</div>
+<noscript>Enable JavaScript for the interactive replays or open the <a href="../../paper.pdf">paper</a> for all findings.</noscript>
+<div class="detail">
+<p>One controller moves both pursuers. P5 can respond differently as the paths diverge. Trails show the last 12 moves. I reconstructed these examples on CPU using the first start that matched both recorded outcomes and durations on each map. Exact paths may differ.</p>
+<a id="this-map" href="#results">See this map’s results ↓</a>
+</div>
+</section>
+<section id="results">
+<div class="eyebrow">Study results &nbsp; / &nbsp; Capture within 100 moves</div>
+<h2>What changes across maps?</h2>
+<p>I compared 14 fine-tuned policies trained for 192 batches with two versions of the teacher. Each row uses the same 100 openings per map and training seed. Change the evader to see how the ranking shifts. These filters affect only the table.</p>
+<div class="filters">
+<label>Test layouts<select id="maps"><option value="all">All 36 maps</option><option value="maze">Mazes</option><option value="rooms">Rooms</option><option value="open">Open arenas</option></select></label>
+<label>Training seed<select id="seed"><option value="all">All 10 seeds</option></select></label>
+<label>Evader<select id="evader"><option value="P5">P5 · Scripted</option><option value="P5eta:0.1">P5 · 10% random</option><option value="P3">P3 · Distance</option></select></label>
+<button class="reset" id="reset">Reset filters</button>
+</div>
+<div id="comparison" role="status"></div>
+<table aria-label="Capture rates by policy for the selected games, ranked from highest to lowest">
+<thead><tr><th scope="col">Policy</th><th class="wins" scope="col">Captures</th><th class="track" aria-hidden="true">0–100%</th><th scope="col">Rate</th><th scope="col">vs. teacher (pp)</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="notes">
+<div><h3>How to read the table</h3>
+<p><span class="key">The marker shows the frozen teacher’s rate. </span> Gaps are in percentage points. The repeat penalty discourages repeating a move pair in the same position. During fine-tuning, a teacher penalty encourages imitation and a fast refresh updates the target network every 10 training updates instead of 100.</p></div>
+<div><h3>Why the overall gain is uncertain</h3>
+<p>Across the full set of 36 maps against P5, the five-step hybrid led by 2.99 points. I resampled maps and seeds independently, keeping policies paired. The nominal 95% interval spanned −1.76 to +7.84 points. Accounting for the choice among 14 variants widened it to about −3.5 to +9.5. Both include zero.</p></div>
+</div>
+</section>
+<section id="forecasts">
+<div>
+<div class="eyebrow">Forecast reliability &nbsp; / &nbsp; All 36 maps against P5</div>
+<h2>Was QR-DQN overconfident?</h2>
+<p>Five-step QR-DQN caught the evader in 59.95% of games. Yet its forecasts were too narrow. I checked how often the actual discounted return fell between the 10th and 90th percentiles predicted on the first move. Even with five-step targets, fewer than 7 in 100 returns fell inside.</p>
+</div>
+<figure class="chart">
+<figcaption>Return prediction interval coverage</figcaption>
+<div class="line">Nominal coverage <b>80%</b></div><div class="bar goal"><span style="width:80%"></span></div>
+<div class="line">One-step QR-DQN <b>2.4%</b></div><div class="bar"><span style="width:2.3611%"></span></div>
+<div class="line">Five-step QR-DQN <b>6.7%</b></div><div class="bar"><span style="width:6.7278%"></span></div>
+<p>36,000 games per policy, without a teacher penalty. I reconstructed the forecasts from saved models. See Table 5 in the paper.</p>
+</figure>
+</section>
+<div class="links"><a href="../../paper.pdf">Read the paper ↗</a><a href="../../results/README.md">Results and evidence ↗</a><a href="../../results/capture_timing.csv">Captures by turn ↗</a><a href="../../GUIDE.md">Reproduce the study ↗</a></div>
+</main>
+<footer><span>Catching Pac-Man on Unseen Maps</span><a href="https://github.com/123456Arshia/catching-pacman-unseen-maps">GitHub ↗</a></footer>
+<script src="replay.js"></script>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const layout=el('layout'),step=el('step'),play=el('play');
+const maps=el('maps'),seed=el('seed'),evader=el('evader');
+const families={maze:'Maze',open:'Open arena',rooms:'Rooms'};
+const mapNames=Object.keys(data.counts).sort((a,b)=>a.split('_')[1].localeCompare(b.split('_')[1])||a.slice(-4).localeCompare(b.slice(-4)));
+for(const key of mapNames){
+  const label=families[key.split('_')[1]]+' '+key.slice(-4);
+  layout.add(new Option(label,key));
+  maps.add(new Option(label,key));
+}
+for(let s=0;s<10;s++)seed.add(new Option('Seed '+s,s));
+
+// Use the same clock for both trajectories. Keep a finished game on its last frame.
+let timer;
+function pause(){
+  clearInterval(timer);
+  timer=null;
+  play.querySelector('span').textContent='Play';
+  play.querySelector('path').setAttribute('d','M1 0L11 6 1 12Z');
+}
+function seek(value){
+  step.value=value;
+  const move=Number(step.value);
+  for(const [key,game] of Object.entries(data.replays[layout.value].policies)){
+    drawMove(el(key),game,Math.min(move,game.steps));
+    const status=el(key+'-status'),done=move>=game.steps;
+    const contact=game.capture_type==='swap'?'Cell swap':'Same cell';
+    status.dataset.end=done?(game.captured?'win':'loss'):'';
+    status.textContent=!done?'In pursuit':game.captured?'Caught at '+game.steps+' · '+contact:'Timeout at 100';
+  }
+  el('counter').textContent='Move '+move+' / '+step.max;
+  el('prev').disabled=el('start').disabled=move===0;
+  el('next').disabled=el('end').disabled=step.value===step.max;
+  if(step.value===step.max)pause();
+}
+function showMap(move=0){
+  pause();
+  const trace=data.replays[layout.value];
+  for(const name of Object.keys(trace.policies))setLayout(el(name),trace.grid);
+  step.max=Math.max(...Object.values(trace.policies).map(g=>g.steps));
+  const border=layout.value.includes('_nb_')?'No border walls':'Border walls';
+  el('opening').textContent=border+' · Seed '+trace.seed+' · Start '+trace.start_id;
+  seek(move);
+}
+layout.onchange=()=>showMap();
+for(const [id,offset] of [['back',-1],['forward',1]]){
+  el(id).onclick=()=>{
+    layout.selectedIndex=(layout.selectedIndex+offset+mapNames.length)%mapNames.length;
+    showMap();
+  };
+}
+play.onclick=()=>{
+  if(timer)return pause();
+  if(step.value===step.max)seek(0);
+  play.querySelector('span').textContent='Pause';
+  play.querySelector('path').setAttribute('d','M1 0h4v12H1ZM7 0h4v12H7Z');
+  timer=setInterval(()=>seek(+step.value+1),220);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+step.oninput=()=>{pause();seek(step.value)};
+for(const [id,move] of Object.entries({start:()=>0,prev:t=>t-1,next:t=>t+1,end:()=>step.max})){
+  el(id).onclick=()=>{pause();seek(move(+step.value))};
+}
+
+function policyName(key){
+  if(key==='teacher')return 'Frozen teacher';
+  if(key==='repeat')return 'Teacher + repeat penalty';
+  const type={hybrid:'Hybrid',flow:'Grid flow',qr:'QR-DQN'}[key.split('_')[0]];
+  const span=key.includes('_n5')?'five-step':'one-step';
+  const extra=key.endsWith('_kl')?' + teacher penalty':key.endsWith('_fast')?' + fast refresh':'';
+  return type+' · '+span+extra;
+}
+const signed=x=>(x>0?'+':'')+x.toFixed(2).replace('-','−');
+const fmt=x=>x.toLocaleString('en-US');
+function update(){
+  const layouts=mapNames.filter(k=>maps.value==='all'||k===maps.value||k.split('_')[1]===maps.value);
+  const seeds=seed.value==='all'?[0,1,2,3,4,5,6,7,8,9]:[+seed.value];
+  const games=layouts.length*seeds.length*100;
+  const counts=layouts.map(k=>data.counts[k][evader.value]);
+  const wins={};
+  for(const key of Object.keys(counts[0])){
+    wins[key]=counts.reduce((sum,m)=>sum+seeds.reduce((n,s)=>n+m[key][s],0),0);
+  }
+  const rate=k=>100*wins[k]/games;
+  const delta=k=>100*(wins[k]-wins.teacher)/games;
+  const pct=k=>rate(k).toFixed(2)+'%';
+  el('comparison').textContent='Five-step hybrid '+pct('hybrid_n5')+' vs. frozen teacher '+pct('teacher')+
+    ' ('+signed(delta('hybrid_n5'))+' points) · '+fmt(games)+' games per policy';
+  el('rows').innerHTML=Object.keys(wins).sort((a,b)=>wins[b]-wins[a]).map(key=>{
+    const style=key==='hybrid_n5'?'primary':key==='teacher'?'teacher':'';
+    const bar='<div><i style="width:'+pct(key)+'"></i><b style="left:'+pct('teacher')+'"></b></div>';
+    return '<tr class="'+style+'" data-policy="'+key+'"><th scope="row">'+policyName(key)+'</th>'+
+      '<td class="wins">'+fmt(wins[key])+'</td><td class="track" aria-hidden="true">'+bar+'</td>'+
+      '<td>'+pct(key)+'</td><td>'+(key==='teacher'?'—':signed(delta(key)))+'</td></tr>';
+  }).join('');
+}
+for(const control of [maps,seed,evader])control.onchange=update;
+function selectResults(name){
+  maps.value=name;
+  seed.value='all';
+  evader.value='P5';
+  update();
+}
+el('reset').onclick=()=>selectResults('all');
+el('this-map').onclick=()=>{pause();selectResults(layout.value)};
+showMap(12);
+update();
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-"""Check the archived replay or build the interactive site at build/demo/index.html."""
+"""Verify both studies or build the offline demos in build/demo/."""
 import argparse
 import csv
 import hashlib
@@ -6,13 +6,21 @@ import json
 import shutil
 from pathlib import Path
 
+from study_counts import load_counts
+
 ROOT = Path(__file__).resolve().parents[1]
+DEMO = ROOT / "demo"
+OUTPUT = ROOT / "build/demo"
+PAGES = {"study.html": "index.html", "template.html": "benchmark.html"}
 GITHUB = "https://github.com/123456Arshia/catching-pacman-unseen-maps/blob/main"
 STUDY = ROOT / "results/horizon"
 CONTROLS = ROOT / "results/controls"
 # The JSON embedded in the published benchmark demo, independent of the HTML layout.
 PAYLOAD_SHA256 = "cbd2cf486b92054862cd15dbff6c965a9b7d970d60c15836d95747f84ca1c063"
 
+
+# The archive has outcomes but no action IDs. Pin the paths checked against the frozen models.
+REPLAYS_SHA256 = "7841dde7d6bf33148b69e483c356c00ea4c6f38c533bfb15fc33349ef82a04f9"
 
 # Only these records have direct links in the paper. Keep their archive paths.
 RECORDS = (
@@ -87,39 +95,63 @@ def payload():
     return dict(trace=trace, counts=counts, maps=maps)
 
 
-if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--check", action="store_true", help="verify the demo inputs without writing HTML")
-    cli.add_argument("--pages", action="store_true",
-                     help="link to GitHub and a PDF hosted beside index.html")
-    args = cli.parse_args()
-    template = (ROOT / "demo/template.html").read_text(encoding="utf-8")
-    data = json.dumps(payload(), separators=(",", ":")).replace("<", r"\u003c")
-    if hashlib.sha256(data.encode()).hexdigest() != PAYLOAD_SHA256:
-        raise SystemExit("The replay or map totals differ from the published demo.")
-    if template.count("/*DATA*/null") != 1:
-        raise SystemExit("The demo needs exactly one data placeholder.")
-    page = template.replace("/*DATA*/null", data)
-    target = ROOT / "build/demo/index.html"
+def study_payload():
+    raw = (DEMO / "study_replays.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != REPLAYS_SHA256:
+        raise ValueError("The 36-map paths changed. Run study_replays.py --check with the frozen models.")
+    replays = json.loads(raw)
+    return dict(replays=replays, counts=load_counts(replays))
+
+
+def render(template, dataset, pages):
+    """Inline data and shared assets so either demo works directly from disk."""
+    page = (DEMO / template).read_text(encoding="utf-8")
+    data = json.dumps(dataset, separators=(",", ":")).replace("<", r"\u003c")
+    if template == "template.html" and hashlib.sha256(data.encode()).hexdigest() != PAYLOAD_SHA256:
+        raise ValueError("The replay or map totals differ from the published benchmark.")
+    for marker, content in (
+        ("/*DATA*/null", data),
+        ('<link rel="stylesheet" href="shared.css">', f'<style>{(DEMO / "shared.css").read_text()}</style>'),
+        ('<script src="replay.js"></script>', f'<script>{(DEMO / "replay.js").read_text()}</script>'),
+    ):
+        if page.count(marker) != 1:
+            raise ValueError(f"{template} needs exactly one {marker}")
+        page = page.replace(marker, content)
+    for source, dest in PAGES.items():
+        if f'href="{source}"' not in page:
+            raise ValueError(f"Missing study link to {source}")
+        page = page.replace(f'href="{source}"', f'href="{dest}"')
     for name in ("paper.pdf", "GUIDE.md", "results/README.md", "results/capture_timing.csv"):
         link = f'href="../../{name}"'
-        if link not in template or not (ROOT.parent / name).is_file():
-            raise SystemExit(f"Missing demo link or file for {name}")
-        if args.pages:
+        if link not in page or not (ROOT.parent / name).is_file():
+            raise ValueError(f"Missing demo link or file for {name}")
+        if pages:
             destination = name if name == "paper.pdf" else f"{GITHUB}/{name}"
         else:
             destination = f"../../../{name}"
         page = page.replace(link, f'href="{destination}"')
+    return page
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--check", action="store_true", help="verify both demos without writing HTML")
+    cli.add_argument("--pages", action="store_true", help="link to GitHub and a PDF hosted alongside the demos")
+    args = cli.parse_args()
+    datasets = {"study.html": study_payload(), "template.html": payload()}
+    pages = {PAGES[k]: render(k, v, args.pages) for k, v in datasets.items()}
     for name in RECORDS:
         source = ROOT / name
         if not source.is_file():
             raise SystemExit(f"Missing paper record {name}. Run prepare.py first.")
         if args.pages and not args.check:
-            record = target.parent / "records" / name
+            record = OUTPUT / "records" / name
             record.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, record)
     if not args.check:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(page, encoding="utf-8")
-        print("Wrote", target.relative_to(ROOT))
-    print("Verified 1,560 map/seed totals and four matched trajectories.")
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+        for name, html in pages.items():
+            (OUTPUT / name).write_text(html, encoding="utf-8")
+            print("Wrote", (OUTPUT / name).relative_to(ROOT))
+    print("36-map study: verified 17,280 map/evader/policy/seed totals and 72 reconstructed paths.")
+    print("12-map benchmark: verified 1,560 map/policy/seed totals and four matched trajectories.")

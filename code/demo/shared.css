@@ -1,0 +1,55 @@
+:root{--paper:#f8f8f4;--ink:#132d32;--teal:#016957;--soft:#536b6b;--edge:#d5deda;--navy:#112f39;--cream:#fbfdf9;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.56 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+main,header,footer{width:min(1160px,91vw);margin:auto}
+header,nav,.line,.controls,.legend,.filters,.row,footer{display:flex;align-items:center;gap:20px}
+header,footer,.line{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--edge);font-size:14px}
+a{color:var(--teal);text-underline-offset:4px}a:hover{color:#008365}
+nav a,.actions a,.brand,footer a{text-decoration:none;font-weight:600}
+nav{gap:30px}.brand{display:flex;gap:11px;align-items:center;color:var(--ink);font-size:16px;letter-spacing:-.2px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.05;letter-spacing:-.044em}
+h1 em{color:var(--teal)}
+h2{font-size:clamp(35px,3.75vw,49px);margin:12px 0 17px}
+p{color:var(--soft);max-width:70ch}
+.lead{font-size:clamp(17px,1.42vw,20px);line-height:1.55;max-width:45ch}
+.eyebrow,.kicker{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.case{background:var(--navy);border-radius:18px;padding:21px 26px 20px;color:white;box-shadow:0 14px 25px -18px #213b3f80;min-width:0}
+.case .kicker{color:#b3cbc9;font-size:11px}
+select,button{cursor:pointer;font:inherit;color:inherit}
+select{padding:7px 10px;border-radius:6px;background:white;border:1px solid var(--edge);min-width:0;max-width:100%}
+.case select{color:white;background:#1a3c46;border:1px solid #47636c;font-weight:500;font-size:14px;max-width:66%}
+.legend{justify-content:center;gap:16px;font-size:13px;color:#edf7f5}
+.legend i{width:.72em;height:.72em;display:inline-block;margin-right:6px;border-radius:50%;background:#ffcb63}
+.legend span:nth-child(2) i{background:#61e7b3;border-radius:2px}
+.legend span:nth-child(3) i{background:#a6bdff;transform:rotate(45deg);border-radius:1px}
+.controls{gap:7px;border-top:1px solid #35535c;margin-top:16px;padding-top:16px}
+.controls button{background:#224550;border:1px solid #496570;border-radius:6px;width:32px;height:32px;font-size:19px;line-height:1;padding:0}
+.controls button:disabled{opacity:.4;cursor:auto}
+.controls input{flex:1;min-width:30px;margin:0 6px;accent-color:#87e4cf;cursor:pointer}
+.controls output{font:13px var(--mono);min-width:76px;text-align:right}
+.filters{margin-top:27px;gap:14px;flex-wrap:wrap;align-items:end}
+.filters label{font-weight:600;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.filters select{font-size:15px;font-weight:400;color:var(--ink);padding:9px 16px}
+button.reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);font-size:14px;padding:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--edge);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--soft);font-weight:600}
+tbody th{font-size:15px;font-weight:500}
+tr.primary{background:#e2f1eb;color:#005e4e}
+tr.primary th,tr.primary td{font-weight:700}
+footer{padding:26px 0 40px;font-size:14px;flex-wrap:wrap;color:var(--soft)}
+:focus-visible{outline:3px solid #d88023;outline-offset:3px}
+
+.switch{gap:4px;padding:4px;border-radius:9px;background:#e7eeea}
+.switch a{padding:6px 14px;border-radius:6px;color:var(--soft);font-size:14px}
+.switch [aria-current]{background:#fff;color:var(--teal);box-shadow:0 1px 4px #12352d21}
+.switch a:hover{color:var(--teal);background:#ffffffb0}
+@media(max-width:840px){
+ header{flex-direction:column;align-items:stretch;gap:12px;padding:16px 0}
+ .brand{justify-content:center;font-size:15px;gap:8px}.brand svg{width:27px;height:27px}
+ .switch{align-self:center}.switch a{padding:7px 12px;text-align:center;font-size:13px}
+}
+@media(max-width:370px){.switch a{padding:7px;font-size:12px}.brand{font-size:14px}}
